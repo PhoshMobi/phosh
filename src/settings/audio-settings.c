@@ -292,6 +292,7 @@ phosh_audio_settings_dispose (GObject *object)
   PhoshAudioSettings *self = PHOSH_AUDIO_SETTINGS (object);
 
   g_clear_object (&self->output_stream);
+  g_clear_object (&self->audio_manager);
 
   G_OBJECT_CLASS (phosh_audio_settings_parent_class)->dispose (object);
 }
