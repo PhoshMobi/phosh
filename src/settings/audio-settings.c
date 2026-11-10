@@ -111,6 +111,17 @@ output_stream_notify_volume_cb (GvcMixerStream *stream, GParamSpec *pspec, gpoin
 }
 
 
+static const GvcMixerStreamPort *
+stream_get_port (GvcMixerStream *stream)
+{
+  /* gvc requires the stream to have ports before asking for the active one */
+  if (!gvc_mixer_stream_get_ports (stream))
+    return NULL;
+
+  return gvc_mixer_stream_get_port (stream);
+}
+
+
 static gboolean
 stream_uses_headphones (GvcMixerStream *stream)
 {
@@ -123,7 +134,7 @@ stream_uses_headphones (GvcMixerStream *stream)
     return TRUE;
   }
 
-  port = gvc_mixer_stream_get_port (stream);
+  port = stream_get_port (stream);
   if (!port)
     return FALSE;
 
@@ -146,7 +157,7 @@ on_output_stream_port_changed (GvcMixerStream *stream, GParamSpec *pspec, gpoint
   GvcMixerControl *mixer_control;
 
   mixer_control = phosh_audio_manager_get_mixer_control (self->audio_manager);
-  port = gvc_mixer_stream_get_port (stream);
+  port = stream_get_port (stream);
   if (port)
     g_debug ("Port changed: %s (%s)", port->human_port ?: port->port, port->port);
 
