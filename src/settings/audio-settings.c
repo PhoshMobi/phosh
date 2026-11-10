@@ -215,6 +215,9 @@ vol_bar_value_changed_cb (PhoshChannelBar *bar, PhoshAudioSettings *self)
   double volume, rounded;
   g_autofree char *name = NULL;
 
+  if (self->setting_volume)
+    return;
+
   if (!self->output_stream)
     self->output_stream = g_object_ref (phosh_audio_manager_get_default_sink (self->audio_manager));
 
