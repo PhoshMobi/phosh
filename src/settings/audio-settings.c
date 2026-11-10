@@ -381,8 +381,6 @@ phosh_audio_settings_init (PhoshAudioSettings *self)
   gtk_widget_init_template (GTK_WIDGET (self));
 
   mixer_control = phosh_audio_manager_get_mixer_control (self->audio_manager);
-  if (mixer_control)
-    g_return_if_fail (mixer_control);
 
   /* Volume slider */
   g_signal_connect_object (mixer_control,
