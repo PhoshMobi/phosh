@@ -23,6 +23,8 @@ PhoshAudioDevices *phosh_audio_manager_get_input_devices (PhoshAudioManager *sel
 PhoshAudioDevices *phosh_audio_manager_get_output_devices (PhoshAudioManager *self);
 GvcMixerControl *  phosh_audio_manager_get_mixer_control (PhoshAudioManager *self);
 GvcMixerStream *   phosh_audio_manager_get_default_sink (PhoshAudioManager *self);
+GvcMixerStream *   phosh_audio_manager_get_default_source (PhoshAudioManager *self);
+gboolean           phosh_audio_manager_get_input_active (PhoshAudioManager *self);
 void               phosh_audio_manager_change_input (PhoshAudioManager *self, guint id);
 void               phosh_audio_manager_change_output (PhoshAudioManager *self, guint id);
 
