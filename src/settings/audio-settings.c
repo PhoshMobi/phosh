@@ -68,6 +68,7 @@ static void
 update_output_vol_bar (PhoshAudioSettings *self)
 {
   GtkAdjustment *adj;
+  gboolean muted = gvc_mixer_stream_get_is_muted (self->output_stream);
 
   self->setting_volume = TRUE;
   phosh_channel_bar_set_base_volume (self->output_vol_bar,
@@ -76,8 +77,11 @@ update_output_vol_bar (PhoshAudioSettings *self)
                                       self->allow_volume_above_100_percent &&
                                       gvc_mixer_stream_get_can_decibel (self->output_stream));
   adj = phosh_channel_bar_get_adjustment (self->output_vol_bar);
-  g_debug ("Adjusting volume to %d", gvc_mixer_stream_get_volume (self->output_stream));
-  gtk_adjustment_set_value (adj, gvc_mixer_stream_get_volume (self->output_stream));
+  phosh_channel_bar_set_is_muted (self->output_vol_bar, muted);
+  if (!muted) {
+    g_debug ("Adjusting volume to %d", gvc_mixer_stream_get_volume (self->output_stream));
+    gtk_adjustment_set_value (adj, gvc_mixer_stream_get_volume (self->output_stream));
+  }
   self->setting_volume = FALSE;
 }
 
