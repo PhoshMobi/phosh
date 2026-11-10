@@ -65,29 +65,28 @@ G_DEFINE_TYPE (PhoshAudioSettings, phosh_audio_settings, GTK_TYPE_BIN)
 
 
 static void
-update_output_vol_bar (PhoshAudioSettings *self)
+update_vol_bar (PhoshAudioSettings *self, PhoshChannelBar *bar, GvcMixerStream *stream)
 {
   GtkAdjustment *adj;
-  gboolean muted = gvc_mixer_stream_get_is_muted (self->output_stream);
+  gboolean muted = gvc_mixer_stream_get_is_muted (stream);
 
   self->setting_volume = TRUE;
-  phosh_channel_bar_set_base_volume (self->output_vol_bar,
-                                     gvc_mixer_stream_get_base_volume (self->output_stream));
-  phosh_channel_bar_set_is_amplified (self->output_vol_bar,
+  phosh_channel_bar_set_base_volume (bar, gvc_mixer_stream_get_base_volume (stream));
+  phosh_channel_bar_set_is_amplified (bar,
                                       self->allow_volume_above_100_percent &&
-                                      gvc_mixer_stream_get_can_decibel (self->output_stream));
-  adj = phosh_channel_bar_get_adjustment (self->output_vol_bar);
-  phosh_channel_bar_set_is_muted (self->output_vol_bar, muted);
+                                      gvc_mixer_stream_get_can_decibel (stream));
+  adj = phosh_channel_bar_get_adjustment (bar);
+  phosh_channel_bar_set_is_muted (bar, muted);
   if (!muted) {
-    g_debug ("Adjusting volume to %d", gvc_mixer_stream_get_volume (self->output_stream));
-    gtk_adjustment_set_value (adj, gvc_mixer_stream_get_volume (self->output_stream));
+    g_debug ("Adjusting volume to %d", gvc_mixer_stream_get_volume (stream));
+    gtk_adjustment_set_value (adj, gvc_mixer_stream_get_volume (stream));
   }
   self->setting_volume = FALSE;
 }
 
 
 static void
-output_stream_notify_is_muted_cb (GvcMixerStream *stream, GParamSpec *pspec, gpointer data)
+stream_notify_is_muted_cb (GvcMixerStream *stream, GParamSpec *pspec, gpointer data)
 {
   PhoshAudioSettings *self = PHOSH_AUDIO_SETTINGS (data);
   gboolean muted;
@@ -96,18 +95,18 @@ output_stream_notify_is_muted_cb (GvcMixerStream *stream, GParamSpec *pspec, gpo
   if (!self->setting_volume) {
     phosh_channel_bar_set_is_muted (self->output_vol_bar, muted);
     if (!muted)
-      update_output_vol_bar (self);
+      update_vol_bar (self, self->output_vol_bar, stream);
   }
 }
 
 
 static void
-output_stream_notify_volume_cb (GvcMixerStream *stream, GParamSpec *pspec, gpointer data)
+stream_notify_volume_cb (GvcMixerStream *stream, GParamSpec *pspec, gpointer data)
 {
   PhoshAudioSettings *self = PHOSH_AUDIO_SETTINGS (data);
 
   if (!self->setting_volume)
-    update_output_vol_bar (self);
+    update_vol_bar (self, self->output_vol_bar, stream);
 }
 
 
@@ -202,12 +201,12 @@ mixer_control_output_update_cb (GvcMixerControl *mixer, guint id, gpointer data)
 
   g_signal_connect_object (self->output_stream,
                            "notify::volume",
-                           G_CALLBACK (output_stream_notify_volume_cb),
+                           G_CALLBACK (stream_notify_volume_cb),
                            self, 0);
 
   g_signal_connect_object (self->output_stream,
                            "notify::is-muted",
-                           G_CALLBACK (output_stream_notify_is_muted_cb),
+                           G_CALLBACK (stream_notify_is_muted_cb),
                            self, 0);
 
   g_signal_connect_object (self->output_stream,
@@ -216,7 +215,17 @@ mixer_control_output_update_cb (GvcMixerControl *mixer, guint id, gpointer data)
                            self, 0);
   on_output_stream_port_changed (self->output_stream, NULL, self);
 
-  update_output_vol_bar (self);
+  update_vol_bar (self, self->output_vol_bar, self->output_stream);
+}
+
+
+static void
+set_stream_volume (GvcMixerStream *stream, double rounded)
+{
+  if (gvc_mixer_stream_set_volume (stream, (pa_volume_t) rounded) != FALSE)
+    gvc_mixer_stream_push_volume (stream);
+
+  gvc_mixer_stream_change_is_muted (stream, (int) rounded == 0);
 }
 
 
@@ -239,10 +248,7 @@ vol_bar_value_changed_cb (PhoshChannelBar *bar, PhoshAudioSettings *self)
   g_debug ("Setting stream volume %lf (rounded: %lf) for bar '%s'", volume, rounded, name);
 
   g_return_if_fail (self->output_stream);
-  if (gvc_mixer_stream_set_volume (self->output_stream, (pa_volume_t) rounded) != FALSE)
-    gvc_mixer_stream_push_volume (self->output_stream);
-
-  gvc_mixer_stream_change_is_muted (self->output_stream, (int) rounded == 0);
+  set_stream_volume (self->output_stream, rounded);
 }
 
 
