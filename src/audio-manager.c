@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 Phosh.mobi e.V.
+ * Copyright (C) 2025-2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -42,19 +42,9 @@ phosh_audio_manager_dispose (GObject *object)
 
   g_clear_object (&self->output_devices);
   g_clear_object (&self->input_devices);
-
-  G_OBJECT_CLASS (phosh_audio_manager_parent_class)->dispose (object);
-}
-
-
-static void
-phosh_audio_manager_finalize (GObject *object)
-{
-  PhoshAudioManager *self = PHOSH_AUDIO_MANAGER (object);
-
   g_clear_object (&self->mixer_control);
 
-  G_OBJECT_CLASS (phosh_audio_manager_parent_class)->finalize (object);
+  G_OBJECT_CLASS (phosh_audio_manager_parent_class)->dispose (object);
 }
 
 
@@ -64,7 +54,6 @@ phosh_audio_manager_class_init (PhoshAudioManagerClass *klass)
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   object_class->dispose = phosh_audio_manager_dispose;
-  object_class->finalize = phosh_audio_manager_finalize;
 }
 
 
