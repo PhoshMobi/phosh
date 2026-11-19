@@ -31,16 +31,19 @@ enum {
   PROP_ICON_NAME,
   PROP_PROFILE,
   PROP_PRESENT,
+  PROP_DO_NOT_DISTURB,
   PROP_LAST_PROP
 };
 static GParamSpec *props[PROP_LAST_PROP];
 
 struct _PhoshFeedbackManager {
-  GObject parent;
+  GObject     parent;
 
   const char *profile;
   const char *icon_name;
   gboolean    inited;
+  gboolean    do_not_disturb;
+  char       *prev_profile;
 
   /* signal emission hooks */
   gulong      button_clicked_hook_id;
@@ -70,9 +73,65 @@ on_event_triggered (LfbEvent      *event,
 
 
 static void
-phosh_feedback_manager_get_property (GObject *object,
-                                     guint property_id,
-                                     GValue *value,
+phosh_feedback_manager_update (PhoshFeedbackManager *self)
+{
+  const char *icon_name = self->icon_name;
+  const char *profile = self->profile;
+
+  self->profile = lfb_get_feedback_profile ();
+  if (g_strcmp0 (self->profile, "quiet") == 0)
+    self->icon_name = PHOSH_FEEDBACK_ICON_QUIET;
+  else if (g_strcmp0 (self->profile, "silent") == 0)
+    self->icon_name = PHOSH_FEEDBACK_ICON_SILENT;
+  else
+    self->icon_name = PHOSH_FEEDBACK_ICON_FULL;
+
+  g_debug ("Feedback profile set to: '%s', icon '%s'", self->profile,  self->icon_name);
+
+  if (profile != self->profile)
+    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PROFILE]);
+  if (icon_name != self->icon_name)
+    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ICON_NAME]);
+}
+
+
+gboolean
+phosh_feedback_manager_get_do_not_disturb (PhoshFeedbackManager *self)
+{
+  g_return_val_if_fail (PHOSH_IS_FEEDBACK_MANAGER (self), FALSE);
+  return self->do_not_disturb;
+}
+
+
+void
+phosh_feedback_manager_set_do_not_disturb (PhoshFeedbackManager *self, gboolean do_not_disturb)
+{
+  g_return_if_fail (PHOSH_IS_FEEDBACK_MANAGER (self));
+  if (self->do_not_disturb == do_not_disturb)
+    return;
+
+  g_debug ("Do not disturb: %d", do_not_disturb);
+  self->do_not_disturb = do_not_disturb;
+  phosh_feedback_manager_update (self);
+
+  if (self->do_not_disturb) {
+    g_set_str (&self->prev_profile, phosh_feedback_manager_get_profile (self));
+    phosh_feedback_manager_set_profile (self, "silent");
+  } else {
+    /* Restore previous profile only if user didn't change it in between */
+    if (g_str_equal (phosh_feedback_manager_get_profile (self), "silent") &&
+        self->prev_profile)
+      phosh_feedback_manager_set_profile (self, self->prev_profile);
+  }
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_DO_NOT_DISTURB]);
+}
+
+
+static void
+phosh_feedback_manager_get_property (GObject    *object,
+                                     guint       property_id,
+                                     GValue     *value,
                                      GParamSpec *pspec)
 {
   PhoshFeedbackManager *self = PHOSH_FEEDBACK_MANAGER (object);
@@ -87,6 +146,9 @@ phosh_feedback_manager_get_property (GObject *object,
   case PROP_PRESENT:
     g_value_set_boolean (value, self->inited);
     break;
+  case PROP_DO_NOT_DISTURB:
+    g_value_set_boolean (value, self->do_not_disturb);
+    break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
     break;
@@ -95,27 +157,22 @@ phosh_feedback_manager_get_property (GObject *object,
 
 
 static void
-phosh_feedback_manager_update (PhoshFeedbackManager *self)
+phosh_feedback_manager_set_property (GObject      *object,
+                                     guint         property_id,
+                                     const GValue *value,
+                                     GParamSpec   *pspec)
 {
-  const char *icon_name = self->icon_name;
-  const char *profile = self->profile;
+  PhoshFeedbackManager *self = PHOSH_FEEDBACK_MANAGER (object);
 
-  self->profile = lfb_get_feedback_profile ();
-  if (g_strcmp0 (self->profile, "quiet") == 0)
-    self->icon_name = PHOSH_FEEDBACK_ICON_QUIET;
-  else if (g_strcmp0 (self->profile, "silent") == 0)
-    self->icon_name = PHOSH_FEEDBACK_ICON_SILENT;
-  else
-    self->icon_name = PHOSH_FEEDBACK_ICON_FULL;
-
-  g_debug("Feedback profile set to: '%s', icon '%s'", self->profile,  self->icon_name);
-
-  if (profile != self->profile)
-    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PROFILE]);
-  if (icon_name != self->icon_name)
-    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ICON_NAME]);
+  switch (property_id) {
+  case PROP_DO_NOT_DISTURB:
+    phosh_feedback_manager_set_do_not_disturb (self, g_value_get_boolean (value));
+    break;
+  default:
+    G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
+    break;
+  }
 }
-
 
 static void
 on_profile_changed (PhoshFeedbackManager *self, GParamSpec *psepc, LfbGdbusFeedback *proxy)
@@ -209,6 +266,7 @@ phosh_feedback_manager_finalize (GObject *object)
     self->inited = FALSE;
   }
 
+  g_clear_pointer (&self->prev_profile, g_free);
   clear_hook (&self->button_clicked_hook_id, "clicked", GTK_TYPE_BUTTON);
   clear_hook (&self->row_activated_hook_id, "row-activated", GTK_TYPE_LIST_BOX);
   clear_hook (&self->long_press_hook_id, "pressed", GTK_TYPE_GESTURE_LONG_PRESS);
@@ -226,6 +284,7 @@ phosh_feedback_manager_class_init (PhoshFeedbackManagerClass *klass)
   object_class->finalize = phosh_feedback_manager_finalize;
 
   object_class->get_property = phosh_feedback_manager_get_property;
+  object_class->set_property = phosh_feedback_manager_set_property;
 
   /**
    * PhoshFeedbackManager:icon-name:
@@ -254,6 +313,15 @@ phosh_feedback_manager_class_init (PhoshFeedbackManagerClass *klass)
     g_param_spec_boolean ("present", "", "",
                           FALSE,
                           G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY);
+  /**
+   * PhoshFeedbackManager:do-not-disturb:
+   *
+   * Whether DND is active
+   */
+  props[PROP_DO_NOT_DISTURB] =
+    g_param_spec_boolean ("do-not-disturb", "", "",
+                          FALSE,
+                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   g_object_class_install_properties (object_class, PROP_LAST_PROP, props);
 }

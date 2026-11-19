@@ -25,3 +25,5 @@ void                  phosh_feedback_manager_set_profile (PhoshFeedbackManager *
 void                  phosh_feedback_manager_trigger_feedback (PhoshFeedbackManager *self, const char *event);
 void                  phosh_trigger_feedback (const char *name, gboolean important);
 void                  phosh_feedback_manager_setup_event_hooks (PhoshFeedbackManager *self);
+void                  phosh_feedback_manager_set_do_not_disturb (PhoshFeedbackManager *self, gboolean do_not_disturb);
+gboolean              phosh_feedback_manager_get_do_not_disturb (PhoshFeedbackManager *self);
