@@ -22,9 +22,7 @@
  * Sends and configures user feedback
  */
 
-#define PHOSH_FEEDBACK_ICON_FULL "preferences-system-notifications-symbolic"
-#define PHOSH_FEEDBACK_ICON_QUIET "feedback-quiet-symbolic"
-#define PHOSH_FEEDBACK_ICON_SILENT "notifications-disabled-symbolic"
+#define PHOSH_FEEDBACK_ICON_FULL "notification-full-symbolic"
 
 enum {
   PROP_0,
@@ -40,7 +38,7 @@ struct _PhoshFeedbackManager {
   GObject     parent;
 
   const char *profile;
-  const char *icon_name;
+  char       *icon_name;
   gboolean    inited;
   gboolean    do_not_disturb;
   char       *prev_profile;
@@ -75,22 +73,20 @@ on_event_triggered (LfbEvent      *event,
 static void
 phosh_feedback_manager_update (PhoshFeedbackManager *self)
 {
-  const char *icon_name = self->icon_name;
+  g_autofree char *icon_name = g_strdup (self->icon_name);
   const char *profile = self->profile;
 
-  self->profile = lfb_get_feedback_profile ();
-  if (g_strcmp0 (self->profile, "quiet") == 0)
-    self->icon_name = PHOSH_FEEDBACK_ICON_QUIET;
-  else if (g_strcmp0 (self->profile, "silent") == 0)
-    self->icon_name = PHOSH_FEEDBACK_ICON_SILENT;
-  else
-    self->icon_name = PHOSH_FEEDBACK_ICON_FULL;
+  if (self->inited)
+    self->profile = lfb_get_feedback_profile ();
+  g_free (self->icon_name);
+  self->icon_name = g_strdup_printf ("notification-%s%s-symbolic", self->profile,
+                                     self->do_not_disturb ? "-dnd" : "");
 
   g_debug ("Feedback profile set to: '%s', icon '%s'", self->profile,  self->icon_name);
 
   if (profile != self->profile)
     g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PROFILE]);
-  if (icon_name != self->icon_name)
+  if (g_strcmp0 (icon_name, self->icon_name) != 0)
     g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ICON_NAME]);
 }
 
@@ -266,6 +262,7 @@ phosh_feedback_manager_finalize (GObject *object)
     self->inited = FALSE;
   }
 
+  g_clear_pointer (&self->icon_name, g_free);
   g_clear_pointer (&self->prev_profile, g_free);
   clear_hook (&self->button_clicked_hook_id, "clicked", GTK_TYPE_BUTTON);
   clear_hook (&self->row_activated_hook_id, "row-activated", GTK_TYPE_LIST_BOX);
@@ -330,7 +327,7 @@ phosh_feedback_manager_class_init (PhoshFeedbackManagerClass *klass)
 static void
 phosh_feedback_manager_init (PhoshFeedbackManager *self)
 {
-  self->icon_name = PHOSH_FEEDBACK_ICON_FULL;
+  g_set_str (&self->icon_name, PHOSH_FEEDBACK_ICON_FULL);
 }
 
 
