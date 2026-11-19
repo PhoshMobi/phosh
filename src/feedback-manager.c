@@ -11,6 +11,7 @@
 #include "phosh-config.h"
 
 #include "feedback-manager.h"
+#include "notifications/notify-manager.h"
 #include "shell-priv.h"
 #include "util.h"
 
@@ -42,6 +43,7 @@ struct _PhoshFeedbackManager {
   gboolean    inited;
   gboolean    do_not_disturb;
   char       *prev_profile;
+  gboolean    has_message;
 
   /* signal emission hooks */
   gulong      button_clicked_hook_id;
@@ -79,8 +81,10 @@ phosh_feedback_manager_update (PhoshFeedbackManager *self)
   if (self->inited)
     self->profile = lfb_get_feedback_profile ();
   g_free (self->icon_name);
-  self->icon_name = g_strdup_printf ("notification-%s%s-symbolic", self->profile,
-                                     self->do_not_disturb ? "-dnd" : "");
+  self->icon_name = g_strdup_printf ("notification-%s%s%s-symbolic",
+                                     self->profile,
+                                     self->do_not_disturb ? "-dnd" : "",
+                                     self->has_message ? "-message" : "");
 
   g_debug ("Feedback profile set to: '%s', icon '%s'", self->profile,  self->icon_name);
 
@@ -169,6 +173,20 @@ phosh_feedback_manager_set_property (GObject      *object,
     break;
   }
 }
+
+static void
+on_notification_count_changed (PhoshFeedbackManager *self,
+                               guint                 position,
+                               guint                 removed,
+                               guint                 added,
+                               GListModel           *list)
+{
+  g_return_if_fail (PHOSH_IS_FEEDBACK_MANAGER (self));
+  g_return_if_fail (G_IS_LIST_MODEL (list));
+  self->has_message = !!g_list_model_get_n_items (list);
+  phosh_feedback_manager_update (self);
+}
+
 
 static void
 on_profile_changed (PhoshFeedbackManager *self, GParamSpec *psepc, LfbGdbusFeedback *proxy)
@@ -327,6 +345,7 @@ phosh_feedback_manager_class_init (PhoshFeedbackManagerClass *klass)
 static void
 phosh_feedback_manager_init (PhoshFeedbackManager *self)
 {
+  self->profile = "full";
   g_set_str (&self->icon_name, PHOSH_FEEDBACK_ICON_FULL);
 }
 
@@ -409,19 +428,30 @@ phosh_trigger_feedback (const char *name, gboolean important)
 }
 
 /**
- * phosh_feedback_manager_setup_hooks:
+ * phosh_feedback_manager_setup_late:
  * @self: The feedback manager
  *
- * Setup signal emission hooks that trigger event feedback.
+ * Setup hooks and handlers to be run late during startup.
  */
 void
-phosh_feedback_manager_setup_event_hooks (PhoshFeedbackManager *self)
+phosh_feedback_manager_setup_late (PhoshFeedbackManager *self)
 {
+  GListModel *model;
   g_return_if_fail (PHOSH_IS_FEEDBACK_MANAGER (self));
 
+  /* Setup signal emission hooks that trigger event feedback. */
   self->button_clicked_hook_id = connect_hook ("clicked", GTK_TYPE_BUTTON, "button-pressed");
   self->row_activated_hook_id = connect_hook ("row-activated", GTK_TYPE_LIST_BOX, "button-pressed");
   self->long_press_hook_id = connect_hook ("pressed",
                                            GTK_TYPE_GESTURE_LONG_PRESS,
                                            "button-pressed");
+
+  /* We connect signal here as notify manager is not ready when feedback manager is constructed */
+  model = G_LIST_MODEL (phosh_notify_manager_get_list (phosh_notify_manager_get_default ()));
+  g_signal_connect_object (model,
+                           "items-changed",
+                           G_CALLBACK (on_notification_count_changed),
+                           self,
+                           G_CONNECT_SWAPPED);
+  on_notification_count_changed (self, 0, 0, 0, model);
 }
