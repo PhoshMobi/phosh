@@ -8,6 +8,7 @@
 
 #include "testlib-compositor.h"
 
+#include "dbus-name-watcher.h"
 #include "shell-priv.h"
 #include "background-manager.h"
 #include "phosh-wayland.h"
@@ -124,7 +125,9 @@ test_shell_new (PhoshTestCompositorFixture *fixture, gconstpointer unused)
   GLogLevelFlags flags;
   gboolean success;
   gboolean ready = FALSE;
+  g_autoptr (PhoshDBusNameWatcher) name_watcher = NULL;
 
+  name_watcher = phosh_dbus_name_watcher_get_default ();
   shell = phosh_test_get_shell (&flags);
   phosh_shell_set_default (shell);
 
@@ -144,6 +147,7 @@ test_shell_new (PhoshTestCompositorFixture *fixture, gconstpointer unused)
 
   g_debug ("Finalizing shell");
   g_assert_finalize_object (shell);
+  g_clear_object (&name_watcher);
 
   phosh_test_drain_events ();
 }
@@ -158,7 +162,9 @@ test_shell_new_two_outputs (PhoshTestCompositorFixture *fixture, gconstpointer u
   g_autoptr (GList) bgs = NULL;
   GLogLevelFlags flags;
   gboolean success;
+  g_autoptr (PhoshDBusNameWatcher) name_watcher = NULL;
 
+  name_watcher = phosh_dbus_name_watcher_get_default ();
   shell = phosh_test_get_shell (&flags);
   phosh_shell_set_default (shell);
 
@@ -180,6 +186,7 @@ test_shell_new_two_outputs (PhoshTestCompositorFixture *fixture, gconstpointer u
   g_assert_cmpint (g_list_length (bgs), ==, 2);
 
   g_assert_finalize_object (shell);
+  g_clear_object (&name_watcher);
 
   phosh_test_drain_events ();
 }

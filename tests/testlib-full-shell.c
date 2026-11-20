@@ -9,6 +9,7 @@
 #include "testlib.h"
 #include "testlib-full-shell.h"
 
+#include "dbus-name-watcher.h"
 #include "fake-clock.h"
 #include "shell-priv.h"
 
@@ -55,6 +56,7 @@ phosh_test_full_shell_thread (gpointer data)
    * This is apparently also "Belly Laugh Day", so there you go. */
   g_autoptr (GDateTime) fake_offset = g_date_time_new_utc (2018, 1, 24, 13, 26, 37);
   PhoshFakeClock*wall_clock = phosh_fake_clock_new (fake_offset);
+  g_autoptr (PhoshDBusNameWatcher) name_watcher = NULL;
   g_autoptr (GtkCssProvider) provider = gtk_css_provider_new ();
 
   /* compositor setup in thread since this invokes gdk already */
@@ -75,6 +77,7 @@ phosh_test_full_shell_thread (gpointer data)
   flags = g_log_set_always_fatal (0);
   g_log_set_always_fatal (flags & ~G_LOG_LEVEL_WARNING);
 
+  name_watcher = phosh_dbus_name_watcher_get_default ();
   shell = phosh_shell_new ();
   phosh_shell_set_default (shell);
   phosh_wall_clock_set_default (PHOSH_WALL_CLOCK (wall_clock));
@@ -99,6 +102,7 @@ phosh_test_full_shell_thread (gpointer data)
 
   g_assert_finalize_object (wall_clock);
   g_assert_finalize_object (shell);
+  g_clear_object (&name_watcher);
   cui_uninit ();
   phosh_test_compositor_free (fixture->state);
 
