@@ -68,6 +68,7 @@ static void
 update_output_vol_bar (PhoshAudioSettings *self)
 {
   GtkAdjustment *adj;
+  gboolean muted = gvc_mixer_stream_get_is_muted (self->output_stream);
 
   self->setting_volume = TRUE;
   phosh_channel_bar_set_base_volume (self->output_vol_bar,
@@ -76,8 +77,11 @@ update_output_vol_bar (PhoshAudioSettings *self)
                                       self->allow_volume_above_100_percent &&
                                       gvc_mixer_stream_get_can_decibel (self->output_stream));
   adj = phosh_channel_bar_get_adjustment (self->output_vol_bar);
-  g_debug ("Adjusting volume to %d", gvc_mixer_stream_get_volume (self->output_stream));
-  gtk_adjustment_set_value (adj, gvc_mixer_stream_get_volume (self->output_stream));
+  phosh_channel_bar_set_is_muted (self->output_vol_bar, muted);
+  if (!muted) {
+    g_debug ("Adjusting volume to %d", gvc_mixer_stream_get_volume (self->output_stream));
+    gtk_adjustment_set_value (adj, gvc_mixer_stream_get_volume (self->output_stream));
+  }
   self->setting_volume = FALSE;
 }
 
@@ -107,6 +111,17 @@ output_stream_notify_volume_cb (GvcMixerStream *stream, GParamSpec *pspec, gpoin
 }
 
 
+static const GvcMixerStreamPort *
+stream_get_port (GvcMixerStream *stream)
+{
+  /* gvc requires the stream to have ports before asking for the active one */
+  if (!gvc_mixer_stream_get_ports (stream))
+    return NULL;
+
+  return gvc_mixer_stream_get_port (stream);
+}
+
+
 static gboolean
 stream_uses_headphones (GvcMixerStream *stream)
 {
@@ -119,7 +134,7 @@ stream_uses_headphones (GvcMixerStream *stream)
     return TRUE;
   }
 
-  port = gvc_mixer_stream_get_port (stream);
+  port = stream_get_port (stream);
   if (!port)
     return FALSE;
 
@@ -142,7 +157,7 @@ on_output_stream_port_changed (GvcMixerStream *stream, GParamSpec *pspec, gpoint
   GvcMixerControl *mixer_control;
 
   mixer_control = phosh_audio_manager_get_mixer_control (self->audio_manager);
-  port = gvc_mixer_stream_get_port (stream);
+  port = stream_get_port (stream);
   if (port)
     g_debug ("Port changed: %s (%s)", port->human_port ?: port->port, port->port);
 
@@ -210,6 +225,9 @@ vol_bar_value_changed_cb (PhoshChannelBar *bar, PhoshAudioSettings *self)
 {
   double volume, rounded;
   g_autofree char *name = NULL;
+
+  if (self->setting_volume)
+    return;
 
   if (!self->output_stream)
     self->output_stream = g_object_ref (phosh_audio_manager_get_default_sink (self->audio_manager));
@@ -292,6 +310,7 @@ phosh_audio_settings_dispose (GObject *object)
   PhoshAudioSettings *self = PHOSH_AUDIO_SETTINGS (object);
 
   g_clear_object (&self->output_stream);
+  g_clear_object (&self->audio_manager);
 
   G_OBJECT_CLASS (phosh_audio_settings_parent_class)->dispose (object);
 }
@@ -362,8 +381,6 @@ phosh_audio_settings_init (PhoshAudioSettings *self)
   gtk_widget_init_template (GTK_WIDGET (self));
 
   mixer_control = phosh_audio_manager_get_mixer_control (self->audio_manager);
-  if (mixer_control)
-    g_return_if_fail (mixer_control);
 
   /* Volume slider */
   g_signal_connect_object (mixer_control,
