@@ -19,6 +19,9 @@
 
 #include <math.h>
 
+/* Shift zero-based ranges so their logarithms stay finite. */
+#define ZERO_LEVEL_SHIFT 1.0
+
 /**
  * PhoshBacklight:
  *
@@ -69,14 +72,15 @@ static void
 phosh_backlight_set_curve (PhoshBacklight *self)
 {
   PhoshBacklightPrivate *priv = phosh_backlight_get_instance_private (self);
+  double offset = priv->level.min == 0 ? ZERO_LEVEL_SHIFT : 0.0;
 
   if (priv->scale == PHOSH_BACKLIGHT_SCALE_NON_LINEAR) {
     priv->brightness.max = priv->level.max;
     priv->brightness.min = priv->level.min;
   } else {
     /* TODO: allow for display backlight specific curves */
-    priv->brightness.max = log10 (priv->level.max);
-    priv->brightness.min = log10 (priv->level.min);
+    priv->brightness.max = log10 (priv->level.max + offset);
+    priv->brightness.min = log10 (priv->level.min + offset);
   }
 }
 
@@ -85,12 +89,13 @@ static double
 phosh_backlight_level_to_brightness (PhoshBacklight *self, int level)
 {
   PhoshBacklightPrivate *priv = phosh_backlight_get_instance_private (self);
+  double offset = priv->level.min == 0 ? ZERO_LEVEL_SHIFT : 0.0;
   double brightness;
 
   if (priv->scale == PHOSH_BACKLIGHT_SCALE_NON_LINEAR)
     return level;
 
-  brightness = log10 (level);
+  brightness = log10 (level + offset);
   return CLAMP (brightness, priv->brightness.min, priv->brightness.max);
 }
 
@@ -99,12 +104,13 @@ static int
 phosh_backlight_brightness_to_level (PhoshBacklight *self, double brightness)
 {
   PhoshBacklightPrivate *priv = phosh_backlight_get_instance_private (self);
+  double offset = priv->level.min == 0 ? ZERO_LEVEL_SHIFT : 0.0;
   int level;
 
   if (priv->scale == PHOSH_BACKLIGHT_SCALE_NON_LINEAR)
     return round (brightness);
 
-  level = round (exp10 (brightness));
+  level = round (exp10 (brightness) - offset);
   return CLAMP (level, priv->level.min, priv->level.max);
 }
 
