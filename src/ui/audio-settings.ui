@@ -7,12 +7,29 @@
         <property name="visible">1</property>
         <property name="orientation">vertical</property>
         <child>
-          <object class="GtkBox" id="box_ouput_vol_slider">
+          <object class="GtkBox" id="box_vol_control">
             <property name="visible">1</property>
             <child>
-              <object class="PhoshChannelBar" id="output_vol_bar">
+              <object class="GtkBox" id="box_vol_sliders">
                 <property name="visible">1</property>
-                <property name="icon-name">audio-speakers</property>
+                <property name="orientation">vertical</property>
+                <child>
+                  <object class="PhoshChannelBar" id="output_vol_bar">
+                    <property name="visible">1</property>
+                    <property name="icon-name">audio-speakers</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkRevealer" id="revealer_input_vol">
+                    <property name="visible">1</property>
+                    <child>
+                      <object class="PhoshChannelBar" id="input_vol_bar">
+                        <property name="visible">1</property>
+                        <property name="icon-name">audio-input-microphone</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
               </object>
             </child>
             <child>
@@ -20,6 +37,8 @@
                 <property name="visible">1</property>
                 <property name="margin-start">6</property>
                 <property name="focus-on-click">0</property>
+                <property name="valign">center</property>
+                <property name="halign">center</property>
                 <style>
                   <class name="phosh-gear-button"/>
                 </style>
