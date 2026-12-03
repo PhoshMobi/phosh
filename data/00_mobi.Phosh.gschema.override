@@ -30,7 +30,7 @@ unlock-sim=true
 
 [mobi.phosh.shell:Phosh]
 # endeavour: https://gitlab.gnome.org/World/Endeavour/-/merge_requests/179
-force-adaptive=['firefox-esr.desktop', 'org.gnome.Todo.desktop']
+force-adaptive=['firefox-esr.desktop', 'org.gnome.Todo.desktop', 'org.mozilla.firefox-esr.desktop']
 
 [mobi.phosh.shell.plugins:Phosh]
 quick-settings=['wifi-hotspot-quick-setting', 'mobile-data-quick-setting', 'location-quick-setting']
