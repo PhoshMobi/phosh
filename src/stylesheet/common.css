@@ -407,6 +407,18 @@ phosh-app-grid separator {
   margin: 0 12px;
 }
 
+/*
+ * GTK3 renders the scrolled window overshoot indicator with two radial CSS
+ * gradients while the list is pulled past its end.
+ * This is expensive to compute for the rasterizer and the
+ * app grid is short enough that an edge is often visible.
+ */
+phosh-app-grid scrolledwindow overshoot {
+  background-image: none;
+  background-color: transparent;
+}
+
+
 phosh-app-grid-button button {
   font-size: 0.8rem;
   border-radius: 9px;
