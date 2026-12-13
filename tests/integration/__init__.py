@@ -118,6 +118,12 @@ class Phosh:
             stdout: {self.stdout}"""
 
         bus = dbus.SessionBus()
+        assert self.wait_for_dbus_name(
+            bus, "mobi.phosh.Shell.DebugControl"
+        ), f"""DebugControl name did not appear in time: exit status: {self.process.poll()}
+            stderr: {self.stderr}
+            stdout: {self.stdout}"""
+
         proxy = bus.get_object(
             "mobi.phosh.Shell.DebugControl", "/mobi/phosh/Shell/DebugControl"
         )
@@ -128,6 +134,24 @@ class Phosh:
 
         print("Phosh ready")
         return self
+
+    def wait_for_dbus_name(self, bus, name, timeout=5):
+        """Wait for a busname to show up"""
+        step = 0.5
+
+        while True:
+            if bus.name_has_owner(name):
+                return True
+
+            # Phosh died while we were waiting
+            if self.process.poll() is not None:
+                return False
+
+            if timeout <= 0:
+                return False
+
+            time.sleep(step)
+            timeout -= step
 
     def wait_for_output(
         self, stdout_msg=None, stderr_msg=None, timeout=5, ignore_present=False
