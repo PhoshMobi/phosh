@@ -342,22 +342,28 @@ int
 main (int   argc,
       char *argv[])
 {
-  g_autoptr (PhoshMetainfoCache) cache = phosh_metainfo_cache_get_default();
+  g_autoptr (PhoshMetainfoCache) cache = phosh_metainfo_cache_get_default ();
 
   gtk_test_init (&argc, &argv, NULL);
 
-  g_test_add_func("/phosh/app-grid-button/new", test_phosh_app_grid_button_new);
-  g_test_add_func("/phosh/app-grid-button/new_favorite", test_phosh_app_grid_button_new_favorite);
-  g_test_add_func("/phosh/app-grid-button/set_app_info", test_phosh_app_grid_button_set_app_info);
-  g_test_add_func("/phosh/app-grid-button/set_mode", test_phosh_app_grid_button_set_mode);
-  g_test_add_func("/phosh/app-grid-button/set_invalid_mode", test_phosh_app_grid_button_set_invalid_mode);
-  g_test_add_func("/phosh/app-grid-button/null_app_info", test_phosh_app_grid_button_null_app_info);
-  g_test_add_func("/phosh/app-grid-button/menu", test_phosh_app_grid_button_menu);
-  g_test_add_func("/phosh/app-grid-button/is_favorite", test_phosh_app_grid_button_is_favorite);
-  g_test_add_func("/phosh/app-grid-button/folder_add_action", test_phosh_app_grid_button_folder_add_action);
-  g_test_add_func("/phosh/app-grid-button/folder_new_action", test_phosh_app_grid_button_folder_new_action);
-  g_test_add_func("/phosh/app-grid-button/folder_remove_action", test_phosh_app_grid_button_folder_remove_action);
-  g_test_add_func("/phosh/app-grid-button/clean_up_empty_folder", test_phosh_app_grid_button_clean_up_empty_folder);
+  g_test_add_func ("/phosh/app-grid-button/new", test_phosh_app_grid_button_new);
+  g_test_add_func ("/phosh/app-grid-button/new_favorite", test_phosh_app_grid_button_new_favorite);
+  g_test_add_func ("/phosh/app-grid-button/set_app_info", test_phosh_app_grid_button_set_app_info);
+  g_test_add_func ("/phosh/app-grid-button/set_mode", test_phosh_app_grid_button_set_mode);
+  g_test_add_func ("/phosh/app-grid-button/set_invalid_mode",
+                   test_phosh_app_grid_button_set_invalid_mode);
+  g_test_add_func ("/phosh/app-grid-button/null_app_info",
+                   test_phosh_app_grid_button_null_app_info);
+  g_test_add_func ("/phosh/app-grid-button/menu", test_phosh_app_grid_button_menu);
+  g_test_add_func ("/phosh/app-grid-button/is_favorite", test_phosh_app_grid_button_is_favorite);
+  g_test_add_func ("/phosh/app-grid-button/folder_add_action",
+                   test_phosh_app_grid_button_folder_add_action);
+  g_test_add_func ("/phosh/app-grid-button/folder_new_action",
+                   test_phosh_app_grid_button_folder_new_action);
+  g_test_add_func ("/phosh/app-grid-button/folder_remove_action",
+                   test_phosh_app_grid_button_folder_remove_action);
+  g_test_add_func ("/phosh/app-grid-button/clean_up_empty_folder",
+                   test_phosh_app_grid_button_clean_up_empty_folder);
 
-  return g_test_run();
+  return g_test_run ();
 }
