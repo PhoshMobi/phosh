@@ -312,12 +312,12 @@ test_phosh_app_grid_button_clean_up_empty_folder (void)
   const char *folders[] = {"spam", NULL};
   g_auto (GStrv) new_folders = NULL;
   g_autoptr (PhoshFolderInfo) folder_info = phosh_folder_info_new_from_folder_path ("spam");
-  g_autoptr (GAppInfo) first_info = G_APP_INFO (g_desktop_app_info_new ("demo.app.First.desktop"));
-  g_autoptr (GAppInfo) second_info = G_APP_INFO (g_desktop_app_info_new ("demo.app.Second.desktop"));
+  GAppInfo *first_info = G_APP_INFO (g_desktop_app_info_new ("demo.app.First.desktop"));
+  GAppInfo *second_info = G_APP_INFO (g_desktop_app_info_new ("demo.app.Second.desktop"));
   g_autoptr (GSettings) settings = g_settings_new (PHOSH_FOLDERS_SCHEMA_ID);
   GActionGroup *actions;
-  GtkWidget *first_btn = phosh_app_grid_button_new (first_info);
-  GtkWidget *second_btn = phosh_app_grid_button_new (second_info);
+  GtkWidget *first_btn = g_object_ref_sink (phosh_app_grid_button_new (first_info));
+  GtkWidget *second_btn = g_object_ref_sink (phosh_app_grid_button_new (second_info));
 
   g_settings_set_strv (settings, "folder-children", folders);
   phosh_folder_info_add_app_info (folder_info, first_info);
@@ -335,6 +335,12 @@ test_phosh_app_grid_button_clean_up_empty_folder (void)
   g_action_group_activate_action (actions, "folder-remove", NULL);
   new_folders = g_settings_get_strv (settings, "folder-children");
   g_assert_cmpstrv (new_folders, (const char *[]) { NULL });
+
+  g_assert_finalize_object (first_btn);
+  g_assert_finalize_object (second_btn);
+
+  g_assert_finalize_object (first_info);
+  g_assert_finalize_object (second_info);
 }
 
 
