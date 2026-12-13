@@ -11,7 +11,7 @@
 
 G_BEGIN_DECLS
 
-#define PHOSH_TYPE_FEEDBACK_INFO (phosh_feedback_info_get_type())
+#define PHOSH_TYPE_FEEDBACK_INFO (phosh_feedback_info_get_type ())
 
 G_DECLARE_FINAL_TYPE (PhoshFeedbackInfo, phosh_feedback_info, PHOSH, FEEDBACK_INFO, PhoshStatusIcon)
 

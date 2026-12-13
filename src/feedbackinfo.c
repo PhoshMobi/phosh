@@ -28,12 +28,12 @@ enum {
 static GParamSpec *props[PROP_LAST_PROP];
 
 typedef struct _PhoshFeedbackInfo {
-  PhoshStatusIcon parent;
+  PhoshStatusIcon       parent;
 
   PhoshFeedbackManager *manager;
-  gboolean              present;
-  gboolean              enabled;
-  gboolean              indicate;
+  gboolean present;
+  gboolean enabled;
+  gboolean indicate;
 } PhoshFeedbackInfo;
 
 
@@ -134,20 +134,20 @@ on_icon_changed (PhoshFeedbackInfo *self, GParamSpec *psepc, gpointer unused)
 static void
 phosh_feedback_info_constructed (GObject *object)
 {
-  PhoshFeedbackInfo *self = PHOSH_FEEDBACK_INFO(object);
+  PhoshFeedbackInfo *self = PHOSH_FEEDBACK_INFO (object);
   PhoshShell *shell = phosh_shell_get_default ();
 
   G_OBJECT_CLASS (phosh_feedback_info_parent_class)->constructed (object);
 
-  self->manager = g_object_ref(phosh_shell_get_feedback_manager (shell));
+  self->manager = g_object_ref (phosh_shell_get_feedback_manager (shell));
 
   g_signal_connect_swapped (self->manager,
                             "notify::profile",
-                            G_CALLBACK(on_profile_changed),
+                            G_CALLBACK (on_profile_changed),
                             self);
   g_signal_connect_swapped (self->manager,
                             "notify::icon-name",
-                            G_CALLBACK(on_icon_changed),
+                            G_CALLBACK (on_icon_changed),
                             self);
   on_profile_changed (self, NULL, NULL);
   on_icon_changed (self, NULL, NULL);
@@ -161,7 +161,7 @@ phosh_feedback_info_constructed (GObject *object)
 static void
 phosh_feedback_info_dispose (GObject *object)
 {
-  PhoshFeedbackInfo *self = PHOSH_FEEDBACK_INFO(object);
+  PhoshFeedbackInfo *self = PHOSH_FEEDBACK_INFO (object);
 
   if (self->manager) {
     g_signal_handlers_disconnect_by_data (self->manager, self);
