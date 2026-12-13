@@ -29,6 +29,7 @@
               <object class="GtkSwitch" id="dnd_switch">
                 <property name="visible">1</property>
                 <property name="valign">center</property>
+                <signal name="notify::active" handler="on_dnd_switch_activated" swapped="true"/>
               </object>
             </child>
           </object>

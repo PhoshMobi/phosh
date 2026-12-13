@@ -311,7 +311,7 @@
                             <child>
                               <object class="PhoshRevealer">
                                 <property name="visible">1</property>
-                                <property name="show-child" bind-source="feedback_info" bind-property="muted" bind-flags="sync-create"/>
+                                <property name="show-child" bind-source="feedback_info" bind-property="indicate" bind-flags="sync-create"/>
                                 <property name="child">feedback_info</property>
                               </object>
                             </child>

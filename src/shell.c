@@ -921,7 +921,7 @@ setup_idle_cb (PhoshShell *self)
 
   setup_primary_monitor_signal_handlers (self);
   /* Setup event hooks late so state changes in UI files don't trigger feedback */
-  phosh_feedback_manager_setup_event_hooks (priv->feedback_manager);
+  phosh_feedback_manager_setup_late (priv->feedback_manager);
 
   /* Export the debug interface late so everything is up when the name appears */
   phosh_debug_control_set_exported (priv->debug_control, TRUE);
