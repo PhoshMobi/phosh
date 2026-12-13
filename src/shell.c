@@ -46,7 +46,7 @@
 #include "docked-manager.h"
 #include "emergency-calls-manager.h"
 #include "fader.h"
-#include "feedbackinfo.h"
+#include "feedback-info.h"
 #include "feedback-manager.h"
 #include "gnome-shell-manager.h"
 #include "gtk-mount-manager.h"

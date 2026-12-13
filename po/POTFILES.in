@@ -42,7 +42,7 @@ src/emergency-menu.c
 src/end-session-dialog.c
 src/fader.c
 src/favorite-list-model.c
-src/feedbackinfo.c
+src/feedback-info.c
 src/feedback-manager.c
 src/home.c
 src/idle-manager.c
