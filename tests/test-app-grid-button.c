@@ -10,6 +10,8 @@
 #include "favorite-list-model.h"
 #include "metainfo-cache.h"
 
+#include <gio/gdesktopappinfo.h>
+
 
 static void
 test_phosh_app_grid_button_new (void)
@@ -343,6 +345,43 @@ test_phosh_app_grid_button_clean_up_empty_folder (void)
   g_assert_finalize_object (second_info);
 }
 
+/* No asserts per-se but our ASAN tests would hit errors */
+static void
+test_phosh_app_grid_button_preload_icon (void)
+{
+  g_autoptr (GKeyFile) keyfile = g_key_file_new ();
+  g_autoptr (GAppInfo) info = NULL;
+  GtkWidget *win, *box, *btn;
+
+  g_key_file_set_string (keyfile, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_TYPE,
+                         G_KEY_FILE_DESKTOP_TYPE_APPLICATION);
+  g_key_file_set_string (keyfile, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_NAME, "foo");
+  g_key_file_set_string (keyfile, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_EXEC, "true");
+  g_key_file_set_string (keyfile, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_ICON,
+                         "image-missing");
+  info = G_APP_INFO (g_desktop_app_info_new_from_keyfile (keyfile));
+  g_assert_nonnull (info);
+
+  /* Button goes away while its icon is still queued */
+  btn = phosh_app_grid_button_new (info);
+  gtk_widget_destroy (btn);
+  while (g_main_context_iteration (NULL, FALSE));
+
+  win = gtk_window_new (GTK_WINDOW_TOPLEVEL);
+  box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+  gtk_container_add (GTK_CONTAINER (win), box);
+  for (int i = 0; i < 3; i++)
+    gtk_container_add (GTK_CONTAINER (box), phosh_app_grid_button_new (info));
+  btn = phosh_app_grid_button_new (info);
+  while (g_main_context_iteration (NULL, FALSE));
+  gtk_widget_destroy (btn);
+
+  gtk_widget_show_all (win);
+  gtk_test_widget_wait_for_draw (win);
+
+  gtk_widget_destroy (win);
+}
+
 
 int
 main (int   argc,
@@ -370,6 +409,7 @@ main (int   argc,
                    test_phosh_app_grid_button_folder_remove_action);
   g_test_add_func ("/phosh/app-grid-button/clean_up_empty_folder",
                    test_phosh_app_grid_button_clean_up_empty_folder);
+  g_test_add_func ("/phosh/app-grid-button/preload_icon", test_phosh_app_grid_button_preload_icon);
 
   return g_test_run ();
 }

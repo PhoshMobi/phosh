@@ -20,6 +20,8 @@
 #include "shell-priv.h"
 #include "util.h"
 
+#define PRELOADED_ICON_KEY "phosh-btn-preloaded-icon"
+
 /**
  * PhoshAppGridButton:
  *
@@ -65,6 +67,10 @@ enum {
   N_SIGNALS
 };
 static guint signals[N_SIGNALS];
+
+/* Queue of buttons to load the icon for */
+static GQueue preload_queue = G_QUEUE_INIT;
+static guint preload_id;
 
 static void
 phosh_app_grid_button_set_property (GObject      *object,
@@ -113,6 +119,17 @@ phosh_app_grid_button_get_property (GObject    *object,
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
     break;
   }
+}
+
+
+static void
+phosh_app_grid_button_dispose (GObject *object)
+{
+  PhoshAppGridButton *self = PHOSH_APP_GRID_BUTTON (object);
+
+  g_queue_remove (&preload_queue, self);
+
+  G_OBJECT_CLASS (phosh_app_grid_button_parent_class)->dispose (object);
 }
 
 
@@ -217,6 +234,137 @@ activate_cb (PhoshAppGridButton *self)
 }
 
 
+static GtkIconInfo *
+lookup_icon (PhoshAppGridButton *self)
+{
+  PhoshAppGridButtonPrivate *priv = phosh_app_grid_button_get_instance_private (self);
+  GtkIconLookupFlags flags;
+  GIcon *icon = NULL;
+  int size, scale;
+
+  gtk_image_get_gicon (GTK_IMAGE (priv->icon), &icon, NULL);
+  size = gtk_image_get_pixel_size (GTK_IMAGE (priv->icon));
+  scale = gtk_widget_get_scale_factor (priv->icon);
+
+  /* See `get_icon_lookup_flags` */
+  flags = GTK_ICON_LOOKUP_USE_BUILTIN | GTK_ICON_LOOKUP_FORCE_SIZE;
+  if (gtk_widget_get_direction (priv->icon) == GTK_TEXT_DIR_RTL)
+    flags |= GTK_ICON_LOOKUP_DIR_RTL;
+  else
+    flags |= GTK_ICON_LOOKUP_DIR_LTR;
+
+  return gtk_icon_theme_lookup_by_gicon_for_scale (gtk_icon_theme_get_default (),
+                                                   icon,
+                                                   size,
+                                                   scale,
+                                                   flags);
+}
+
+
+static gboolean
+has_preloaded_icon (PhoshAppGridButton *self, GtkIconInfo *icon_info)
+{
+  PhoshAppGridButtonPrivate *priv = phosh_app_grid_button_get_instance_private (self);
+
+  /* icon_info from GTK's lookup will no longer match ours when scale or theme changed */
+  return icon_info == g_object_get_data (G_OBJECT (priv->info), PRELOADED_ICON_KEY);
+}
+
+
+static void
+load_icon (PhoshAppGridButton *self)
+{
+  PhoshAppGridButtonPrivate *priv = phosh_app_grid_button_get_instance_private (self);
+  g_autoptr (GtkIconInfo) icon_info = NULL;
+  g_autoptr (GdkPixbuf) pixbuf = NULL;
+
+  icon_info = lookup_icon (self);
+  /* Symbolic icons are recolored on draw, nothing to preload */
+  if (icon_info == NULL || gtk_icon_info_is_symbolic (icon_info))
+    return;
+
+  /* Another button of the same app loaded it already */
+  if (has_preloaded_icon (self, icon_info))
+    return;
+
+  /* This is the actual image load that fills the cache entry later draws of the button pick up
+   * (if we got the flags correct above) */
+  pixbuf = gtk_icon_info_load_icon (icon_info, NULL);
+  /* Let GtkImage handle broken icons */
+  if (pixbuf == NULL)
+    return;
+
+  /* Keep icon info alive as long as the app-info is around. This way
+   * buttons recreated on search or app mode changes don't need to
+   * load it again. */
+  g_object_set_data_full (G_OBJECT (priv->info),
+                          PRELOADED_ICON_KEY,
+                          g_steal_pointer (&icon_info),
+                          g_object_unref);
+}
+
+
+static gboolean
+on_preload_idle (gpointer unused)
+{
+  PhoshAppGridButton *self = g_queue_pop_head (&preload_queue);
+
+  if (self)
+    load_icon (self);
+
+  if (!g_queue_is_empty (&preload_queue))
+    return G_SOURCE_CONTINUE;
+
+  preload_id = 0;
+  return G_SOURCE_REMOVE;
+}
+
+/**
+ * preload_icon:
+ * @self: The button to load the icon for
+ *
+ * Preload icons in idle to avoid sync load on initial draw.
+ */
+static void
+preload_icon (PhoshAppGridButton *self)
+{
+  PhoshAppGridButtonPrivate *priv = phosh_app_grid_button_get_instance_private (self);
+
+  g_queue_remove (&preload_queue, self);
+
+  if (gtk_image_get_storage_type (GTK_IMAGE (priv->icon)) != GTK_IMAGE_GICON)
+    return;
+
+  if (g_object_get_data (G_OBJECT (priv->info), PRELOADED_ICON_KEY)) {
+    g_autoptr (GtkIconInfo) icon_info = lookup_icon (self);
+
+    if (has_preloaded_icon (self, icon_info))
+      return;
+  }
+
+  g_queue_push_tail (&preload_queue, self);
+  if (preload_id)
+    return;
+
+  preload_id = g_idle_add_full (G_PRIORITY_LOW, on_preload_idle, NULL, NULL);
+  g_source_set_name_by_id (preload_id, "[phosh] app-grid-button preload icons");
+}
+
+
+static void
+on_icon_theme_changed (PhoshAppGridButton *self, GtkIconTheme *icon_theme)
+{
+  preload_icon (self);
+}
+
+
+static void
+on_scale_factor_changed (PhoshAppGridButton *self, GParamSpec *pspec, gpointer unused)
+{
+  preload_icon (self);
+}
+
+
 static void
 phosh_app_grid_button_class_init (PhoshAppGridButtonClass *klass)
 {
@@ -225,6 +373,7 @@ phosh_app_grid_button_class_init (PhoshAppGridButtonClass *klass)
 
   object_class->set_property = phosh_app_grid_button_set_property;
   object_class->get_property = phosh_app_grid_button_get_property;
+  object_class->dispose = phosh_app_grid_button_dispose;
   object_class->finalize = phosh_app_grid_button_finalize;
 
   props[PROP_APP_INFO] =
@@ -680,6 +829,13 @@ phosh_app_grid_button_init (PhoshAppGridButton *self)
   gtk_popover_bind_model (GTK_POPOVER (priv->popover),
                           G_MENU_MODEL (priv->menu),
                           NULL);
+
+  g_signal_connect_object (gtk_icon_theme_get_default (),
+                           "changed",
+                           G_CALLBACK (on_icon_theme_changed),
+                           self,
+                           G_CONNECT_SWAPPED);
+  g_signal_connect (self, "notify::scale-factor", G_CALLBACK (on_scale_factor_changed), NULL);
 }
 
 
@@ -782,6 +938,7 @@ phosh_app_grid_button_set_app_info (PhoshAppGridButton *self,
       }
       gtk_image_set_from_gicon (GTK_IMAGE (priv->icon), icon, -1);
     }
+    preload_icon (self);
 
     gtk_widget_set_sensitive (GTK_WIDGET (self), TRUE);
 
@@ -821,6 +978,7 @@ phosh_app_grid_button_set_app_info (PhoshAppGridButton *self,
   } else {
     phosh_app_grid_base_button_set_label (PHOSH_APP_GRID_BASE_BUTTON (self), _("Application"));
     gtk_image_set_from_icon_name (GTK_IMAGE (priv->icon), PHOSH_APP_UNKNOWN_ICON, -1);
+    preload_icon (self);
 
     gtk_widget_set_sensitive (GTK_WIDGET (self), FALSE);
   }
