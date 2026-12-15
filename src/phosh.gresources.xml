@@ -85,15 +85,12 @@
     <file alias="network-vpn-disabled-symbolic.svg">../data/icons/network-vpn-disabled-symbolic.svg</file>
     <file alias="network-wireless-disabled-symbolic.svg">../data/icons/network-wireless-disabled-symbolic.svg</file>
     <file alias="no-notifications-symbolic.svg">../data/icons/no-notifications-symbolic.svg</file>
-    <file alias="notification-full-dnd-message-symbolic.svg">../data/icons/notification-full-dnd-message-symbolic.svg</file>
     <file alias="notification-full-dnd-symbolic.svg">../data/icons/notification-full-dnd-symbolic.svg</file>
     <file alias="notification-full-message-symbolic.svg">../data/icons/notification-full-message-symbolic.svg</file>
     <file alias="notification-full-symbolic.svg">../data/icons/notification-full-symbolic.svg</file>
-    <file alias="notification-quiet-dnd-message-symbolic.svg">../data/icons/notification-quiet-dnd-message-symbolic.svg</file>
     <file alias="notification-quiet-dnd-symbolic.svg">../data/icons/notification-quiet-dnd-symbolic.svg</file>
     <file alias="notification-quiet-message-symbolic.svg">../data/icons/notification-quiet-message-symbolic.svg</file>
     <file alias="notification-quiet-symbolic.svg">../data/icons/notification-quiet-symbolic.svg</file>
-    <file alias="notification-silent-dnd-message-symbolic.svg">../data/icons/notification-silent-dnd-message-symbolic.svg</file>
     <file alias="notification-silent-dnd-symbolic.svg">../data/icons/notification-silent-dnd-symbolic.svg</file>
     <file alias="notification-silent-message-symbolic.svg">../data/icons/notification-silent-message-symbolic.svg</file>
     <file alias="notification-silent-symbolic.svg">../data/icons/notification-silent-symbolic.svg</file>
