@@ -68,6 +68,7 @@ lockscreen_plugins = [
 ]
 
 quick_setting_plugins = [
+  'app-tray-quick-setting',
   'caffeine-quick-setting',
   'dark-mode-quick-setting',
   'location-quick-setting',
