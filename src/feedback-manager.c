@@ -76,15 +76,14 @@ static void
 phosh_feedback_manager_update (PhoshFeedbackManager *self)
 {
   g_autofree char *icon_name = g_strdup (self->icon_name);
+  char *noti_state;
   const char *profile = self->profile;
 
   if (self->inited)
     self->profile = lfb_get_feedback_profile ();
   g_free (self->icon_name);
-  self->icon_name = g_strdup_printf ("notification-%s%s%s-symbolic",
-                                     self->profile,
-                                     self->do_not_disturb ? "-dnd" : "",
-                                     self->has_message ? "-message" : "");
+  noti_state = self->do_not_disturb ? "-dnd" : self->has_message ? "-message" : "";
+  self->icon_name = g_strdup_printf ("notification-%s%s-symbolic", self->profile, noti_state);
 
   g_debug ("Feedback profile set to: '%s', icon '%s'", self->profile,  self->icon_name);
 
