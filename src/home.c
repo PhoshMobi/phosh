@@ -645,13 +645,13 @@ on_drag_state_changed (PhoshHome *self)
       self->focus_app_search = FALSE;
     }
     phosh_home_set_background_alpha (self, 1.0);
-    phosh_overview_reset (self->overview);
     g_clear_pointer (&self->thumbnail_overlay, phosh_cp_widget_destroy);
     break;
   case PHOSH_DRAG_SURFACE_STATE_FOLDED:
     state = PHOSH_HOME_STATE_FOLDED;
     phosh_home_set_background_alpha (self, 0.0);
     phosh_overview_set_active_activity_opacity (self->overview, 1.0);
+    phosh_overview_reset (self->overview);
     g_clear_pointer (&self->thumbnail_overlay, phosh_cp_widget_destroy);
     self->launching = FALSE;
     break;
