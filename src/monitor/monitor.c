@@ -234,6 +234,17 @@ static const struct zxdg_output_v1_listener xdg_output_v1_listener =
 
 
 static void
+update_power_mode (PhoshMonitor *self, PhoshMonitorPowerSaveMode mode)
+{
+  if (self->power_mode == mode)
+    return;
+
+  self->power_mode = mode;
+  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
+}
+
+
+static void
 wlr_output_power_handle_mode(void *data,
                              struct zwlr_output_power_v1 *output_power,
                              enum zwlr_output_power_v1_mode mode)
@@ -256,8 +267,7 @@ wlr_output_power_handle_mode(void *data,
     g_return_if_reached ();
   }
 
-  self->power_mode = m;
-  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
+  update_power_mode (self, m);
 }
 
 
@@ -269,6 +279,10 @@ wlr_output_power_handle_failed(void *data,
 
   g_return_if_fail (PHOSH_IS_MONITOR (self));
   g_warning("Failed to set output power mode for %s\n", self->name);
+
+  g_clear_pointer (&self->wlr_output_power, zwlr_output_power_v1_destroy);
+  /* We no longer have a valid object, assume `on` as we don't know any better */
+  update_power_mode (self, PHOSH_MONITOR_POWER_SAVE_MODE_ON);
 }
 
 
