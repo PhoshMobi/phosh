@@ -173,6 +173,18 @@ tests_manager = [
 ]
 
 # Unit tests
+if get_option('quick-setting-plugins')
+  t = executable(
+    'test-app-tray',
+    'test-app-tray.c',
+    '../plugins/app-tray-quick-setting/app-tray-sni.c',
+    app_tray_quick_setting_generated_sources,
+    include_directories: include_directories('../plugins/app-tray-quick-setting'),
+    dependencies: [testlib_dep, test_stubs_dep],
+  )
+  test('app-tray', t, env: test_env_unit, suite: ['unit'])
+endif
+
 foreach test : tests_unit
   t = executable(
     'test-@0@'.format(test),

@@ -2,6 +2,7 @@
 data/mobi.phosh.Shell.desktop.in.in
 data/phosh.session.desktop.in.in
 data/wayland-sessions/phosh.desktop
+plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in
 plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in
 plugins/calendar/calendar.desktop.in.in
 plugins/camera-status-icon/camera-status-icon.desktop.in.in
@@ -118,6 +119,8 @@ src/wifi-info.c
 src/wifi-manager.c
 src/wifi-status-page.c
 src/wwan-info.c
+plugins/app-tray-quick-setting/app-tray-quick-setting.c
+plugins/app-tray-quick-setting/qs.ui
 plugins/caffeine-quick-setting/caffeine-quick-setting.c
 plugins/caffeine-quick-setting/qs.ui
 plugins/caffeine-quick-setting/prefs/caffeine-quick-setting-prefs.c

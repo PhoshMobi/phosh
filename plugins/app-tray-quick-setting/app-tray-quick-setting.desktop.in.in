@@ -1,0 +1,8 @@
+[Plugin]
+# Translators: This is an internal id, no need to translate it
+Id=@name@
+Name=AppTray
+Types=quick-setting;
+Comment=Show running background and tray applications
+Plugin=@plugins_dir@/libphosh-plugin-@name@.so
+Icon=background-app-symbolic

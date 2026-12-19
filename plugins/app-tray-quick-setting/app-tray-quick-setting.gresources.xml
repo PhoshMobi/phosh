@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gresources>
+  <gresource prefix="/mobi/phosh/plugins/app-tray-quick-setting/">
+    <file preprocess="xml-stripblanks">app-tray-row.ui</file>
+    <file preprocess="xml-stripblanks">qs.ui</file>
+  </gresource>
+  <gresource prefix="/mobi/phosh/plugins/app-tray-quick-setting/icons">
+    <file preprocess="xml-stripblanks" alias="background-app-symbolic.svg">icons/background-app-symbolic.svg</file>
+  </gresource>
+</gresources>

@@ -1,2 +1,2 @@
 [mobi/phosh/shell/plugins]
-quick-settings=['caffeine-quick-setting', 'location-quick-setting', 'pomodoro-quick-setting', 'screenshot-quick-setting', 'wifi-hotspot-quick-setting']
+quick-settings=['app-tray-quick-setting', 'caffeine-quick-setting', 'location-quick-setting', 'pomodoro-quick-setting', 'screenshot-quick-setting', 'wifi-hotspot-quick-setting']

@@ -54,6 +54,10 @@
    phosh_camera_manager_get_type;
    phosh_camera_manager_get_in_use;
 
+   # App tray quick setting and MPRIS manager watch D-Bus name owners
+   phosh_dbus_name_watcher_get_type;
+   phosh_dbus_name_watcher_get_default;
+
    # Wi-Fi Hotspot plugin wants Wi-Fi Manager
    phosh_shell_get_wifi_manager;
    phosh_wifi_manager_get_type;

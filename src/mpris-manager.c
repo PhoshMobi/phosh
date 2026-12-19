@@ -10,6 +10,7 @@
 
 #include "phosh-config.h"
 
+#include "dbus-name-watcher.h"
 #include "mpris-dbus.h"
 #include "mpris-manager.h"
 #include "util.h"
@@ -36,20 +37,18 @@ enum {
 static GParamSpec *props[PROP_LAST_PROP];
 
 struct _PhoshMprisManager {
-  GObject                      parent;
+  GObject       parent;
 
-  GCancellable                *cancel;
+  GCancellable *cancel;
   /* Base interface to raise player */
   PhoshDBusMediaPlayer2       *mpris;
   /* Actual player controls */
   PhoshDBusMediaPlayer2Player *player;
-  GDBusConnection             *session_bus;
+  GDBusConnection *session_bus;
 
-  guint                        dbus_id;
+  gboolean         can_raise;
 
-  gboolean                     can_raise;
-
-  GListStore                  *known_players;
+  GListStore      *known_players;
 };
 G_DEFINE_TYPE (PhoshMprisManager, phosh_mpris_manager, G_TYPE_OBJECT)
 
@@ -95,11 +94,6 @@ phosh_mpris_manager_dispose (GObject *object)
 
   g_cancellable_cancel (self->cancel);
   g_clear_object (&self->cancel);
-
-  if (self->dbus_id) {
-    g_dbus_connection_signal_unsubscribe (self->session_bus, self->dbus_id);
-    self->dbus_id = 0;
-  }
 
   g_clear_object (&self->session_bus);
   g_clear_object (&self->mpris);
@@ -345,20 +339,13 @@ find_player (PhoshMprisManager *self)
 
 
 static void
-on_dbus_name_owner_changed (GDBusConnection *connection,
-                            const char      *sender_name,
-                            const char      *object_path,
-                            const char      *interface_name,
-                            const char      *signal_name,
-                            GVariant        *parameters,
-                            gpointer         user_data)
+on_dbus_name_owner_changed (PhoshMprisManager *self,
+                            const char        *name,
+                            const char        *from,
+                            const char        *to)
 {
-  PhoshMprisManager *self = PHOSH_MPRIS_MANAGER (user_data);
-  g_autofree char *name, *from, *to;
-
   g_return_if_fail (PHOSH_IS_MPRIS_MANAGER (self));
 
-  g_variant_get (parameters, "(sss)", &name, &from, &to);
   if (!is_valid_player (name))
     return;
 
@@ -383,6 +370,7 @@ on_bus_get_finished (GObject *source_object, GAsyncResult *res, gpointer user_da
   PhoshMprisManager *self = PHOSH_MPRIS_MANAGER (user_data);
   g_autoptr (GError) err = NULL;
   GDBusConnection *session_bus;
+  PhoshDBusNameWatcher *watcher;
 
   session_bus = g_bus_get_finish (res, &err);
   if (session_bus == NULL) {
@@ -393,17 +381,9 @@ on_bus_get_finished (GObject *source_object, GAsyncResult *res, gpointer user_da
   g_return_if_fail (PHOSH_IS_MPRIS_MANAGER (self));
   self->session_bus = session_bus;
   /* Listen for name owner changes to detect new mpris players */
-  /* We don't need to hold a ref since the callback won't be invoked after unsubscribe
-   * from the same thread */
-  self->dbus_id = g_dbus_connection_signal_subscribe (self->session_bus,
-                                                      "org.freedesktop.DBus",
-                                                      "org.freedesktop.DBus",
-                                                      "NameOwnerChanged",
-                                                      "/org/freedesktop/DBus",
-                                                      NULL,
-                                                      G_DBUS_SIGNAL_FLAGS_NONE,
-                                                      on_dbus_name_owner_changed,
-                                                      self, NULL);
+  watcher = phosh_dbus_name_watcher_get_default ();
+  g_signal_connect_object (watcher, "name-owner-changed",
+                           G_CALLBACK (on_dbus_name_owner_changed), self, G_CONNECT_SWAPPED);
   /* Find player initially */
   find_player (self);
 }
