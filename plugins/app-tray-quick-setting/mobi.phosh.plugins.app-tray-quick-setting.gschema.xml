@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="mobi.phosh.plugins.app-tray-quick-setting"
+          path="/mobi/phosh/plugins/app-tray-quick-setting/">
+    <key name="track-sni-apps" type="b">
+      <default>true</default>
+      <summary>Track StatusNotifierItem apps</summary>
+      <description>
+        Whether to list apps that register a StatusNotifierItem
+        (org.kde.StatusNotifierItem). When disabled the shell does not
+        own org.kde.StatusNotifierWatcher so apps can't register tray
+        icons with it.
+      </description>
+    </key>
+    <key name="track-background-apps" type="b">
+      <default>true</default>
+      <summary>Track background apps</summary>
+      <description>
+        Whether to list apps that the Background portal reports as
+        running without a visible window.
+      </description>
+    </key>
+  </schema>
+</schemalist>

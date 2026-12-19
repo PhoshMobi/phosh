@@ -16,6 +16,10 @@
 #include <gtk/gtk.h>
 #include <string.h>
 
+#define APP_TRAY_QUICK_SETTING_SCHEMA_ID "mobi.phosh.plugins.app-tray-quick-setting"
+#define KEY_TRACK_SNI_APPS               "track-sni-apps"
+#define KEY_TRACK_BACKGROUND_APPS        "track-background-apps"
+
 /**
  * PhoshAppTrayQuickSetting:
  *
@@ -29,6 +33,7 @@ struct _PhoshAppTrayQuickSetting {
   PhoshStatusIcon        *info;
   GtkListBox             *list_box;
 
+  GSettings              *settings;
   PhoshAppTraySni        *sni;
   PhoshAppTrayBackground *background;
   GListStore             *apps; /* The tray items followed by the background apps */
@@ -217,6 +222,17 @@ splice_apps (PhoshAppTrayQuickSetting *self,
 }
 
 
+/* The background apps follow the tray items in the combined model */
+static guint
+get_background_offset (PhoshAppTrayQuickSetting *self)
+{
+  if (self->sni == NULL)
+    return 0;
+
+  return g_list_model_get_n_items (phosh_app_tray_sni_get_items (self->sni));
+}
+
+
 static void
 on_sni_items_changed (PhoshAppTrayQuickSetting *self,
                       guint                     position,
@@ -235,9 +251,78 @@ on_background_items_changed (PhoshAppTrayQuickSetting *self,
                              guint                     added,
                              GListModel               *items)
 {
-  guint offset = g_list_model_get_n_items (phosh_app_tray_sni_get_items (self->sni));
+  splice_apps (self, items, get_background_offset (self), position, removed, added);
+}
 
-  splice_apps (self, items, offset, position, removed, added);
+
+static void
+set_track_sni (PhoshAppTrayQuickSetting *self, gboolean track)
+{
+  GListModel *items;
+
+  if (track == (self->sni != NULL))
+    return;
+
+  if (track) {
+    self->sni = phosh_app_tray_sni_new ();
+    items = phosh_app_tray_sni_get_items (self->sni);
+    g_signal_connect_object (items, "items-changed",
+                             G_CALLBACK (on_sni_items_changed),
+                             self,
+                             G_CONNECT_SWAPPED);
+    on_sni_items_changed (self, 0, 0, g_list_model_get_n_items (items), items);
+    return;
+  }
+
+  /* Dropping the object releases the watcher and host names */
+  items = phosh_app_tray_sni_get_items (self->sni);
+  g_signal_handlers_disconnect_by_data (items, self);
+  g_list_store_splice (self->apps, 0, g_list_model_get_n_items (items), NULL, 0);
+  g_clear_object (&self->sni);
+}
+
+
+static void
+set_track_background (PhoshAppTrayQuickSetting *self, gboolean track)
+{
+  GListModel *items;
+
+  if (track == (self->background != NULL))
+    return;
+
+  if (track) {
+    self->background = phosh_app_tray_background_new ();
+    items = phosh_app_tray_background_get_apps (self->background);
+    g_signal_connect_object (items, "items-changed",
+                             G_CALLBACK (on_background_items_changed),
+                             self,
+                             G_CONNECT_SWAPPED);
+    on_background_items_changed (self, 0, 0, g_list_model_get_n_items (items), items);
+    return;
+  }
+
+  items = phosh_app_tray_background_get_apps (self->background);
+  g_signal_handlers_disconnect_by_data (items, self);
+  g_list_store_splice (self->apps,
+                       get_background_offset (self),
+                       g_list_model_get_n_items (items),
+                       NULL,
+                       0);
+  g_clear_object (&self->background);
+}
+
+
+static void
+on_track_sni_changed (PhoshAppTrayQuickSetting *self)
+{
+  set_track_sni (self, g_settings_get_boolean (self->settings, KEY_TRACK_SNI_APPS));
+}
+
+
+static void
+on_track_background_changed (PhoshAppTrayQuickSetting *self)
+{
+  set_track_background (self, g_settings_get_boolean (self->settings, KEY_TRACK_BACKGROUND_APPS));
 }
 
 
@@ -311,6 +396,7 @@ phosh_app_tray_quick_setting_dispose (GObject *object)
 {
   PhoshAppTrayQuickSetting *self = PHOSH_APP_TRAY_QUICK_SETTING (object);
 
+  g_clear_object (&self->settings);
   g_clear_object (&self->background);
   g_clear_object (&self->sni);
   g_clear_object (&self->apps);
@@ -341,9 +427,6 @@ phosh_app_tray_quick_setting_class_init (PhoshAppTrayQuickSettingClass *klass)
 static void
 phosh_app_tray_quick_setting_init (PhoshAppTrayQuickSetting *self)
 {
-  GListModel *items;
-  GListModel *background_apps;
-
   gtk_widget_init_template (GTK_WIDGET (self));
   setup_quick_setting_accessibility (self);
 
@@ -353,20 +436,24 @@ phosh_app_tray_quick_setting_init (PhoshAppTrayQuickSetting *self)
 
   self->apps = g_list_store_new (G_TYPE_OBJECT);
   gtk_list_box_bind_model (self->list_box, G_LIST_MODEL (self->apps), create_row, NULL, NULL);
-  g_signal_connect_object (self->apps, "notify::n-items", G_CALLBACK (update_count), self,
+  g_signal_connect_object (self->apps,
+                           "notify::n-items",
+                           G_CALLBACK (update_count),
+                           self,
                            G_CONNECT_SWAPPED);
 
-  self->sni = phosh_app_tray_sni_new ();
-  items = phosh_app_tray_sni_get_items (self->sni);
-  g_signal_connect_object (items, "items-changed", G_CALLBACK (on_sni_items_changed), self,
+  self->settings = g_settings_new (APP_TRAY_QUICK_SETTING_SCHEMA_ID);
+  g_signal_connect_object (self->settings,
+                           "changed::" KEY_TRACK_SNI_APPS,
+                           G_CALLBACK (on_track_sni_changed),
+                           self,
                            G_CONNECT_SWAPPED);
-  on_sni_items_changed (self, 0, 0, g_list_model_get_n_items (items), items);
-
-  self->background = phosh_app_tray_background_new ();
-  background_apps = phosh_app_tray_background_get_apps (self->background);
-  g_signal_connect_object (background_apps, "items-changed",
-                           G_CALLBACK (on_background_items_changed), self, G_CONNECT_SWAPPED);
-  on_background_items_changed (self, 0, 0, g_list_model_get_n_items (background_apps),
-                               background_apps);
+  g_signal_connect_object (self->settings,
+                           "changed::" KEY_TRACK_BACKGROUND_APPS,
+                           G_CALLBACK (on_track_background_changed),
+                           self,
+                           G_CONNECT_SWAPPED);
+  on_track_sni_changed (self);
+  on_track_background_changed (self);
   update_count (self, NULL);
 }
