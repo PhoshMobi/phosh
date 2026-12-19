@@ -7,6 +7,7 @@
  */
 
 #include "app-tray-quick-setting.h"
+#include "app-tray-background.h"
 #include "app-tray-row.h"
 #include "app-tray-sni.h"
 
@@ -18,16 +19,19 @@
 /**
  * PhoshAppTrayQuickSetting:
  *
- * A quick setting listing registered StatusNotifierItems.
+ * A quick setting listing registered StatusNotifierItems and the apps running in the
+ * background.
  */
 
 struct _PhoshAppTrayQuickSetting {
-  PhoshQuickSetting parent;
+  PhoshQuickSetting       parent;
 
-  PhoshStatusIcon  *info;
-  GtkListBox       *list_box;
+  PhoshStatusIcon        *info;
+  GtkListBox             *list_box;
 
-  PhoshAppTraySni  *sni;
+  PhoshAppTraySni        *sni;
+  PhoshAppTrayBackground *background;
+  GListStore             *apps; /* The tray items followed by the background apps */
 };
 
 G_DEFINE_TYPE (PhoshAppTrayQuickSetting, phosh_app_tray_quick_setting, PHOSH_TYPE_QUICK_SETTING)
@@ -141,18 +145,99 @@ update_row (PhoshAppTrayRow *row)
 }
 
 
+static void
+update_background_row (PhoshAppTrayRow *row)
+{
+  PhoshAppTrayBackgroundApp *app = g_object_get_data (G_OBJECT (row), "item");
+  g_autoptr (GDesktopAppInfo) info = phosh_app_tray_background_app_dup_app_info (app);
+  GtkIconTheme *theme = gtk_icon_theme_get_default ();
+  const char *app_id = phosh_app_tray_background_app_get_app_id (app);
+  const char *icon_name = NULL;
+  const char *title = app_id;
+
+  if (info != NULL) {
+    GIcon *icon = g_app_info_get_icon (G_APP_INFO (info));
+
+    title = g_app_info_get_display_name (G_APP_INFO (info));
+    if (G_IS_THEMED_ICON (icon)) {
+      const char * const *names = g_themed_icon_get_names (G_THEMED_ICON (icon));
+
+      /* Find us an icon name */
+      for (int i = 0; names && names[i] && !icon_name; i++) {
+        if (icon_name_is_usable (theme, names[i]))
+          icon_name = names[i];
+      }
+    }
+  }
+  if (icon_name == NULL && icon_name_is_usable (theme, app_id))
+    icon_name = app_id;
+  if (icon_name == NULL)
+    icon_name = "application-x-executable-symbolic";
+
+  g_object_set (row,
+                "icon-name", icon_name,
+                "title", title,
+                "subtitle", phosh_app_tray_background_app_get_message (app),
+                NULL);
+}
+
+
 static GtkWidget *
 create_row (gpointer data, gpointer user_data)
 {
-  PhoshAppTraySniItem *item = data;
   GtkWidget *row = g_object_new (PHOSH_TYPE_APP_TRAY_ROW, NULL);
 
-  g_object_set_data_full (G_OBJECT (row), "item", g_object_ref (item), g_object_unref);
-  g_signal_connect_object (item, "changed", G_CALLBACK (update_row), row, G_CONNECT_SWAPPED);
-  update_row (PHOSH_APP_TRAY_ROW (row));
+  g_object_set_data_full (G_OBJECT (row), "item", g_object_ref (data), g_object_unref);
+  if (PHOSH_IS_APP_TRAY_SNI_ITEM (data)) {
+    g_signal_connect_object (data, "changed", G_CALLBACK (update_row), row, G_CONNECT_SWAPPED);
+    update_row (PHOSH_APP_TRAY_ROW (row));
+  } else {
+    update_background_row (PHOSH_APP_TRAY_ROW (row));
+  }
   gtk_widget_set_visible (row, TRUE);
 
   return row;
+}
+
+/* Mirror a change of one of the item models into the combined one at @offset */
+static void
+splice_apps (PhoshAppTrayQuickSetting *self,
+             GListModel               *items,
+             guint                     offset,
+             guint                     position,
+             guint                     removed,
+             guint                     added)
+{
+  g_autoptr (GPtrArray) additions = g_ptr_array_new_full (added, g_object_unref);
+
+  for (guint i = 0; i < added; i++)
+    g_ptr_array_add (additions, g_list_model_get_item (items, position + i));
+
+  g_list_store_splice (self->apps, offset + position, removed, additions->pdata, added);
+}
+
+
+static void
+on_sni_items_changed (PhoshAppTrayQuickSetting *self,
+                      guint                     position,
+                      guint                     removed,
+                      guint                     added,
+                      GListModel               *items)
+{
+  splice_apps (self, items, 0, position, removed, added);
+}
+
+
+static void
+on_background_items_changed (PhoshAppTrayQuickSetting *self,
+                             guint                     position,
+                             guint                     removed,
+                             guint                     added,
+                             GListModel               *items)
+{
+  guint offset = g_list_model_get_n_items (phosh_app_tray_sni_get_items (self->sni));
+
+  splice_apps (self, items, offset, position, removed, added);
 }
 
 
@@ -162,28 +247,49 @@ update_count (PhoshAppTrayQuickSetting *self, GParamSpec *pspec)
   guint n;
   g_autofree char *count = NULL;
 
-  if (!self->sni)
+  if (!self->apps)
     return;
 
-  n = g_list_model_get_n_items (phosh_app_tray_sni_get_items (self->sni));
+  n = g_list_model_get_n_items (G_LIST_MODEL (self->apps));
   count = g_strdup_printf (ngettext ("%u app", "%u apps", n), n);
   phosh_status_icon_set_info (self->info, count);
+}
+
+
+/* For an app that is already running this brings up its window */
+static void
+activate_background_app (PhoshAppTrayQuickSetting *self, PhoshAppTrayBackgroundApp *app)
+{
+  g_autoptr (GDesktopAppInfo) info = phosh_app_tray_background_app_dup_app_info (app);
+  g_autoptr (GdkAppLaunchContext) context = NULL;
+  g_autoptr (GError) err = NULL;
+  const char *app_id = phosh_app_tray_background_app_get_app_id (app);
+
+  if (info == NULL) {
+    g_warning ("No desktop file for %s", app_id);
+    return;
+  }
+
+  context = gdk_display_get_app_launch_context (gtk_widget_get_display (GTK_WIDGET (self)));
+  if (!g_app_info_launch (G_APP_INFO (info), NULL, G_APP_LAUNCH_CONTEXT (context), &err))
+    g_warning ("Failed to launch %s: %s", app_id, err->message);
 }
 
 
 static void
 on_row_activated (PhoshAppTrayQuickSetting *self, GtkListBoxRow *row)
 {
-  GListModel *items = phosh_app_tray_sni_get_items (self->sni);
-  g_autoptr (PhoshAppTraySniItem) item = NULL;
+  g_autoptr (GObject) item = NULL;
   int index = gtk_list_box_row_get_index (row);
 
   if (index < 0)
     return;
 
-  item = g_list_model_get_item (items, index);
-  if (item)
-    phosh_app_tray_sni_item_activate (item);
+  item = g_list_model_get_item (G_LIST_MODEL (self->apps), index);
+  if (PHOSH_IS_APP_TRAY_SNI_ITEM (item))
+    phosh_app_tray_sni_item_activate (PHOSH_APP_TRAY_SNI_ITEM (item));
+  else if (PHOSH_IS_APP_TRAY_BACKGROUND_APP (item))
+    activate_background_app (self, PHOSH_APP_TRAY_BACKGROUND_APP (item));
 }
 
 
@@ -205,7 +311,9 @@ phosh_app_tray_quick_setting_dispose (GObject *object)
 {
   PhoshAppTrayQuickSetting *self = PHOSH_APP_TRAY_QUICK_SETTING (object);
 
+  g_clear_object (&self->background);
   g_clear_object (&self->sni);
+  g_clear_object (&self->apps);
 
   G_OBJECT_CLASS (phosh_app_tray_quick_setting_parent_class)->dispose (object);
 }
@@ -234,6 +342,7 @@ static void
 phosh_app_tray_quick_setting_init (PhoshAppTrayQuickSetting *self)
 {
   GListModel *items;
+  GListModel *background_apps;
 
   gtk_widget_init_template (GTK_WIDGET (self));
   setup_quick_setting_accessibility (self);
@@ -242,10 +351,22 @@ phosh_app_tray_quick_setting_init (PhoshAppTrayQuickSetting *self)
   gtk_icon_theme_add_resource_path (gtk_icon_theme_get_default (),
                                     "/mobi/phosh/plugins/app-tray-quick-setting/icons");
 
+  self->apps = g_list_store_new (G_TYPE_OBJECT);
+  gtk_list_box_bind_model (self->list_box, G_LIST_MODEL (self->apps), create_row, NULL, NULL);
+  g_signal_connect_object (self->apps, "notify::n-items", G_CALLBACK (update_count), self,
+                           G_CONNECT_SWAPPED);
+
   self->sni = phosh_app_tray_sni_new ();
   items = phosh_app_tray_sni_get_items (self->sni);
-  gtk_list_box_bind_model (self->list_box, items, create_row, NULL, NULL);
-  g_signal_connect_object (items, "notify::n-items", G_CALLBACK (update_count), self,
+  g_signal_connect_object (items, "items-changed", G_CALLBACK (on_sni_items_changed), self,
                            G_CONNECT_SWAPPED);
+  on_sni_items_changed (self, 0, 0, g_list_model_get_n_items (items), items);
+
+  self->background = phosh_app_tray_background_new ();
+  background_apps = phosh_app_tray_background_get_apps (self->background);
+  g_signal_connect_object (background_apps, "items-changed",
+                           G_CALLBACK (on_background_items_changed), self, G_CONNECT_SWAPPED);
+  on_background_items_changed (self, 0, 0, g_list_model_get_n_items (background_apps),
+                               background_apps);
   update_count (self, NULL);
 }
