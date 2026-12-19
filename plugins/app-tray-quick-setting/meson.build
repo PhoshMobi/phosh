@@ -20,6 +20,7 @@ app_tray_quick_setting_resources = gnome.compile_resources(
 
 app_tray_quick_setting_plugin_sources = files(
   'phosh-plugin-app-tray-quick-setting.c',
+  'app-tray-background.c',
   'app-tray-quick-setting.c',
   'app-tray-row.c',
   'app-tray-sni.c',
