@@ -15,6 +15,7 @@ enum {
   PROP_ICON_NAME,
   PROP_ICON_PIXBUF,
   PROP_TITLE,
+  PROP_SUBTITLE,
   PROP_LAST_PROP
 };
 static GParamSpec *props[PROP_LAST_PROP];
@@ -24,10 +25,12 @@ struct _PhoshAppTrayRow {
 
   GtkImage     *icon;
   GtkLabel     *title_label;
+  GtkLabel     *subtitle_label;
 
   char         *icon_name;
   GdkPixbuf    *icon_pixbuf;
   char         *title;
+  char         *subtitle;
 };
 
 G_DEFINE_TYPE (PhoshAppTrayRow, phosh_app_tray_row, GTK_TYPE_LIST_BOX_ROW)
@@ -83,6 +86,9 @@ phosh_app_tray_row_set_property (GObject      *object,
   case PROP_TITLE:
     phosh_app_tray_row_set_title (self, g_value_get_string (value));
     break;
+  case PROP_SUBTITLE:
+    phosh_app_tray_row_set_subtitle (self, g_value_get_string (value));
+    break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
   }
@@ -107,6 +113,9 @@ phosh_app_tray_row_get_property (GObject    *object,
   case PROP_TITLE:
     g_value_set_string (value, self->title);
     break;
+  case PROP_SUBTITLE:
+    g_value_set_string (value, self->subtitle);
+    break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
   }
@@ -121,6 +130,7 @@ phosh_app_tray_row_finalize (GObject *object)
   g_clear_pointer (&self->icon_name, g_free);
   g_clear_object (&self->icon_pixbuf);
   g_clear_pointer (&self->title, g_free);
+  g_clear_pointer (&self->subtitle, g_free);
 
   G_OBJECT_CLASS (phosh_app_tray_row_parent_class)->finalize (object);
 }
@@ -166,12 +176,23 @@ phosh_app_tray_row_class_init (PhoshAppTrayRowClass *klass)
                          NULL,
                          G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
+  /**
+   * PhoshAppTrayRow:subtitle:
+   *
+   * The text shown below the title, hidden when empty.
+   */
+  props[PROP_SUBTITLE] =
+    g_param_spec_string ("subtitle", "", "",
+                         NULL,
+                         G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
+
   g_object_class_install_properties (object_class, PROP_LAST_PROP, props);
 
   gtk_widget_class_set_template_from_resource (widget_class,
                                                "/mobi/phosh/plugins/app-tray-quick-setting/app-tray-row.ui");
   gtk_widget_class_bind_template_child (widget_class, PhoshAppTrayRow, icon);
   gtk_widget_class_bind_template_child (widget_class, PhoshAppTrayRow, title_label);
+  gtk_widget_class_bind_template_child (widget_class, PhoshAppTrayRow, subtitle_label);
 }
 
 
@@ -196,6 +217,30 @@ phosh_app_tray_row_set_title (PhoshAppTrayRow *self, const char *title)
   set_accessible_name (self, self->title ? self->title : "");
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_TITLE]);
+}
+
+
+void
+phosh_app_tray_row_set_subtitle (PhoshAppTrayRow *self, const char *subtitle)
+{
+  AtkObject *accessible;
+
+  g_return_if_fail (PHOSH_IS_APP_TRAY_ROW (self));
+
+  if (g_strcmp0 (self->subtitle, subtitle) == 0)
+    return;
+
+  g_free (self->subtitle);
+  self->subtitle = g_strdup (subtitle);
+  gtk_label_set_text (self->subtitle_label, self->subtitle ? self->subtitle : "");
+  gtk_widget_set_visible (GTK_WIDGET (self->subtitle_label),
+                          self->subtitle != NULL && *self->subtitle != '\0');
+
+  accessible = gtk_widget_get_accessible (GTK_WIDGET (self));
+  if (accessible != NULL)
+    atk_object_set_description (accessible, self->subtitle ? self->subtitle : "");
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SUBTITLE]);
 }
 
 

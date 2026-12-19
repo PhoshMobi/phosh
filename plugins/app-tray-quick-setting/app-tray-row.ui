@@ -20,12 +20,27 @@
           </object>
         </child>
         <child>
-          <object class="GtkLabel" id="title_label">
+          <object class="GtkBox">
             <property name="visible">1</property>
+            <property name="orientation">vertical</property>
             <property name="hexpand">1</property>
             <property name="valign">center</property>
-            <property name="ellipsize">end</property>
-            <property name="xalign">0</property>
+            <child>
+              <object class="GtkLabel" id="title_label">
+                <property name="visible">1</property>
+                <property name="ellipsize">end</property>
+                <property name="xalign">0</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel" id="subtitle_label">
+                <property name="ellipsize">end</property>
+                <property name="xalign">0</property>
+                <style>
+                  <class name="dim-label"/>
+                </style>
+              </object>
+            </child>
           </object>
         </child>
       </object>
