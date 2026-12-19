@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2018 Purism SPC
  *               2023-2024 The Phosh Developers
- *               2025 Phosh.mobi e.V.
+ *               2025-2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -2928,6 +2928,10 @@ phosh_shell_show_osd (PhoshShell *self,
 
   g_debug ("DBus show osd: connector: %s icon: %s, label: %s, level %f/%f",
            connector, icon, label, level, max_level);
+
+  /* Don't show osd when settings is shown */
+  if (priv->shell_state & PHOSH_STATE_SETTINGS && connector == NULL)
+    return;
 
   if (priv->osd) {
     priv->osd_continue = TRUE;
