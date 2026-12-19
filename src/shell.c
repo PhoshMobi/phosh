@@ -316,6 +316,10 @@ on_top_panel_state_changed (PhoshShell *self, GParamSpec *pspec, PhoshTopPanel *
 
   state = phosh_top_panel_get_state (PHOSH_TOP_PANEL (priv->top_panel));
   phosh_shell_set_state (self, PHOSH_STATE_SETTINGS, state == PHOSH_TOP_PANEL_STATE_UNFOLDED);
+
+  /* Clear OSD */
+  if (state == PHOSH_TOP_PANEL_STATE_UNFOLDED)
+    g_clear_pointer (&priv->osd, phosh_cp_widget_destroy);
 }
 
 static void
