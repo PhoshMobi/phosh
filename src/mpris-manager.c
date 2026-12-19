@@ -37,18 +37,18 @@ enum {
 static GParamSpec *props[PROP_LAST_PROP];
 
 struct _PhoshMprisManager {
-  GObject                      parent;
+  GObject       parent;
 
-  GCancellable                *cancel;
+  GCancellable *cancel;
   /* Base interface to raise player */
   PhoshDBusMediaPlayer2       *mpris;
   /* Actual player controls */
   PhoshDBusMediaPlayer2Player *player;
-  GDBusConnection             *session_bus;
+  GDBusConnection *session_bus;
 
-  gboolean                     can_raise;
+  gboolean         can_raise;
 
-  GListStore                  *known_players;
+  GListStore      *known_players;
 };
 G_DEFINE_TYPE (PhoshMprisManager, phosh_mpris_manager, G_TYPE_OBJECT)
 
