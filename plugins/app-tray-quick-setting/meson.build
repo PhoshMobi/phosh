@@ -20,6 +20,7 @@ app_tray_quick_setting_resources = gnome.compile_resources(
 
 app_tray_quick_setting_plugin_sources = files(
   'phosh-plugin-app-tray-quick-setting.c',
+  'app-tray-background.c',
   'app-tray-quick-setting.c',
   'app-tray-row.c',
   'app-tray-sni.c',
@@ -59,4 +60,19 @@ i18n.merge_file(
 install_data(
   'icons/background-app-symbolic.svg',
   install_dir: phosh_plugin_icon_dir,
+)
+
+app_tray_quick_setting_schema = 'mobi.phosh.plugins.app-tray-quick-setting.gschema.xml'
+compiled = gnome.compile_schemas(depend_files: app_tray_quick_setting_schema)
+compile_schemas = find_program('glib-compile-schemas', required: false)
+if compile_schemas.found()
+  test(
+    'Validate @0@ schema file'.format(app_tray_quick_setting_schema),
+    compile_schemas,
+    args: ['--strict', '--dry-run', meson.current_source_dir()],
+  )
+endif
+install_data(
+  app_tray_quick_setting_schema,
+  install_dir: 'share/glib-2.0/schemas',
 )

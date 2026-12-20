@@ -183,6 +183,15 @@ if get_option('quick-setting-plugins')
     dependencies: [testlib_dep, test_stubs_dep],
   )
   test('app-tray', t, env: test_env_unit, suite: ['unit'])
+
+  t = executable(
+    'test-app-tray-background',
+    'test-app-tray-background.c',
+    '../plugins/app-tray-quick-setting/app-tray-background.c',
+    include_directories: include_directories('../plugins/app-tray-quick-setting'),
+    dependencies: [testlib_dep, test_stubs_dep],
+  )
+  test('app-tray-background', t, env: test_env_unit, suite: ['unit'])
 endif
 
 foreach test : tests_unit

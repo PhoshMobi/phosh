@@ -15,6 +15,7 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (PhoshAppTrayRow, phosh_app_tray_row, PHOSH, APP_TRAY_ROW, GtkListBoxRow)
 
 void     phosh_app_tray_row_set_title       (PhoshAppTrayRow *self, const char *title);
+void     phosh_app_tray_row_set_subtitle    (PhoshAppTrayRow *self, const char *subtitle);
 void     phosh_app_tray_row_set_icon_name   (PhoshAppTrayRow *self, const char *icon_name);
 void     phosh_app_tray_row_set_icon_pixbuf (PhoshAppTrayRow *self, GdkPixbuf *pixbuf);
 
