@@ -51,7 +51,6 @@ struct _PhoshChannelBar {
   GtkAdjustment *adjustment;
   gboolean       is_muted;
   char          *icon_name;
-  GtkSizeGroup  *size_group;
   gboolean       click_lock;
   gboolean       is_amplified;
   guint32        base_volume;
@@ -71,20 +70,6 @@ update_image (PhoshChannelBar *self)
   }
 
   gtk_widget_set_visible (self->image, self->icon_name != NULL);
-}
-
-
-void
-phosh_channel_bar_set_size_group (PhoshChannelBar *self, GtkSizeGroup *group)
-{
-  g_return_if_fail (PHOSH_IS_CHANNEL_BAR (self));
-
-  self->size_group = group;
-
-  if (self->size_group != NULL)
-    gtk_size_group_add_widget (self->size_group, self->scale_box);
-
-  gtk_widget_queue_draw (GTK_WIDGET (self));
 }
 
 
