@@ -34,7 +34,6 @@ gboolean       phosh_channel_bar_get_is_muted        (PhoshChannelBar *bar);
 void           phosh_channel_bar_set_is_muted        (PhoshChannelBar *bar, gboolean is_muted);
 gboolean       phosh_channel_bar_get_show_mute       (PhoshChannelBar *bar);
 void           phosh_channel_bar_set_show_mute       (PhoshChannelBar *bar, gboolean show_mute);
-void           phosh_channel_bar_set_size_group      (PhoshChannelBar *bar, GtkSizeGroup *group);
 void           phosh_channel_bar_set_is_amplified    (PhoshChannelBar *bar, gboolean amplified);
 void           phosh_channel_bar_set_base_volume     (PhoshChannelBar *bar, guint32 base_volume);
 gboolean       phosh_channel_bar_get_ellipsize       (PhoshChannelBar *bar);
