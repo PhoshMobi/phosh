@@ -41,7 +41,7 @@ emit_properties_changed (GDBusConnection *connection, GVariant *apps, gboolean i
 
   g_variant_builder_init (&changed, G_VARIANT_TYPE ("a{sv}"));
   if (!invalidate)
-    g_variant_builder_add (&changed, "{sv}", "BackgroundApps", g_variant_ref (apps));
+    g_variant_builder_add (&changed, "{sv}", "BackgroundApps", apps);
 
   g_dbus_connection_emit_signal (connection, NULL, MONITOR_PATH,
                                  "org.freedesktop.DBus.Properties", "PropertiesChanged",
