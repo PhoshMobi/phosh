@@ -412,7 +412,7 @@ phosh_drag_surface_set_margin (PhoshDragSurface *self, int margin_folded, int ma
   }
 
   if (priv->margin_unfolded != margin_unfolded) {
-    priv->margin_folded = margin_folded;
+    priv->margin_unfolded = margin_unfolded;
     changed = TRUE;
   }
 
