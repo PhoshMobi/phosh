@@ -155,7 +155,6 @@ phosh_app_tray_row_class_init (PhoshAppTrayRowClass *klass)
     g_param_spec_string ("icon-name", "", "",
                          NULL,
                          G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
   /**
    * PhoshAppTrayRow:icon-pixbuf:
    *
@@ -165,7 +164,6 @@ phosh_app_tray_row_class_init (PhoshAppTrayRowClass *klass)
     g_param_spec_object ("icon-pixbuf", "", "",
                          GDK_TYPE_PIXBUF,
                          G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
   /**
    * PhoshAppTrayRow:title:
    *
@@ -175,7 +173,6 @@ phosh_app_tray_row_class_init (PhoshAppTrayRowClass *klass)
     g_param_spec_string ("title", "", "",
                          NULL,
                          G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
-
   /**
    * PhoshAppTrayRow:subtitle:
    *
