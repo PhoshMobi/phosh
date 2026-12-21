@@ -10,6 +10,7 @@
 #include "app-tray-background.h"
 #include "app-tray-row.h"
 #include "app-tray-sni.h"
+#include "shell.h"
 
 #include <gio/gio.h>
 #include <glib/gi18n.h>
@@ -356,8 +357,11 @@ activate_background_app (PhoshAppTrayQuickSetting *self, PhoshAppTrayBackgroundA
   }
 
   context = gdk_display_get_app_launch_context (gtk_widget_get_display (GTK_WIDGET (self)));
-  if (!g_app_info_launch (G_APP_INFO (info), NULL, G_APP_LAUNCH_CONTEXT (context), &err))
+  if (!g_app_info_launch (G_APP_INFO (info), NULL, G_APP_LAUNCH_CONTEXT (context), &err)) {
     g_warning ("Failed to launch %s: %s", app_id, err->message);
+    return;
+  }
+  phosh_shell_fold_top_panel (phosh_shell_get_default ());
 }
 
 
