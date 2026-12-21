@@ -410,6 +410,7 @@ phosh_wifi_hotspot_status_page_init (PhoshWifiHotspotStatusPage *self)
                     "swapped-object-signal::notify::is-hotspot-master",
                     G_CALLBACK (on_wifi_notify), self,
                     NULL);
+  on_wifi_notify (self);
   g_object_bind_property (self->wifi, "ssid", self->ssid, "label", G_BINDING_SYNC_CREATE);
 }
 
