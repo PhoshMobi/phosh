@@ -120,6 +120,7 @@ src/wifi-manager.c
 src/wifi-status-page.c
 src/wwan-info.c
 plugins/app-tray-quick-setting/app-tray-quick-setting.c
+plugins/app-tray-quick-setting/prefs/prefs.ui
 plugins/app-tray-quick-setting/qs.ui
 plugins/caffeine-quick-setting/caffeine-quick-setting.c
 plugins/caffeine-quick-setting/qs.ui
