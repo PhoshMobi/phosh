@@ -42,6 +42,7 @@ phosh_app_tray_quick_setting_plugin = shared_module(
 
 pluginconf = configuration_data()
 pluginconf.set('name', name)
+pluginconf.set('plugin_prefs_dir', plugin_prefs_dir)
 pluginconf.set('plugins_dir', plugins_dir)
 
 i18n.merge_file(
@@ -76,3 +77,5 @@ install_data(
   app_tray_quick_setting_schema,
   install_dir: 'share/glib-2.0/schemas',
 )
+
+subdir('prefs')

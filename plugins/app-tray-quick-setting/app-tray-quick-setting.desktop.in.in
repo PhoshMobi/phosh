@@ -6,3 +6,7 @@ Types=quick-setting;
 Comment=Show running background and tray applications
 Plugin=@plugins_dir@/libphosh-plugin-@name@.so
 Icon=background-app-symbolic
+
+[Prefs]
+Id=@name@-prefs
+Plugin=@plugin_prefs_dir@/libphosh-plugin-prefs-@name@.so

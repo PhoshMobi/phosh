@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="phosh">
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.6"/>
+  <template class="PhoshAppTrayQuickSettingPrefs" parent="AdwPreferencesDialog">
+    <property name="title" translatable="1">App Tray Quick Setting Preferences</property>
+    <child>
+      <object class="AdwPreferencesPage">
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="1">Show in Quick Settings</property>
+            <child>
+              <object class="AdwSwitchRow" id="tray_apps">
+                <property name="title" translatable="1">_Tray Apps</property>
+                <property name="subtitle" translatable="1">Apps that register a system tray icon</property>
+                <property name="use-underline">1</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSwitchRow" id="background_apps">
+                <property name="title" translatable="1">_Background Apps</property>
+                <property name="subtitle" translatable="1">Apps running without a visible window</property>
+                <property name="use-underline">1</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>
