@@ -175,8 +175,8 @@ tests_manager = [
 # Unit tests
 if get_option('quick-setting-plugins')
   t = executable(
-    'test-app-tray',
-    'test-app-tray.c',
+    'test-app-tray-sni',
+    'test-app-tray-sni.c',
     '../plugins/app-tray-quick-setting/app-tray-sni.c',
     app_tray_quick_setting_generated_sources,
     include_directories: include_directories('../plugins/app-tray-quick-setting'),

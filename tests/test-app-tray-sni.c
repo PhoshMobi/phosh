@@ -43,7 +43,7 @@ register_item (GDBusConnection *connection, const char *path)
 
 
 static void
-test_app_tray (void)
+test_app_tray_sni (void)
 {
   g_autoptr (GTestDBus) bus = g_test_dbus_new (G_TEST_DBUS_NONE);
   g_autoptr (GDBusConnection) client = NULL;
@@ -130,7 +130,7 @@ int
 main (int argc, char **argv)
 {
   g_test_init (&argc, &argv, NULL);
-  g_test_add_func ("/phosh/app-tray/sni", test_app_tray);
+  g_test_add_func ("/phosh/app-tray/sni", test_app_tray_sni);
 
   return g_test_run ();
 }
