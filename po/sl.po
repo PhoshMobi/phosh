@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phosh main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-11-11 14:18+0000\n"
-"PO-Revision-Date: 2026-11-11 17:15+0100\n"
+"POT-Creation-Date: 2026-12-21 19:14+0000\n"
+"PO-Revision-Date: 2026-12-22 07:44+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -36,6 +36,17 @@ msgstr "Phosh"
 #: data/wayland-sessions/phosh.desktop:4
 msgid "This session logs you into Phosh"
 msgstr "Ta seja vas prijavi v Phosh"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+#, fuzzy
+msgid "AppTray"
+msgstr "Pladenj aplikacij"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+#, fuzzy
+msgid "Show running background and tray applications"
+msgstr ""
+"Prikaži aplikacije, ki tečejo v ozadju, in aplikacije v sistemski vrstici"
 
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
 msgid "Caffeine Quick Setting"
@@ -228,7 +239,7 @@ msgstr "Pokaži vse programe"
 msgid "Show Only Mobile Friendly Apps"
 msgstr "Pokaži le na nabilnih napravah podprte programe"
 
-#: src/audio-manager.c:74
+#: src/audio-manager.c:152
 msgid "Phone Shell Volume Control"
 msgstr "Gum za glasnost lupine telefona"
 
@@ -335,19 +346,19 @@ msgstr[3] "Sistem se bo samodejno ponovno zagnal čez %d sekund."
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:97
+#: src/feedback-info.c:97
 msgid "Quiet"
 msgstr "Tiho"
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:104
+#: src/feedback-info.c:103
 msgid "Silent"
 msgstr "Tiho"
 
 #. Translators: Enable LED, haptic and audio feedback
-#: src/feedbackinfo.c:108
+#: src/feedback-info.c:106
 msgctxt "feedback:enabled"
 msgid "On"
 msgstr "Vključeno"
@@ -687,15 +698,15 @@ msgstr "Upravljaj skrite aplikacije"
 msgid "Search apps…"
 msgstr "Poišči program …"
 
-#: src/ui/audio-settings.ui:84
+#: src/ui/audio-settings.ui:103
 msgid "Output Devices"
 msgstr "Izhodne naprave"
 
-#: src/ui/audio-settings.ui:108
+#: src/ui/audio-settings.ui:127
 msgid "Input Devices"
 msgstr "Vhodne naprave"
 
-#: src/ui/audio-settings.ui:136
+#: src/ui/audio-settings.ui:155
 msgid "Sound Settings"
 msgstr "Nastavitve zvoka"
 
@@ -756,7 +767,7 @@ msgstr "Povratne informacije"
 msgid "Do not disturb"
 msgstr "Ne moti"
 
-#: src/ui/feedback-status-page.ui:53
+#: src/ui/feedback-status-page.ui:54
 msgid "Feedback Settings"
 msgstr "Nastavitve povratnih informacij"
 
@@ -906,6 +917,73 @@ msgstr "Ni dostopnih točk Wi-Fi"
 #: src/wwan-info.c:210
 msgid "Cellular"
 msgstr "Mobilno"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+#, fuzzy
+msgid "Open tray application list"
+msgstr "Odpri seznam aplikacij v pladnju"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+#, fuzzy
+msgid "Show tray applications"
+msgstr "Pokaži aplikacije v pladnju"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+msgid "Unknown application"
+msgstr "Neznana aplikacija"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
+#, c-format
+msgid "%u app"
+msgid_plural "%u apps"
+msgstr[0] "%u aplikacij"
+msgstr[1] "%u aplikacija"
+msgstr[2] "%u aplikaciji"
+msgstr[3] "%u aplikacije"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+#, fuzzy
+msgid "App Tray Quick Setting Preferences"
+msgstr "Hitre nastavitve v vrstici z aplikacijami"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+msgid "Show in Quick Settings"
+msgstr "Prikaži v hitrih nastavitvah"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+#, fuzzy
+msgid "_Tray Apps"
+msgstr "_Aplikacije v pladnju"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+#, fuzzy
+msgid "Apps that register a system tray icon"
+msgstr "Aplikacije, ki registrirajo ikono sistemskega pladnja"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "_Aplikacije v ozadju"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+#, fuzzy
+msgid "Apps running without a visible window"
+msgstr "Aplikacije, ki tečejo brez vidnega okna"
+
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "0 apps"
+msgstr "0 aplikacij"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "Aplikacije v ozadju"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "Brez aplikacij, ki tečejo v ozadju"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+msgid "Background Apps Settings"
+msgstr "Nastavitve aplikacij v ozadju"
 
 #. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
