@@ -1,10 +1,10 @@
 #!/bin/bash
 #
-# Make sure our binary only exportes the wanted symbols:
+# Make sure our binary only exports the wanted symbols:
 
 BIN=${1:-"_build/src/phosh"}
 
-PHOSH_SYMBOL_PREFIXES='phosh_(shell|wifi|wwan|camera_manager|dbus_name_watcher|mpris_manager|media_player|monitor|notification|notify_manager|quick_setting|screenshot_manager|status_icon|status_page|status_page_placholder|session_manager|util)_'
+PHOSH_SYMBOL_PREFIXES='phosh_(shell|wifi|wwan|camera_manager|dbus_media_player2_player_get|dbus_name_watcher|mpris_manager|media_player|monitor|notification|notify_manager|quick_setting|screenshot_manager|status_icon|status_page|status_page_placholder|session_manager|util)_'
 
 if objdump -T  $BIN | grep 'g    DF .text' \
 	| grep -v -E " (main$|${PHOSH_SYMBOL_PREFIXES}|gtk_(filter|sort)_list_model_)"; then
