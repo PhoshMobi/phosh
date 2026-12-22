@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phosh master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-11-11 14:18+0000\n"
-"PO-Revision-Date: 2026-11-12 02:39+0330\n"
+"POT-Creation-Date: 2026-12-21 19:14+0000\n"
+"PO-Revision-Date: 2026-12-23 01:44+0330\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian\n"
 "Language: fa\n"
@@ -39,6 +39,14 @@ msgstr "فوش"
 #: data/wayland-sessions/phosh.desktop:4
 msgid "This session logs you into Phosh"
 msgstr "این نشست وارد فوشتان می‌کند"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+msgid "AppTray"
+msgstr "سینی کاره"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+msgid "Show running background and tray applications"
+msgstr "نمایش برنامه‌های سینی و در حال اجرا در پس‌زمینه"
 
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
 msgid "Caffeine Quick Setting"
@@ -230,7 +238,7 @@ msgstr "نمایش تمامی کاره‌ها"
 msgid "Show Only Mobile Friendly Apps"
 msgstr "فقط نمایش کاره‌های سازگار با تلفن همراه"
 
-#: src/audio-manager.c:74
+#: src/audio-manager.c:152
 msgid "Phone Shell Volume Control"
 msgstr "واپایش حجم صدای پوستهٔ تلفن"
 
@@ -331,19 +339,19 @@ msgstr[1] "سامانه پس از %Id ثانیه به طور خودکار دوب
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:97
+#: src/feedback-info.c:97
 msgid "Quiet"
 msgstr "کم‌صدا"
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:104
+#: src/feedback-info.c:103
 msgid "Silent"
 msgstr "بی‌صدا"
 
 #. Translators: Enable LED, haptic and audio feedback
-#: src/feedbackinfo.c:108
+#: src/feedback-info.c:106
 msgctxt "feedback:enabled"
 msgid "On"
 msgstr "روشن"
@@ -669,15 +677,15 @@ msgstr "مدیریت کاره‌های پنهان"
 msgid "Search apps…"
 msgstr "جست‌وجوی کاره‌ها…"
 
-#: src/ui/audio-settings.ui:84
+#: src/ui/audio-settings.ui:103
 msgid "Output Devices"
 msgstr "افزاره‌های خروجی"
 
-#: src/ui/audio-settings.ui:108
+#: src/ui/audio-settings.ui:127
 msgid "Input Devices"
 msgstr "افزاره‌های ورودی"
 
-#: src/ui/audio-settings.ui:136
+#: src/ui/audio-settings.ui:155
 msgid "Sound Settings"
 msgstr "تنظیمات صدا"
 
@@ -738,7 +746,7 @@ msgstr "بازخورد"
 msgid "Do not disturb"
 msgstr "مزاحم نشوید"
 
-#: src/ui/feedback-status-page.ui:53
+#: src/ui/feedback-status-page.ui:54
 msgid "Feedback Settings"
 msgstr "تنظیمات بازخورد"
 
@@ -888,6 +896,65 @@ msgstr "بدون نقطهٔ داغ وای‌فای"
 #: src/wwan-info.c:210
 msgid "Cellular"
 msgstr "سلولی"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+msgid "Open tray application list"
+msgstr "گشودن سیاههٔ برنامه‌های سینی"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+msgid "Show tray applications"
+msgstr "نمایش برنامه‌های سینی"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+msgid "Unknown application"
+msgstr "برنامهٔ ناشناخته"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
+#, c-format
+msgid "%u app"
+msgid_plural "%u apps"
+msgstr[0] "%Iu کاره"
+msgstr[1] "‏%Iu کاره"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+msgid "App Tray Quick Setting Preferences"
+msgstr "ترجیحات تنظیمات سریع سینی کاره"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+msgid "Show in Quick Settings"
+msgstr "نمایش در تنظیمات سریع"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+msgid "_Tray Apps"
+msgstr "کاره‌های _سینی"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+msgid "Apps that register a system tray icon"
+msgstr "کاره‌هایی که نقشک سینمی سامانه‌ای ثبت می‌کنند"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "کاره‌های _پس‌زمینه"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+msgid "Apps running without a visible window"
+msgstr "کاره‌های در حال اجرا بدون پنجرهٔ نمایان"
+
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "0 apps"
+msgstr "۰ کاره"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "کاره‌های پس‌زمینه"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "بدون برنامه‌های پس‌زمینه"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+msgid "Background Apps Settings"
+msgstr "تنظیمات کاره‌های پس‌زمینه"
 
 #. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
