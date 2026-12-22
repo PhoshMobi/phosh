@@ -42,12 +42,12 @@
    phosh_monitor_manager_get_night_light_supported;
 
    # Media player plugin
-   phosh_shell_get_mpris_manager;
    phosh_media_player_get_type;
    phosh_media_player_new;
    phosh_media_player_set_player;
-   phosh_mpris_manager_get_type;
    phosh_mpris_manager_get_known_players;
+   phosh_mpris_manager_get_type;
+   phosh_shell_get_mpris_manager;
 
    # Camera status icon plugin
    phosh_shell_get_camera_manager;
