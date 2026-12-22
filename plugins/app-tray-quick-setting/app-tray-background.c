@@ -226,8 +226,11 @@ on_proxy_ready (GObject *source, GAsyncResult *result, gpointer data)
   self = PHOSH_APP_TRAY_BACKGROUND (data);
   self->proxy = proxy;
   /* This also fires when the portal appears, vanishes or invalidates the property */
-  g_signal_connect_object (self->proxy, "g-properties-changed",
-                           G_CALLBACK (refresh), self, G_CONNECT_SWAPPED);
+  g_signal_connect_object (self->proxy,
+                           "g-properties-changed",
+                           G_CALLBACK (refresh),
+                           self,
+                           G_CONNECT_SWAPPED);
   refresh (self);
 }
 
