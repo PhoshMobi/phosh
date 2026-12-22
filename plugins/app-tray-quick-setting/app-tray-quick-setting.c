@@ -460,4 +460,8 @@ phosh_app_tray_quick_setting_init (PhoshAppTrayQuickSetting *self)
   on_track_sni_changed (self);
   on_track_background_changed (self);
   update_count (self, NULL);
+
+  g_object_bind_property (phosh_shell_get_default (), "locked",
+                          self, "sensitive",
+                          G_BINDING_INVERT_BOOLEAN);
 }
