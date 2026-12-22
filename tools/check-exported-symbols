@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Make sure our binary only exportes the wanted symbols:
+# Make sure our binary only exports the wanted symbols:
 
 BIN=${1:-"_build/src/phosh"}
 
