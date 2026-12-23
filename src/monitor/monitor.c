@@ -234,6 +234,17 @@ static const struct zxdg_output_v1_listener xdg_output_v1_listener =
 
 
 static void
+update_power_mode (PhoshMonitor *self, PhoshMonitorPowerSaveMode mode)
+{
+  if (self->power_mode == mode)
+    return;
+
+  self->power_mode = mode;
+  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
+}
+
+
+static void
 wlr_output_power_handle_mode(void *data,
                              struct zwlr_output_power_v1 *output_power,
                              enum zwlr_output_power_v1_mode mode)
@@ -256,8 +267,7 @@ wlr_output_power_handle_mode(void *data,
     g_return_if_reached ();
   }
 
-  self->power_mode = m;
-  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
+  update_power_mode (self, m);
 }
 
 
@@ -269,6 +279,10 @@ wlr_output_power_handle_failed(void *data,
 
   g_return_if_fail (PHOSH_IS_MONITOR (self));
   g_warning("Failed to set output power mode for %s\n", self->name);
+
+  g_clear_pointer (&self->wlr_output_power, zwlr_output_power_v1_destroy);
+  /* We no longer have a valid object, assume `on` as we don't know any better */
+  update_power_mode (self, PHOSH_MONITOR_POWER_SAVE_MODE_ON);
 }
 
 
@@ -276,6 +290,25 @@ static const struct zwlr_output_power_v1_listener wlr_output_power_listener_v1 =
 	.mode = wlr_output_power_handle_mode,
 	.failed = wlr_output_power_handle_failed,
 };
+
+
+static gboolean
+phosh_monitor_request_output_power (PhoshMonitor *self)
+{
+  struct zwlr_output_power_manager_v1 *power_manager;
+
+  if (self->wlr_output_power)
+    return TRUE;
+
+  power_manager = phosh_wayland_get_zwlr_output_power_manager_v1 (phosh_wayland_get_default ());
+  self->wlr_output_power = zwlr_output_power_manager_v1_get_output_power (power_manager,
+                                                                          self->wl_output);
+  if (self->wlr_output_power == NULL)
+    return FALSE;
+
+  zwlr_output_power_v1_add_listener (self->wlr_output_power, &wlr_output_power_listener_v1, self);
+  return TRUE;
+}
 
 
 static void
@@ -384,7 +417,6 @@ static void
 phosh_monitor_constructed (GObject *object)
 {
   PhoshMonitor *self = PHOSH_MONITOR (object);
-  struct zwlr_output_power_manager_v1 *zwlr_output_power_manager_v1;
   g_autoptr (GError) err = NULL;
 
   wl_output_add_listener (self->wl_output, &output_listener, self);
@@ -395,11 +427,8 @@ phosh_monitor_constructed (GObject *object)
   g_return_if_fail (self->xdg_output);
   zxdg_output_v1_add_listener (self->xdg_output, &xdg_output_v1_listener, self);
 
-  zwlr_output_power_manager_v1 = phosh_wayland_get_zwlr_output_power_manager_v1 (phosh_wayland_get_default ());
-  self->wlr_output_power = zwlr_output_power_manager_v1_get_output_power (zwlr_output_power_manager_v1,
-                                                                          self->wl_output);
-  g_return_if_fail (self->wlr_output_power);
-  zwlr_output_power_v1_add_listener(self->wlr_output_power, &wlr_output_power_listener_v1, self);
+  if (!phosh_monitor_request_output_power (self))
+    g_warning ("Failed to request output power for %s", self->name);
 
   self->gamma_control = zwlr_gamma_control_manager_v1_get_gamma_control (
     phosh_wayland_get_zwlr_gamma_control_manager_v1 (phosh_wayland_get_default ()),
@@ -627,7 +656,6 @@ phosh_monitor_set_power_save_mode (PhoshMonitor *self, PhoshMonitorPowerSaveMode
 
   g_return_if_fail (PHOSH_IS_MONITOR (self));
   g_return_if_fail (phosh_monitor_is_configured (self));
-  g_return_if_fail (self->wlr_output_power);
 
   switch (mode) {
   case PHOSH_MONITOR_POWER_SAVE_MODE_OFF:
@@ -638,6 +666,12 @@ phosh_monitor_set_power_save_mode (PhoshMonitor *self, PhoshMonitorPowerSaveMode
     break;
   default:
     g_return_if_reached ();
+  }
+
+  /* Re-request in case we lost the handler due to a `failed` event */
+  if (!phosh_monitor_request_output_power (self)) {
+    update_power_mode (self, mode);
+    return;
   }
 
   zwlr_output_power_v1_set_mode (self->wlr_output_power, wl_mode);
