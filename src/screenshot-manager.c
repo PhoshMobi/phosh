@@ -825,10 +825,12 @@ maybe_screencopy_done (PhoshScreenshotManager *self)
 
   /* With a failure no need to merge pixbufs */
   if (failed) {
-    phosh_dbus_screenshot_complete_screenshot (PHOSH_DBUS_SCREENSHOT (self),
-                                               self->frames->invocation,
-                                               FALSE,
-                                               self->frames->filename ?: "");
+    if (self->frames->invocation) {
+      phosh_dbus_screenshot_complete_screenshot (PHOSH_DBUS_SCREENSHOT (self),
+                                                 self->frames->invocation,
+                                                 FALSE,
+                                                 self->frames->filename ?: "");
+    }
     g_clear_pointer (&self->frames, screencopy_frames_dispose);
     return;
   }
