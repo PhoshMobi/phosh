@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2024 Tether Operations Limited
+ *               2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -89,19 +90,19 @@ static void
 build_2x2_grid_icon (PhoshAppGridFolderButton *self)
 {
   GListModel *apps;
-  g_autoptr (GAppInfo) app_info = NULL;
-  GIcon *icon;
 
   gtk_grid_remove_row (self->grid, 1);
   gtk_grid_remove_row (self->grid, 0);
 
   apps = G_LIST_MODEL (phosh_folder_info_get_app_infos (self->folder_info));
 
-  for (int i = 0;
-       i < 4 && (app_info = g_list_model_get_item (apps, i)) != NULL;
-       i++) {
-    GtkWidget *image = NULL;
-    app_info = g_list_model_get_item (apps, i);
+  for (int i = 0; i < 4; i++) {
+    GIcon *icon;
+    GtkWidget *image;
+    g_autoptr (GAppInfo) app_info = g_list_model_get_item (apps, i);
+
+    if (app_info == NULL)
+      break;
 
     icon = g_app_info_get_icon (app_info);
 
