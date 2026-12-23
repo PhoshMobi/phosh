@@ -829,6 +829,7 @@ maybe_screencopy_done (PhoshScreenshotManager *self)
                                                self->frames->invocation,
                                                FALSE,
                                                self->frames->filename ?: "");
+    g_clear_pointer (&self->frames, screencopy_frames_dispose);
     return;
   }
 
