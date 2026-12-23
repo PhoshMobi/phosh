@@ -10,7 +10,7 @@
     <property name="visible">1</property>
     <property name="pixel-size">16</property>
     <property name="icon-name">background-app-symbolic</property>
-    <property name="info" translatable="yes">0 apps</property>
+    <property name="info" translatable="yes">No Apps</property>
   </object>
   <object class="PhoshStatusPage" id="status_page">
     <property name="visible">1</property>
