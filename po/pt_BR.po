@@ -4,17 +4,17 @@
 # Luís Fernando Stürmer da Rosa <luisfsr@dismail.de>, 2018-2020.
 # Matheus Barbosa <mdpb.matheus@gmail.com>, 2022.
 # Luiggi R. Cardoso <luiggicardoso@outlook.com>, 2026.
-# Juliano de Souza Camargo <julianosc@pm.me>, 2024-2026.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2020-2026.
 # Álvaro Burns <(null)>, 2025-2026.
+# Juliano de Souza Camargo <julianosc@pm.me>, 2024-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: phosh\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-11-13 10:34+0000\n"
-"PO-Revision-Date: 2026-11-14 18:21-0300\n"
-"Last-Translator: Álvaro Burns <\n"
+"POT-Creation-Date: 2026-12-21 19:14+0000\n"
+"PO-Revision-Date: 2026-12-23 19:18-0300\n"
+"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -45,6 +45,14 @@ msgstr "Phosh"
 #: data/wayland-sessions/phosh.desktop:4
 msgid "This session logs you into Phosh"
 msgstr "Esta sessão o leva ao Phosh"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+msgid "AppTray"
+msgstr "Bandeja de aplicativos"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+msgid "Show running background and tray applications"
+msgstr "Mostra aplicativos rodando na bandeja e em segundo plano"
 
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
 msgid "Caffeine Quick Setting"
@@ -237,7 +245,7 @@ msgstr "Mostrar todos os aplicativos"
 msgid "Show Only Mobile Friendly Apps"
 msgstr "Mostrar apenas os aplicativos para dispositivos móveis"
 
-#: src/audio-manager.c:74
+#: src/audio-manager.c:152
 msgid "Phone Shell Volume Control"
 msgstr "Shell do controle de volume do telefone"
 
@@ -338,19 +346,19 @@ msgstr[1] "O sistema será reiniciado automaticamente em %d segundos."
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:97
+#: src/feedback-info.c:97
 msgid "Quiet"
 msgstr "Quieto"
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:104
+#: src/feedback-info.c:103
 msgid "Silent"
 msgstr "Silêncio"
 
 #. Translators: Enable LED, haptic and audio feedback
-#: src/feedbackinfo.c:108
+#: src/feedback-info.c:106
 msgctxt "feedback:enabled"
 msgid "On"
 msgstr "Ligado"
@@ -670,21 +678,21 @@ msgstr "_Remover da pasta"
 
 #: src/ui/app-grid-button.ui:64
 msgid "Manage Hidden Apps"
-msgstr "Ocultar aplicativos ocultos"
+msgstr "Gerir aplicativos ocultos"
 
 #: src/ui/app-grid.ui:26
 msgid "Search apps…"
 msgstr "Procurar aplicativos…"
 
-#: src/ui/audio-settings.ui:84
+#: src/ui/audio-settings.ui:103
 msgid "Output Devices"
 msgstr "Dispositivos de saída"
 
-#: src/ui/audio-settings.ui:108
+#: src/ui/audio-settings.ui:127
 msgid "Input Devices"
 msgstr "Dispositivos de entrada"
 
-#: src/ui/audio-settings.ui:136
+#: src/ui/audio-settings.ui:155
 msgid "Sound Settings"
 msgstr "Configurações de som"
 
@@ -745,7 +753,7 @@ msgstr "Feedback"
 msgid "Do not disturb"
 msgstr "Não perturbe"
 
-#: src/ui/feedback-status-page.ui:53
+#: src/ui/feedback-status-page.ui:54
 msgid "Feedback Settings"
 msgstr "Configurações de feedback"
 
@@ -895,6 +903,65 @@ msgstr "Nenhum ponto de acesso Wi-Fi"
 #: src/wwan-info.c:210
 msgid "Cellular"
 msgstr "Celular"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+msgid "Open tray application list"
+msgstr "Abrir a lista de aplicativos da bandeja"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+msgid "Show tray applications"
+msgstr "Mostrar aplicativos da bandeja"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+msgid "Unknown application"
+msgstr "Aplicativo desconhecido"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
+#, c-format
+msgid "%u app"
+msgid_plural "%u apps"
+msgstr[0] "%u aplicativo"
+msgstr[1] "%u aplicativos"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+msgid "App Tray Quick Setting Preferences"
+msgstr "Preferências de definições rápidas da bandeja de aplicativos"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+msgid "Show in Quick Settings"
+msgstr "Mostrar em definições rápidas"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+msgid "_Tray Apps"
+msgstr "_Bandeja de aplicativos"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+msgid "Apps that register a system tray icon"
+msgstr "Aplicativos que registram um ícone na bandeja do sistema"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "_Aplicativos em segundo plano"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+msgid "Apps running without a visible window"
+msgstr "Aplicativos rodando sem uma janela visível"
+
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "0 apps"
+msgstr "0 aplicativos"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "Aplicativos em segundo plano"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "Nenhum aplicativo em segundo plano"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+msgid "Background Apps Settings"
+msgstr "Configurações dos aplicativos em segundo plano"
 
 #. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
