@@ -337,7 +337,13 @@ update_count (PhoshAppTrayQuickSetting *self, GParamSpec *pspec)
     return;
 
   n = g_list_model_get_n_items (G_LIST_MODEL (self->apps));
-  count = g_strdup_printf (ngettext ("%u app", "%u apps", n), n);
+  if (n == 0) {
+    /* translators: Currently no running background applications */
+    count = g_strdup (_("No Apps"));
+  } else {
+    /* translators: The number of running background applications */
+    count = g_strdup_printf (ngettext ("%u App", "%u Apps", n), n);
+  }
   phosh_status_icon_set_info (self->info, count);
 }
 
