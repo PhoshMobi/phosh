@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phosh\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-11-13 10:34+0000\n"
-"PO-Revision-Date: 2026-11-14 07:22+0100\n"
+"POT-Creation-Date: 2026-12-21 19:14+0000\n"
+"PO-Revision-Date: 2026-12-24 04:28+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <(nothing)>\n"
 "Language: ka\n"
@@ -34,6 +34,14 @@ msgstr "Phosh"
 #: data/wayland-sessions/phosh.desktop:4
 msgid "This session logs you into Phosh"
 msgstr "ეს სესია Phosh-ში შეგიყვანთ"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+msgid "AppTray"
+msgstr "AppTray"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+msgid "Show running background and tray applications"
+msgstr "ფონური და სისტემურ საათთან გაშვებული აპლიკაციები"
 
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
 msgid "Caffeine Quick Setting"
@@ -228,7 +236,7 @@ msgstr "ყველა აპლიკაციის ჩვენება"
 msgid "Show Only Mobile Friendly Apps"
 msgstr "მხოლოდ მობილურზე მორგებული აპლიკაციების ჩვენება"
 
-#: src/audio-manager.c:74
+#: src/audio-manager.c:152
 msgid "Phone Shell Volume Control"
 msgstr "ტელეფონის გარსის ხმის კონტროლი"
 
@@ -329,19 +337,19 @@ msgstr[1] "სისტემა გადაიტვირთება ავ�
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:97
+#: src/feedback-info.c:97
 msgid "Quiet"
 msgstr "მშვიდი"
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:104
+#: src/feedback-info.c:103
 msgid "Silent"
 msgstr "ჩუმი"
 
 #. Translators: Enable LED, haptic and audio feedback
-#: src/feedbackinfo.c:108
+#: src/feedback-info.c:106
 msgctxt "feedback:enabled"
 msgid "On"
 msgstr "ჩართ"
@@ -667,15 +675,15 @@ msgstr "დამალული აპების მართვა"
 msgid "Search apps…"
 msgstr "აპპების ძებნა…"
 
-#: src/ui/audio-settings.ui:84
+#: src/ui/audio-settings.ui:103
 msgid "Output Devices"
 msgstr "გამოტანის მოწყობილობები"
 
-#: src/ui/audio-settings.ui:108
+#: src/ui/audio-settings.ui:127
 msgid "Input Devices"
 msgstr "შეტანის მოწყობილობები"
 
-#: src/ui/audio-settings.ui:136
+#: src/ui/audio-settings.ui:155
 msgid "Sound Settings"
 msgstr "ხმის მორგება"
 
@@ -736,7 +744,7 @@ msgstr "უკუკავშირი"
 msgid "Do not disturb"
 msgstr "არ შემაწუხო"
 
-#: src/ui/feedback-status-page.ui:53
+#: src/ui/feedback-status-page.ui:54
 msgid "Feedback Settings"
 msgstr "უკუკავშირის მორგება"
 
@@ -886,6 +894,65 @@ msgstr "Wi-Fi ჰოტსპოტების გარეშე"
 #: src/wwan-info.c:210
 msgid "Cellular"
 msgstr "მობილური"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+msgid "Open tray application list"
+msgstr "სისტემურ საათთან გაშვებული აპლიკაციების სიის გახსნა"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+msgid "Show tray applications"
+msgstr "სისტემურ საათთან გაშვებული აპლიკაციების ჩვენება"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+msgid "Unknown application"
+msgstr "უცნობი აპლიკაცია"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
+#, c-format
+msgid "%u app"
+msgid_plural "%u apps"
+msgstr[0] "%u აპი"
+msgstr[1] "%u აპი"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+msgid "App Tray Quick Setting Preferences"
+msgstr "სისტემურ საათთან გაშვებული აპების სწრაფი მორგება"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+msgid "Show in Quick Settings"
+msgstr "ჩვენება სწრაფ მორგებაში"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+msgid "_Tray Apps"
+msgstr "სის_ტემური კუთხის აპები"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+msgid "Apps that register a system tray icon"
+msgstr "აპები, რომლებიც არეგისტრირებენ ხატულას სისტემურ საათთან"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "ფონური აპე_ბი"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+msgid "Apps running without a visible window"
+msgstr "აპლიკაციები, რომლებიც გაშვებულია ხილული ფანჯრის გარეშე"
+
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "0 apps"
+msgstr "0 აპი"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "ფონური აპები"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "ფონური აპლიკაციების გარეშე"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+msgid "Background Apps Settings"
+msgstr "ფონური აპების მორგება"
 
 #. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
