@@ -659,15 +659,16 @@ on_logind_get_session_proxy_finish  (GObject                 *object,
                                      PhoshScreenSaverManager *self)
 {
   g_autoptr (GError) err = NULL;
+  PhoshDBusLoginSession *proxy;
 
-  self->logind_session_proxy = phosh_dbus_login_session_proxy_new_for_bus_finish (
-    res, &err);
-  if (!self->logind_session_proxy) {
+  proxy = phosh_dbus_login_session_proxy_new_for_bus_finish (res, &err);
+  if (!proxy) {
     phosh_dbus_service_error_warn (err, "Failed to get login1 session proxy");
     return;
   }
 
   g_return_if_fail (PHOSH_IS_SCREEN_SAVER_MANAGER (self));
+  self->logind_session_proxy = proxy;
 
   /* finally register signals */
   g_object_connect (
@@ -752,17 +753,18 @@ on_logind_manager_proxy_new_for_bus_finish (GObject                 *source_obje
                                             PhoshScreenSaverManager *self)
 {
   g_autoptr (GError) err = NULL;
+  PhoshDBusLoginManager *proxy;
   g_autofree char *session_id = NULL;
 
-  self->logind_manager_proxy =
-    phosh_dbus_login_manager_proxy_new_for_bus_finish (res, &err);
+  proxy = phosh_dbus_login_manager_proxy_new_for_bus_finish (res, &err);
 
-  if (!self->logind_manager_proxy) {
+  if (!proxy) {
     phosh_dbus_service_error_warn (err, "Failed to get login1 manager proxy");
     return;
   }
 
   g_return_if_fail (PHOSH_IS_SCREEN_SAVER_MANAGER (self));
+  self->logind_manager_proxy = proxy;
 
   g_signal_connect_swapped (self->logind_manager_proxy,
                             "prepare-for-sleep",
