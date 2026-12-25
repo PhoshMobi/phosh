@@ -76,8 +76,10 @@ on_drive_disconnected (PhoshMountManager *self, GDrive *drive, GVolumeMonitor *m
 
 
 static void
-on_mount_finished (GVolume *vol, GAsyncResult *res, PhoshMountManager *self)
+on_mount_finished (GObject *source, GAsyncResult *res, gpointer user_data)
 {
+  g_autoptr (GVolume) vol = G_VOLUME (source);
+  g_autoptr (PhoshMountManager) self = user_data;
   g_autoptr (GError) err = NULL;
   GCancellable *cancellable;
 
@@ -92,8 +94,6 @@ on_mount_finished (GVolume *vol, GAsyncResult *res, PhoshMountManager *self)
   cancellable = g_object_get_data (G_OBJECT (vol), "phosh-cancel");
   g_ptr_array_remove_fast (self->cancellables, cancellable);
   g_ptr_array_unref (self->cancellables);
-  g_object_unref (vol);
-  g_object_unref (self);
 }
 
 
@@ -144,8 +144,12 @@ on_volume_added (PhoshMountManager *self, GVolume *vol, GVolumeMonitor *monitor)
   g_ptr_array_add (self->cancellables, cancellable);
   g_ptr_array_ref (self->cancellables);
   g_debug ("Mounting '%s'", name);
-  g_volume_mount (g_object_ref (vol), G_MOUNT_MOUNT_NONE, G_MOUNT_OPERATION (op), cancellable,
-                  (GAsyncReadyCallback)on_mount_finished, g_object_ref (self));
+  g_volume_mount (g_object_ref (vol),
+                  G_MOUNT_MOUNT_NONE,
+                  G_MOUNT_OPERATION (op),
+                  cancellable,
+                  on_mount_finished,
+                  g_object_ref (self));
 }
 
 
