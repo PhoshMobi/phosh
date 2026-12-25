@@ -369,7 +369,7 @@ on_inhibitor_created (GObject      *source,
   proxy = g_dbus_proxy_new_for_bus_finish (res, &error);
 
   if (!proxy) {
-    g_warning ("Failed to create Inhibitor proxy: %s", error->message);
+    phosh_async_error_warn (error, "Failed to create Inhibitor proxy");
     return;
   }
 
@@ -552,6 +552,8 @@ static void
 phosh_end_session_dialog_init (PhoshEndSessionDialog *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
+
+  self->cancel = g_cancellable_new ();
 }
 
 
