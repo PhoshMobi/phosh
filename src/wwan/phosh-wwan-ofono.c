@@ -39,27 +39,27 @@ enum {
 };
 
 typedef struct _PhoshWWanOfono {
-  PhoshWWanManager                   parent;
+  PhoshWWanManager          parent;
 
   PhoshDBusOfonoNetworkRegistration *proxy_netreg;
-  PhoshDBusOfonoSimManager          *proxy_sim;
-  PhoshDBusOfonoManager             *proxy_manager;
+  PhoshDBusOfonoSimManager *proxy_sim;
+  PhoshDBusOfonoManager    *proxy_manager;
 
   /* Signals we connect to */
-  gulong                             manager_object_added_signal_id;
-  gulong                             manager_object_removed_signal_id;
-  gulong                             proxy_netreg_props_signal_id;
-  gulong                             proxy_sim_props_signal_id;
+  gulong        manager_object_added_signal_id;
+  gulong        manager_object_removed_signal_id;
+  gulong        proxy_netreg_props_signal_id;
+  gulong        proxy_sim_props_signal_id;
 
-  char                              *object_path;
-  guint                              signal_quality;
-  const char                        *access_tec;
-  gboolean                           locked;
-  gboolean                           sim;
-  gboolean                           present;
-  char                              *operator;
+  char         *object_path;
+  guint         signal_quality;
+  const char   *access_tec;
+  gboolean      locked;
+  gboolean      sim;
+  gboolean      present;
+  char         *operator;
 
-  GCancellable                      *cancel;
+  GCancellable *cancel;
 } PhoshWWanOfono;
 
 
