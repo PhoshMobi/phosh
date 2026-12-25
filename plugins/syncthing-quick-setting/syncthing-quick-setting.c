@@ -156,7 +156,7 @@ on_object_manager_ready (GObject *source, GAsyncResult *result, gpointer data)
 
   self->object_manager = g_dbus_object_manager_client_new_for_bus_finish (result, &err);
   if (!self->object_manager) {
-    if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
       return;
 
     phosh_status_page_placeholder_set_title (self->placeholder, _("Unable to connect to Syncbus"));
@@ -190,7 +190,7 @@ on_manager_ready (GObject *source, GAsyncResult *result, gpointer data)
 
   self->manager = syncbus_impl_manager_proxy_new_for_bus_finish (result, &err);
   if (!self->manager) {
-    if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
       return;
 
     phosh_status_page_placeholder_set_title (self->placeholder, _("Unable to connect to Syncbus"));
