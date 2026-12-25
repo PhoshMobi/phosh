@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2024 The Phosh Developers
+ * Copyright (C) 2023-2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -9,7 +9,6 @@
 #include "launcher-box.h"
 #include "launcher-item.h"
 #include "launcher-row.h"
-
 #include "plugin-shell.h"
 #include "launcher-entry-manager.h"
 
@@ -271,6 +270,7 @@ phosh_launcher_box_init (PhoshLauncherBox *self)
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
+  self->cancel = g_cancellable_new ();
   self->model = g_list_store_new (PHOSH_TYPE_LAUNCHER_ITEM);
 
   css_provider = gtk_css_provider_new ();
