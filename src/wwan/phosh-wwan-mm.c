@@ -562,7 +562,7 @@ on_mm_object_removed (PhoshWWanMM *self, GDBusObject *object, MMManager *manager
 static void
 on_mm_manager_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshWWanMM *self = PHOSH_WWAN_MM (user_data);
+  PhoshWWanMM *self;
   g_autoptr (GError) err = NULL;
   g_autolist (GDBusObject) modems = NULL;
   MMManager *manager;
@@ -573,6 +573,7 @@ on_mm_manager_ready (GObject *source_object, GAsyncResult *res, gpointer user_da
     return;
   }
 
+  self = PHOSH_WWAN_MM (user_data);
   self->manager = manager;
 
   g_signal_connect_swapped (self->manager,
@@ -754,7 +755,7 @@ phosh_wwan_mm_interface_init (PhoshWWanInterface *iface)
 static void
 on_bus_get_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshWWanMM *self = PHOSH_WWAN_MM (user_data);
+  PhoshWWanMM *self;
   g_autoptr (GError) err = NULL;
   GDBusConnection *connection;
 
@@ -764,6 +765,7 @@ on_bus_get_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
     return;
   }
 
+  self = PHOSH_WWAN_MM (user_data);
   self->connection = connection;
   mm_manager_new (self->connection,
                   G_DBUS_OBJECT_MANAGER_CLIENT_FLAGS_DO_NOT_AUTO_START,
