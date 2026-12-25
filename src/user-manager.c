@@ -53,7 +53,7 @@ G_DEFINE_TYPE (PhoshUserManager, phosh_user_manager, G_TYPE_OBJECT)
 static void
 on_user_record_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshUserManager *self = PHOSH_USER_MANAGER (user_data);
+  PhoshUserManager *self;
   g_autoptr (GVariant) reply = NULL, prop = NULL;
   g_autoptr (GError) err = NULL;
   const char *record;
@@ -64,10 +64,15 @@ on_user_record_ready (GObject *source_object, GAsyncResult *res, gpointer user_d
 
   reply = g_dbus_connection_call_finish (G_DBUS_CONNECTION (source_object), res, &err);
   if (!reply) {
+    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+      return;
+
     g_debug ("Can't get property: %s, is systemd-homed running?", err->message);
+    self = PHOSH_USER_MANAGER (user_data);
     goto out;
   }
 
+  self = PHOSH_USER_MANAGER (user_data);
   g_variant_get (reply, "(v)", &prop);
   if (!prop) {
     g_warning ("systemd-homed didn't return a property");
@@ -172,7 +177,7 @@ on_user_record_changed (PhoshUserManager *self, GVariant *changed, char **invali
 static void
 on_homed_proxy_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshUserManager *self = PHOSH_USER_MANAGER (user_data);
+  PhoshUserManager *self;
   g_autoptr (GError) err = NULL;
   GDBusProxy *proxy;
 
@@ -182,6 +187,7 @@ on_homed_proxy_ready (GObject *source_object, GAsyncResult *res, gpointer user_d
     return;
   }
 
+  self = PHOSH_USER_MANAGER (user_data);
   g_debug ("Got homed proxy for user '%s'", self->username);
   self->homed_proxy = proxy;
   g_signal_connect_object (self->homed_proxy,
