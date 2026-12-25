@@ -90,7 +90,7 @@ on_property_changed (PhoshBatteryManager *self,
 static void
 on_up_client_new_ready (GObject *source, GAsyncResult *result, gpointer data)
 {
-  PhoshBatteryManager *self = PHOSH_BATTERY_MANAGER (data);
+  PhoshBatteryManager *self;
   g_autoptr (GError) err = NULL;
   UpClient *upower = NULL;
 
@@ -100,6 +100,7 @@ on_up_client_new_ready (GObject *source, GAsyncResult *result, gpointer data)
     return;
   }
 
+  self = PHOSH_BATTERY_MANAGER (data);
   self->upower = upower;
 
   /* TODO: this is a oversimplified sync call */
