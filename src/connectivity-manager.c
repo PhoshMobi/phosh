@@ -215,7 +215,7 @@ on_connectivity_changed (PhoshConnectivityManager *self, GParamSpec *pspec, NMCl
 static void
 on_nm_client_ready (GObject *obj, GAsyncResult *res, gpointer user_data)
 {
-  PhoshConnectivityManager *self = PHOSH_CONNECTIVITY_MANAGER (user_data);
+  PhoshConnectivityManager *self;
   g_autoptr (GError) err = NULL;
   NMClient *nmclient;
 
@@ -225,6 +225,7 @@ on_nm_client_ready (GObject *obj, GAsyncResult *res, gpointer user_data)
     return;
   }
 
+  self = PHOSH_CONNECTIVITY_MANAGER (user_data);
   g_return_if_fail (PHOSH_IS_CONNECTIVITY_MANAGER (self));
   self->nmclient = nmclient;
 
