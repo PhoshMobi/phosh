@@ -1271,7 +1271,7 @@ on_gsd_color_proxy_new_for_bus_finish (GObject      *source_object,
                                        gpointer      user_data)
 
 {
-  PhoshMonitorManager *self = PHOSH_MONITOR_MANAGER (user_data);
+  PhoshMonitorManager *self;
   g_autoptr (GError) err = NULL;
   PhoshDBusColor *proxy;
 
@@ -1282,6 +1282,7 @@ on_gsd_color_proxy_new_for_bus_finish (GObject      *source_object,
     return;
   }
 
+  self = PHOSH_MONITOR_MANAGER (user_data);
   self->gsd_color_proxy = PHOSH_DBUS_COLOR (proxy);
   g_signal_connect_object (self->gsd_color_proxy,
                            "notify::temperature",
