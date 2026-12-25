@@ -89,6 +89,7 @@ on_mount_finished (GObject *source, GAsyncResult *res, gpointer user_data)
   if (!g_volume_mount_finish (vol, res, &err)) {
     g_autofree char *name = g_volume_get_name (vol);
     g_warning ("Failed to mount volume '%s': %s", name, err->message);
+    g_object_set_data (G_OBJECT (vol), "phosh-notify-mount", NULL);
   }
 
   cancellable = g_object_get_data (G_OBJECT (vol), "phosh-cancel");
@@ -135,9 +136,11 @@ on_volume_added (PhoshMountManager *self, GVolume *vol, GVolumeMonitor *monitor)
     return;
   }
 
-  /* If this is not the initial 'mount-all' run allow UI interaction */
-  if (!mount_all)
+  /* If this is not the initial 'mount-all' run allow UI interaction and notify */
+  if (!mount_all) {
     op = phosh_mount_operation_new ();
+    g_object_set_data (G_OBJECT (vol), "phosh-notify-mount", GINT_TO_POINTER (TRUE));
+  }
 
   cancellable = g_cancellable_new ();
   g_object_set_data (G_OBJECT (vol), "phosh-cancel", cancellable);
@@ -173,11 +176,17 @@ static void
 on_mount_added (PhoshMountManager *self, GMount *mount, GVolumeMonitor *monitor)
 {
   g_autoptr (PhoshMountNotification) notification = NULL;
+  g_autoptr (GVolume) vol = NULL;
   PhoshNotifyManager *nm;
   guint id;
 
   g_return_if_fail (PHOSH_IS_MOUNT_MANAGER (self));
   g_return_if_fail (G_IS_MOUNT (mount));
+
+  /* Only notify about volumes we automounted, not when the user mounts them */
+  vol = g_mount_get_volume (mount);
+  if (!vol || !g_object_steal_data (G_OBJECT (vol), "phosh-notify-mount"))
+    return;
 
   if (!phosh_shell_is_session_active (phosh_shell_get_default ()))
     return;
