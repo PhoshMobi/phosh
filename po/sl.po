@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phosh main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
 "POT-Creation-Date: 2026-12-21 19:14+0000\n"
-"PO-Revision-Date: 2026-12-22 07:44+0100\n"
+"PO-Revision-Date: 2026-12-25 21:43+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -38,15 +38,12 @@ msgid "This session logs you into Phosh"
 msgstr "Ta seja vas prijavi v Phosh"
 
 #: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
-#, fuzzy
 msgid "AppTray"
-msgstr "Pladenj aplikacij"
+msgstr "Pladenj programov"
 
 #: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
-#, fuzzy
 msgid "Show running background and tray applications"
-msgstr ""
-"Prikaži aplikacije, ki tečejo v ozadju, in aplikacije v sistemski vrstici"
+msgstr "Pokaži programe v ozadju in na pladnju"
 
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
 msgid "Caffeine Quick Setting"
@@ -919,71 +916,65 @@ msgid "Cellular"
 msgstr "Mobilno"
 
 #: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
-#, fuzzy
 msgid "Open tray application list"
-msgstr "Odpri seznam aplikacij v pladnju"
+msgstr "Odpri seznam programov v pladnju"
 
 #: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
-#, fuzzy
 msgid "Show tray applications"
-msgstr "Pokaži aplikacije v pladnju"
+msgstr "Pokaži programe na pladnju"
 
 #: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
 msgid "Unknown application"
-msgstr "Neznana aplikacija"
+msgstr "Neznan program"
 
 #: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
 #, c-format
 msgid "%u app"
 msgid_plural "%u apps"
-msgstr[0] "%u aplikacij"
-msgstr[1] "%u aplikacija"
-msgstr[2] "%u aplikaciji"
-msgstr[3] "%u aplikacije"
+msgstr[0] "%u programov"
+msgstr[1] "%u program"
+msgstr[2] "%u programa"
+msgstr[3] "%u programi"
 
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:6
-#, fuzzy
 msgid "App Tray Quick Setting Preferences"
-msgstr "Hitre nastavitve v vrstici z aplikacijami"
+msgstr "Možnosti hitrih nastavitev programov na pladnju"
 
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:11
 msgid "Show in Quick Settings"
-msgstr "Prikaži v hitrih nastavitvah"
+msgstr "Pokaži v hitrih nastavitvah"
 
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:14
-#, fuzzy
 msgid "_Tray Apps"
-msgstr "_Aplikacije v pladnju"
+msgstr "Programi _na pladnju"
 
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:15
-#, fuzzy
 msgid "Apps that register a system tray icon"
-msgstr "Aplikacije, ki registrirajo ikono sistemskega pladnja"
+msgstr "Programi, ki registrirajo sistemsko ikono v pladnju"
 
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:21
 msgid "_Background Apps"
-msgstr "_Aplikacije v ozadju"
+msgstr "Programi v _ozadju"
 
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:22
-#, fuzzy
 msgid "Apps running without a visible window"
-msgstr "Aplikacije, ki tečejo brez vidnega okna"
+msgstr "Programi, ki se ne izvajajo v vidnem v oknu"
 
 #: plugins/app-tray-quick-setting/qs.ui:13
 msgid "0 apps"
-msgstr "0 aplikacij"
+msgstr "0 programov"
 
 #: plugins/app-tray-quick-setting/qs.ui:17
 msgid "Background Apps"
-msgstr "Aplikacije v ozadju"
+msgstr "Programi v ozadju"
 
 #: plugins/app-tray-quick-setting/qs.ui:30
 msgid "No background applications"
-msgstr "Brez aplikacij, ki tečejo v ozadju"
+msgstr "Ni programov v ozadju"
 
 #: plugins/app-tray-quick-setting/qs.ui:47
 msgid "Background Apps Settings"
-msgstr "Nastavitve aplikacij v ozadju"
+msgstr "Nastavitve programov v ozadju"
 
 #. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
