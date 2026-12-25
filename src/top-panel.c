@@ -300,7 +300,7 @@ on_logout_action (GSimpleAction *action,
 static void
 on_open_panel_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshTopPanel *self = PHOSH_TOP_PANEL (user_data);
+  PhoshTopPanel *self;
   g_autoptr (GError) err = NULL;
   gboolean success;
 
@@ -314,6 +314,7 @@ on_open_panel_ready (GObject *source_object, GAsyncResult *res, gpointer user_da
     return;
   }
 
+  self = PHOSH_TOP_PANEL (user_data);
   phosh_top_panel_fold (self);
 }
 
