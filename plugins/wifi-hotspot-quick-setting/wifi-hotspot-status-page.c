@@ -8,14 +8,12 @@
 
 #include "plugin-shell.h"
 #include "status-page-placeholder.h"
+#include "util.h"
 #include "wifi-hotspot-status-page.h"
 
 #include <qrcodegen.h>
 
 #define QR_CODE_SIZE 128
-
-G_DEFINE_AUTOPTR_CLEANUP_FUNC (cairo_t, cairo_destroy)
-G_DEFINE_AUTOPTR_CLEANUP_FUNC (cairo_surface_t, cairo_surface_destroy)
 
 /**
  * PhoshWifiHotspotStatusPage:
