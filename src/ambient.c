@@ -289,19 +289,20 @@ static void
 on_ambient_claimed (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   PhoshDBusSensorProxy *proxy = PHOSH_DBUS_SENSOR_PROXY (source_object);
-  PhoshAmbient *self = PHOSH_AMBIENT (user_data);
+  PhoshAmbient *self;
   g_autoptr (GError) err = NULL;
   gboolean success;
 
   g_return_if_fail (PHOSH_IS_SENSOR_PROXY_MANAGER (proxy));
-  g_return_if_fail (proxy == PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager));
 
   success = phosh_dbus_sensor_proxy_call_claim_light_finish (proxy, res, &err);
   if (!success) {
-    g_warning ("Failed to claim ambient sensor: %s", err->message);
+    phosh_async_error_warn (err, "Failed to claim ambient sensor");
     return;
   }
 
+  self = PHOSH_AMBIENT (user_data);
+  g_return_if_fail (proxy == PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager));
   g_debug ("Claimed ambient sensor");
   self->claimed++;
 
@@ -314,13 +315,11 @@ static void
 on_ambient_released (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   PhoshDBusSensorProxy *proxy = PHOSH_DBUS_SENSOR_PROXY (source_object);
-  PhoshAmbient *self = PHOSH_AMBIENT (user_data);
+  PhoshAmbient *self;
   g_autoptr (GError) err = NULL;
   gboolean success;
 
-  g_return_if_fail (self->claimed > 0);
   g_return_if_fail (PHOSH_IS_SENSOR_PROXY_MANAGER (proxy));
-  g_return_if_fail (proxy == PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager));
 
   success = phosh_dbus_sensor_proxy_call_release_light_finish (proxy, res, &err);
   if (success) {
@@ -331,6 +330,9 @@ on_ambient_released (GObject *source_object, GAsyncResult *res, gpointer user_da
     g_warning ("Failed to release ambient sensor: %s", err->message);
   }
 
+  self = PHOSH_AMBIENT (user_data);
+  g_return_if_fail (proxy == PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager));
+  g_return_if_fail (self->claimed > 0);
   self->claimed--;
   update_auto_brightness_enabled (self);
   stop_high_contrast_sampling (self);
