@@ -300,8 +300,8 @@ static void
 on_next_done (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   PhoshDBusMediaPlayer2Player *player = PHOSH_DBUS_MEDIA_PLAYER2_PLAYER (source_object);
-  PhoshMediaPlayer *self = PHOSH_MEDIA_PLAYER (user_data);
-  PhoshMediaPlayerPrivate *priv = phosh_media_player_get_instance_private (self);
+  PhoshMediaPlayer *self;
+  PhoshMediaPlayerPrivate *priv;
   g_autoptr (GError) err = NULL;
 
   g_return_if_fail (PHOSH_DBUS_IS_MEDIA_PLAYER2_PLAYER (player));
@@ -310,6 +310,8 @@ on_next_done (GObject *source_object, GAsyncResult *res, gpointer user_data)
     phosh_async_error_warn (err, "Failed to trigger next");
     return;
   }
+  self = PHOSH_MEDIA_PLAYER (user_data);
+  priv = phosh_media_player_get_instance_private (self);
   priv->track_position = 0;
 }
 
@@ -331,8 +333,8 @@ static void
 on_previous_done (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   PhoshDBusMediaPlayer2Player *player = PHOSH_DBUS_MEDIA_PLAYER2_PLAYER (source_object);
-  PhoshMediaPlayer *self = PHOSH_MEDIA_PLAYER (user_data);
-  PhoshMediaPlayerPrivate *priv = phosh_media_player_get_instance_private (self);
+  PhoshMediaPlayer *self;
+  PhoshMediaPlayerPrivate *priv;
   g_autoptr (GError) err = NULL;
 
   g_return_if_fail (PHOSH_DBUS_IS_MEDIA_PLAYER2_PLAYER (player));
@@ -341,6 +343,8 @@ on_previous_done (GObject *source_object, GAsyncResult *res, gpointer user_data)
     phosh_async_error_warn (err, "Failed to trigger prev");
     return;
   }
+  self = PHOSH_MEDIA_PLAYER (user_data);
+  priv = phosh_media_player_get_instance_private (self);
   priv->track_position = 0;
 }
 
@@ -365,15 +369,16 @@ static void
 on_seek_done (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   PhoshDBusMediaPlayer2Player *player = PHOSH_DBUS_MEDIA_PLAYER2_PLAYER (source_object);
-  PhoshMediaPlayer *self = PHOSH_MEDIA_PLAYER (user_data);
+  PhoshMediaPlayer *self;
   g_autoptr (GError) err = NULL;
 
   g_return_if_fail (PHOSH_DBUS_IS_MEDIA_PLAYER2_PLAYER (player));
 
   if (!phosh_dbus_media_player2_player_call_seek_finish (player, res, &err)) {
-    g_warning ("Failed to trigger seek: %s", err->message);
+    phosh_async_error_warn (err, "Failed to trigger seek");
     return;
   }
+  self = PHOSH_MEDIA_PLAYER (user_data);
   poll_position (self);
 }
 
