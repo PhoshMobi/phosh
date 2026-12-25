@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phosh\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-11-11 14:18+0000\n"
-"PO-Revision-Date: 2026-11-12 08:00+0300\n"
+"POT-Creation-Date: 2026-12-21 19:14+0000\n"
+"PO-Revision-Date: 2026-12-25 08:00+0300\n"
 "Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: data/mobi.phosh.Shell.desktop.in.in:3 data/wayland-sessions/phosh.desktop:3
 msgid "Phone Shell"
@@ -36,6 +36,14 @@ msgstr "Phosh"
 #: data/wayland-sessions/phosh.desktop:4
 msgid "This session logs you into Phosh"
 msgstr "Bu oturum sizi Phosh’a sokar"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+msgid "AppTray"
+msgstr "AppTray"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+msgid "Show running background and tray applications"
+msgstr "Arka planda ve tepside çalışan uygulamaları göster"
 
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
 msgid "Caffeine Quick Setting"
@@ -59,7 +67,7 @@ msgstr "Kamera Durum Simgesi"
 
 #: plugins/camera-status-icon/camera-status-icon.desktop.in.in:6
 msgid "A status icon that is shown while a camera is in use."
-msgstr "Kamera kullanılırken gösterilen durum simgesi"
+msgstr "Kamera kullanılırken gösterilen durum simgesi."
 
 #: plugins/dark-mode-quick-setting/dark-mode-quick-setting.desktop.in.in:4
 msgid "Dark Mode / Color Scheme Quick Setting"
@@ -227,7 +235,7 @@ msgstr "Tüm Uygulamaları Göster"
 msgid "Show Only Mobile Friendly Apps"
 msgstr "Yalnızca Mobil Uyumluları Göster"
 
-#: src/audio-manager.c:74
+#: src/audio-manager.c:152
 msgid "Phone Shell Volume Control"
 msgstr "Telefon Kabuğu Ses Denetimi"
 
@@ -325,19 +333,19 @@ msgstr[0] "Sistem %d saniyede kendiliğinden yeniden başlayacak."
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:97
+#: src/feedback-info.c:97
 msgid "Quiet"
 msgstr "Titreşim"
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:104
+#: src/feedback-info.c:103
 msgid "Silent"
 msgstr "Sessiz"
 
 #. Translators: Enable LED, haptic and audio feedback
-#: src/feedbackinfo.c:108
+#: src/feedback-info.c:106
 msgctxt "feedback:enabled"
 msgid "On"
 msgstr "Açık"
@@ -656,15 +664,15 @@ msgstr "Gizli Uygulamaları Yönet"
 msgid "Search apps…"
 msgstr "Uygulama ara…"
 
-#: src/ui/audio-settings.ui:84
+#: src/ui/audio-settings.ui:103
 msgid "Output Devices"
 msgstr "Çıktı Aygıtları"
 
-#: src/ui/audio-settings.ui:108
+#: src/ui/audio-settings.ui:127
 msgid "Input Devices"
 msgstr "Girdi Aygıtları"
 
-#: src/ui/audio-settings.ui:136
+#: src/ui/audio-settings.ui:155
 msgid "Sound Settings"
 msgstr "Ses Ayarları"
 
@@ -725,7 +733,7 @@ msgstr "Geri Bildirim"
 msgid "Do not disturb"
 msgstr "Rahatsız etme"
 
-#: src/ui/feedback-status-page.ui:53
+#: src/ui/feedback-status-page.ui:54
 msgid "Feedback Settings"
 msgstr "Geri Bildirim Ayarları"
 
@@ -876,6 +884,64 @@ msgstr "Kablosuz Erişim Noktası Yok"
 msgid "Cellular"
 msgstr "Hücresel"
 
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+msgid "Open tray application list"
+msgstr "Tepsi uygulaması listesini aç"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+msgid "Show tray applications"
+msgstr "Tepsi uygulamalarını göster"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+msgid "Unknown application"
+msgstr "Bilinmeyen uygulama"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
+#, c-format
+msgid "%u app"
+msgid_plural "%u apps"
+msgstr[0] "%u uygulama"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+msgid "App Tray Quick Setting Preferences"
+msgstr "Uygulama Tepsisi Hızlı Ayar Tercihleri"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+msgid "Show in Quick Settings"
+msgstr "Hızlı Ayarlarda Göster"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+msgid "_Tray Apps"
+msgstr "_Tepsi Uygulamaları"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+msgid "Apps that register a system tray icon"
+msgstr "Sistem tepsi simgesi kaydeden uygulamalar"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "_Arka Plan Uygulamaları"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+msgid "Apps running without a visible window"
+msgstr "Görünür penceresiz çalışan uygulamalar"
+
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "0 apps"
+msgstr "0 uygulama"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "Arka Plan Uygulamaları"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "Arka plan uygulaması yok"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+msgid "Background Apps Settings"
+msgstr "Arka Plan Uygulamaları Ayarları"
+
 #. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
 msgid "Phosh on caffeine"
@@ -963,19 +1029,19 @@ msgstr "Hızlı Başlangıç Aralıkları"
 
 #: plugins/caffeine-quick-setting/prefs/prefs.ui:153
 msgid "5 m"
-msgstr "5 dk."
+msgstr "5 dk"
 
 #: plugins/caffeine-quick-setting/prefs/prefs.ui:164
 msgid "15 m"
-msgstr "15 dk."
+msgstr "15 dk"
 
 #: plugins/caffeine-quick-setting/prefs/prefs.ui:175
 msgid "30 m"
-msgstr "30 dk."
+msgstr "30 dk"
 
 #: plugins/caffeine-quick-setting/prefs/prefs.ui:186
 msgid "1 h"
-msgstr "1 sa."
+msgstr "1 sa"
 
 #: plugins/caffeine-quick-setting/prefs/prefs.ui:214
 msgid "Choose Interval"
