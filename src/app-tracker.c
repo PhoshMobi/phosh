@@ -766,15 +766,16 @@ on_dbus_app_launched (GDBusConnection *connection,
 static void
 on_bus_get_finished (GObject *source_object, GAsyncResult *res, gpointer data)
 {
-  PhoshAppTracker *self = PHOSH_APP_TRACKER (data);
+  PhoshAppTracker *self;
   g_autoptr (GError) err = NULL;
   GDBusConnection *session_bus;
 
   session_bus = g_bus_get_finish (res, &err);
   if (!session_bus) {
-    g_warning ("Failed to attach to session bus: %s", err->message);
+    phosh_async_error_warn (err, "Failed to attach to session bus");
     return;
   }
+  self = PHOSH_APP_TRACKER (data);
   self->session_bus = session_bus;
 
   /* Listen for spawned apps */
