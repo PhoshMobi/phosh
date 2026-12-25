@@ -35,7 +35,6 @@ typedef struct _PhoshMountManager {
   GVolumeMonitor *monitor;
   GSettings      *settings;
   GPtrArray      *cancellables;
-
 } PhoshMountManager;
 
 
