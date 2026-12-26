@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phosh\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-11-11 14:18+0000\n"
-"PO-Revision-Date: 2026-11-12 20:56+0200\n"
+"POT-Creation-Date: 2026-12-24 12:29+0000\n"
+"PO-Revision-Date: 2026-12-26 19:36+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -36,6 +36,14 @@ msgstr "Phosh"
 #: data/wayland-sessions/phosh.desktop:4
 msgid "This session logs you into Phosh"
 msgstr "Це — сеанс входу до Phosh"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+msgid "AppTray"
+msgstr "AppTray"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+msgid "Show running background and tray applications"
+msgstr "Показати запущені у фоновому режимі програми і програми лотка"
 
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
 msgid "Caffeine Quick Setting"
@@ -187,31 +195,31 @@ msgstr "Параметри точки доступу Wi-Fi"
 msgid "Toggle Wi-Fi hotspot on/off"
 msgstr "Увімкнути або вимкнути точку доступу Wi-Fi"
 
-#: src/app-grid-button.c:145
+#: src/app-grid-button.c:162
 msgid "Add to Folder"
 msgstr "Додати до теки"
 
-#: src/app-grid-button.c:169
+#: src/app-grid-button.c:186
 msgid "Create new folder"
 msgstr "Створити теку"
 
-#: src/app-grid-button.c:414
+#: src/app-grid-button.c:563
 msgid "Can't uninstall application"
 msgstr "Не вдалося вилучити програму"
 
-#: src/app-grid-button.c:491
+#: src/app-grid-button.c:640
 msgid "Undo"
 msgstr "Скасувати"
 
-#: src/app-grid-button.c:492
+#: src/app-grid-button.c:641
 msgid "Application is now permanently hidden and disabled"
 msgstr "Тепер програму остаточно приховано і вимкнено"
 
-#: src/app-grid-button.c:509
+#: src/app-grid-button.c:658
 msgid "Failed to hide application"
 msgstr "Не вдалося приховати програму"
 
-#: src/app-grid-button.c:822 src/app-grid-button.c:876
+#: src/app-grid-button.c:979 src/app-grid-button.c:1034
 msgid "Application"
 msgstr "Програма"
 
@@ -228,7 +236,7 @@ msgstr "Показати усі програми"
 msgid "Show Only Mobile Friendly Apps"
 msgstr "Показати лише програми для мобільних"
 
-#: src/audio-manager.c:74
+#: src/audio-manager.c:152
 msgid "Phone Shell Volume Control"
 msgstr "Керування гучністю оболонки телефону"
 
@@ -332,19 +340,19 @@ msgstr[2] "Система автоматично перезапуститься 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:97
+#: src/feedback-info.c:97
 msgid "Quiet"
 msgstr "Тихо"
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:104
+#: src/feedback-info.c:103
 msgid "Silent"
 msgstr "Беззвучно"
 
 #. Translators: Enable LED, haptic and audio feedback
-#: src/feedbackinfo.c:108
+#: src/feedback-info.c:106
 msgctxt "feedback:enabled"
 msgid "On"
 msgstr "❙"
@@ -677,15 +685,15 @@ msgstr "Керування прихованими програмами"
 msgid "Search apps…"
 msgstr "Шукати серед програм…"
 
-#: src/ui/audio-settings.ui:84
+#: src/ui/audio-settings.ui:103
 msgid "Output Devices"
 msgstr "Пристрої відтворення"
 
-#: src/ui/audio-settings.ui:108
+#: src/ui/audio-settings.ui:127
 msgid "Input Devices"
 msgstr "Пристрої отримання"
 
-#: src/ui/audio-settings.ui:136
+#: src/ui/audio-settings.ui:155
 msgid "Sound Settings"
 msgstr "Параметри звуку"
 
@@ -746,7 +754,7 @@ msgstr "Відгук"
 msgid "Do not disturb"
 msgstr "Не турбувати"
 
-#: src/ui/feedback-status-page.ui:53
+#: src/ui/feedback-status-page.ui:54
 msgid "Feedback Settings"
 msgstr "Параметри відгуку"
 
@@ -896,6 +904,76 @@ msgstr "Немає точок доступу Wi-Fi"
 #: src/wwan-info.c:210
 msgid "Cellular"
 msgstr "Стільниковий"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+#| msgid "Can't uninstall application"
+msgid "Open tray application list"
+msgstr "Відкрити список програм у лотку"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+#| msgid "Can't uninstall application"
+msgid "Show tray applications"
+msgstr "Показати програми у лотку"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+#| msgid "Application"
+msgid "Unknown application"
+msgstr "Невідома програма"
+
+#. translators: Currently no running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:342
+#: plugins/app-tray-quick-setting/qs.ui:13
+#| msgid "Show All Apps"
+msgid "No Apps"
+msgstr "Немає програм"
+
+#. translators: The number of running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:345
+#, c-format
+msgid "%u App"
+msgid_plural "%u Apps"
+msgstr[0] "%u програма"
+msgstr[1] "%u програми"
+msgstr[2] "%u програм"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+#| msgid "Caffeine Quick Setting Preferences"
+msgid "App Tray Quick Setting Preferences"
+msgstr "Налаштування Швидких параметрів програм у лотку"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+#| msgid "Syncthing Quick Setting"
+msgid "Show in Quick Settings"
+msgstr "Показувати у Швидких параметрах"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+msgid "_Tray Apps"
+msgstr "П_рограми лотка"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+msgid "Apps that register a system tray icon"
+msgstr "Програми, які реєструють піктограму системного лотка"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "_Фонові програми"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+msgid "Apps running without a visible window"
+msgstr "Програми, які працюють без видимого вікна"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "Фонові програми"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "Немає фонових програм"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+#| msgid "Sound Settings"
+msgid "Background Apps Settings"
+msgstr "Параметри фонових програм"
 
 #. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
