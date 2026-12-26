@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phosh main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-12-21 19:14+0000\n"
+"POT-Creation-Date: 2026-12-24 12:29+0000\n"
 "PO-Revision-Date: 2026-12-26 05:20+0300\n"
 "Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
 "Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
@@ -188,31 +188,31 @@ msgstr "Wi-Fi giriş nöqtəsi cəld tənzimləməsi"
 msgid "Toggle Wi-Fi hotspot on/off"
 msgstr "Wi-Fi giriş nöqtəsini aç/bağla"
 
-#: src/app-grid-button.c:145
+#: src/app-grid-button.c:162
 msgid "Add to Folder"
 msgstr "Qovluğa əlavə et"
 
-#: src/app-grid-button.c:169
+#: src/app-grid-button.c:186
 msgid "Create new folder"
 msgstr "Yeni qovluq yarat"
 
-#: src/app-grid-button.c:414
+#: src/app-grid-button.c:563
 msgid "Can't uninstall application"
 msgstr "Tətbiqin quraşdırmasını ləğv etmək olmur"
 
-#: src/app-grid-button.c:491
+#: src/app-grid-button.c:640
 msgid "Undo"
 msgstr "Geri qaytar"
 
-#: src/app-grid-button.c:492
+#: src/app-grid-button.c:641
 msgid "Application is now permanently hidden and disabled"
 msgstr "Tətbiq həmişəlik gizlədildi və deaktivləşdirildi"
 
-#: src/app-grid-button.c:509
+#: src/app-grid-button.c:658
 msgid "Failed to hide application"
 msgstr "Tətbiqi gizlətmək mümkün olmadı"
 
-#: src/app-grid-button.c:822 src/app-grid-button.c:876
+#: src/app-grid-button.c:979 src/app-grid-button.c:1034
 msgid "Application"
 msgstr "Tətbiq"
 
@@ -885,10 +885,16 @@ msgstr "Sistem lövhəsi tətbiqlərini göstər"
 msgid "Unknown application"
 msgstr "Naməlum tətbiq"
 
-#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
+#. translators: Currently no running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:342 plugins/app-tray-quick-setting/qs.ui:13
+msgid "No Apps"
+msgstr "Tətbiq yoxdur"
+
+#. translators: The number of running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:345
 #, c-format
-msgid "%u app"
-msgid_plural "%u apps"
+msgid "%u App"
+msgid_plural "%u Apps"
 msgstr[0] "%u tətbiq"
 msgstr[1] "%u tətbiq"
 
@@ -915,10 +921,6 @@ msgstr "_Arxa fon tətbiqləri"
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:22
 msgid "Apps running without a visible window"
 msgstr "Görünən pəncərəsi olmadan işləyən tətbiqlər"
-
-#: plugins/app-tray-quick-setting/qs.ui:13
-msgid "0 apps"
-msgstr "0 tətbiq"
 
 #: plugins/app-tray-quick-setting/qs.ui:17
 msgid "Background Apps"
