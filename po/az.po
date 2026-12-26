@@ -1,0 +1,1551 @@
+# Azerbaijani translation for phosh.
+# Copyright (C) 2026 phosh's COPYRIGHT HOLDER
+# This file is distributed under the same license as the phosh package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: phosh main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
+"POT-Creation-Date: 2026-12-21 19:14+0000\n"
+"PO-Revision-Date: 2026-12-26 05:20+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/mobi.phosh.Shell.desktop.in.in:3 data/wayland-sessions/phosh.desktop:3
+msgid "Phone Shell"
+msgstr "Telefon qabığı"
+
+#: data/mobi.phosh.Shell.desktop.in.in:4
+msgid "Window management and application launching for mobile"
+msgstr "Mobil cihazlar üçün pəncərə idarəetməsi və tətbiq başlatma"
+
+#. Translators: this is the session name, no need to translate it
+#: data/phosh.session.desktop.in.in:3 data/wayland-sessions/phosh.desktop:2
+msgid "Phosh"
+msgstr "Phosh"
+
+#: data/wayland-sessions/phosh.desktop:4
+msgid "This session logs you into Phosh"
+msgstr "Bu seans sizi Phosh-a daxil edir"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+msgid "AppTray"
+msgstr "AppTray"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+msgid "Show running background and tray applications"
+msgstr "İşləyən arxa fon və sistem lövhəsi tətbiqlərini göstər"
+
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
+msgid "Caffeine Quick Setting"
+msgstr "Kofein cəld tənzimləməsi"
+
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:6
+msgid "Prevent the session from going idle"
+msgstr "Seansın boş dayanma vəziyyətinə keçməsinin qarşısını al"
+
+#: plugins/calendar/calendar.desktop.in.in:4
+msgid "Calendar"
+msgstr "Təqvim"
+
+#: plugins/calendar/calendar.desktop.in.in:6
+msgid "A simple calendar widget"
+msgstr "Sadə təqvim vidceti"
+
+#: plugins/camera-status-icon/camera-status-icon.desktop.in.in:4
+msgid "Camera Status Icon"
+msgstr "Kameranın vəziyyət nişanı"
+
+#: plugins/camera-status-icon/camera-status-icon.desktop.in.in:6
+msgid "A status icon that is shown while a camera is in use."
+msgstr "Kamera istifadə olunarkən göstərilən vəziyyət nişanı."
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.desktop.in.in:4
+msgid "Dark Mode / Color Scheme Quick Setting"
+msgstr "Tünd rejim / rəng sxemi cəld tənzimləməsi"
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.desktop.in.in:6
+msgid "Toggle dark mode"
+msgstr "Tünd rejimi aç/bağla"
+
+#: plugins/emergency-info/emergency-info.desktop.in.in:4
+msgid "Emergency Info"
+msgstr "Fövqəladə hal məlumatı"
+
+#: plugins/emergency-info/emergency-info.desktop.in.in:6
+msgid "Show emergency information and contacts"
+msgstr "Fövqəladə hal məlumatını və kontaktlarını göstər"
+
+#: plugins/launcher-box/launcher-box.desktop.in.in:3 plugins/launcher-box/launcher-box.ui:17
+msgid "Launcher Box"
+msgstr "Başladıcı qutusu"
+
+#: plugins/launcher-box/launcher-box.desktop.in.in:5
+msgid "Add launchers to the lock screen. <b>This plugin is experimental.</b>"
+msgstr "Kilid ekranına başladıcılar əlavə et. <b>Bu plagin eksperimentaldır.</b>"
+
+#: plugins/load-meter-status-icon/load-meter-status-icon.desktop.in.in:4
+msgid "Load Meter Status Icon"
+msgstr "Yük göstəricisinin vəziyyət nişanı"
+
+#: plugins/load-meter-status-icon/load-meter-status-icon.desktop.in.in:6
+msgid "A CPU load meter status icon."
+msgstr "CPU yükünü göstərən vəziyyət nişanı."
+
+#: plugins/location-quick-setting/location-quick-setting.desktop.in.in:4
+msgid "Location Quick Setting"
+msgstr "Məkan cəld tənzimləməsi"
+
+#: plugins/location-quick-setting/location-quick-setting.desktop.in.in:6
+msgid "Toggle location services on/off"
+msgstr "Məkan xidmətlərini aç/bağla"
+
+#: plugins/media-players/media-players.desktop.in.in:3 plugins/media-players/media-players.ui:19 plugins/media-players/media-players.ui:35
+msgid "Media Players"
+msgstr "Media pleyerlər"
+
+#: plugins/media-players/media-players.desktop.in.in:5
+msgid "Track currently running media players"
+msgstr "Hazırda işləyən media pleyerləri izlə"
+
+#: plugins/mobile-data-quick-setting/mobile-data-quick-setting.desktop.in.in:4
+msgid "Mobile Data Quick Setting"
+msgstr "Mobil internet cəld tənzimləməsi"
+
+#: plugins/mobile-data-quick-setting/mobile-data-quick-setting.desktop.in.in:6
+msgid "Toggle mobile data on/off"
+msgstr "Mobil interneti aç/bağla"
+
+#: plugins/night-light-quick-setting/night-light-quick-setting.desktop.in.in:4
+msgid "Night Light Quick Setting"
+msgstr "Gecə işığı cəld tənzimləməsi"
+
+#: plugins/night-light-quick-setting/night-light-quick-setting.desktop.in.in:6
+msgid "Toggle night light on/off"
+msgstr "Gecə işığını aç/bağla"
+
+#. Translators: "Pomodoro" is a technique, no need to translate it
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.desktop.in.in:5
+msgid "Pomodoro Quick Setting"
+msgstr "Pomodoro cəld tənzimləməsi"
+
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.desktop.in.in:7
+msgid "Simple Pomodoro Timer"
+msgstr "Sadə Pomodoro taymeri"
+
+#: plugins/scaling-quick-setting/scaling-quick-setting.desktop.in.in:4
+msgid "Scaling Quick Setting"
+msgstr "Miqyaslama cəld tənzimləməsi"
+
+#: plugins/scaling-quick-setting/scaling-quick-setting.desktop.in.in:6
+msgid "Adjust display scaling"
+msgstr "Ekranın miqyasını tənzimlə"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.desktop.in.in:4
+msgid "SSH Quick Setting"
+msgstr "SSH cəld tənzimləməsi"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.desktop.in.in:6
+msgid "Start and stop the SSH server"
+msgstr "SSH serverini başlat və dayandır"
+
+#: plugins/syncthing-quick-setting/syncthing-quick-setting.desktop.in.in:4
+msgid "Syncthing Quick Setting"
+msgstr "Syncthing cəld tənzimləməsi"
+
+#: plugins/syncthing-quick-setting/syncthing-quick-setting.desktop.in.in:6
+msgid "Toggle and monitor Syncthing"
+msgstr "Syncthing-i aç/bağla və izlə"
+
+#: plugins/ticket-box/ticket-box.desktop.in.in:3 plugins/ticket-box/ticket-box.ui:17
+msgid "Ticket Box"
+msgstr "Bilet qutusu"
+
+#: plugins/ticket-box/ticket-box.desktop.in.in:5
+msgid "Show PDFs on the lock screen. <b>This plugin is experimental.</b>"
+msgstr "PDF fayllarını kilid ekranında göstər. <b>Bu plagin eksperimentaldır.</b>"
+
+#: plugins/upcoming-events/upcoming-events.desktop.in.in:3
+msgid "Upcoming Events"
+msgstr "Qarşıdan gələn hadisələr"
+
+#: plugins/upcoming-events/upcoming-events.desktop.in.in:5
+msgid "Show upcoming calendar events"
+msgstr "Qarşıdan gələn təqvim hadisələrini göstər"
+
+#: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.desktop.in.in:4
+msgid "Wi-Fi Hotspot Quick Setting"
+msgstr "Wi-Fi giriş nöqtəsi cəld tənzimləməsi"
+
+#: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.desktop.in.in:6
+msgid "Toggle Wi-Fi hotspot on/off"
+msgstr "Wi-Fi giriş nöqtəsini aç/bağla"
+
+#: src/app-grid-button.c:145
+msgid "Add to Folder"
+msgstr "Qovluğa əlavə et"
+
+#: src/app-grid-button.c:169
+msgid "Create new folder"
+msgstr "Yeni qovluq yarat"
+
+#: src/app-grid-button.c:414
+msgid "Can't uninstall application"
+msgstr "Tətbiqin quraşdırmasını ləğv etmək olmur"
+
+#: src/app-grid-button.c:491
+msgid "Undo"
+msgstr "Geri qaytar"
+
+#: src/app-grid-button.c:492
+msgid "Application is now permanently hidden and disabled"
+msgstr "Tətbiq həmişəlik gizlədildi və deaktivləşdirildi"
+
+#: src/app-grid-button.c:509
+msgid "Failed to hide application"
+msgstr "Tətbiqi gizlətmək mümkün olmadı"
+
+#: src/app-grid-button.c:822 src/app-grid-button.c:876
+msgid "Application"
+msgstr "Tətbiq"
+
+#: src/app-grid.c:160
+#, c-format
+msgid "%s folder is empty"
+msgstr "%s qovluğu boşdur"
+
+#: src/app-grid.c:266
+msgid "Show All Apps"
+msgstr "Bütün tətbiqləri göstər"
+
+#: src/app-grid.c:269
+msgid "Show Only Mobile Friendly Apps"
+msgstr "Yalnız mobil cihazlara uyğun tətbiqləri göstər"
+
+#: src/audio-manager.c:152
+msgid "Phone Shell Volume Control"
+msgstr "Telefon qabığının səs idarəetməsi"
+
+#. Translators: a battery level in percent
+#: src/bt-device-row.c:81
+#, c-format
+msgid "Battery %.0f%%"
+msgstr "Batareya %.0f%%"
+
+#: src/bt-info.c:95 src/ui/bt-status-page.ui:6
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/bt-info.c:123
+msgctxt "bluetooth:enabled"
+msgid "On"
+msgstr "Açıq"
+
+#: src/bt-status-page.c:123
+msgid "No connectable Bluetooth Devices found"
+msgstr "Qoşula bilən Bluetooth cihazı tapılmadı"
+
+#: src/bt-status-page.c:127
+msgid "Bluetooth disabled"
+msgstr "Bluetooth deaktivdir"
+
+#: src/call-notification.c:63
+msgid "Unknown caller"
+msgstr "Naməlum zəng edən"
+
+#: src/connectivity-manager.c:114
+#, c-format
+msgid "Wi-Fi network '%s' uses a captive portal"
+msgstr "'%s' Wi-Fi şəbəkəsi giriş portalından istifadə edir"
+
+#: src/connectivity-manager.c:116
+msgid "The network uses a captive portal"
+msgstr "Şəbəkə giriş portalından istifadə edir"
+
+#: src/connectivity-manager.c:123
+msgid "Sign into network"
+msgstr "Şəbəkəyə daxil ol"
+
+#: src/docked-info.c:81
+msgid "Docked"
+msgstr "Dok stansiyasındadır"
+
+#: src/docked-info.c:81 src/docked-info.c:199
+msgid "Undocked"
+msgstr "Dok stansiyasında deyil"
+
+#: src/emergency-menu.c:97 src/ui/app-auth-prompt.ui:64 src/ui/cell-broadcast-prompt.ui:18 src/ui/end-session-dialog.ui:62
+msgid "Ok"
+msgstr "OK"
+
+#: src/emergency-menu.c:100
+msgid "Unable to place emergency call"
+msgstr "Təcili zəng etmək olmur"
+
+#: src/emergency-menu.c:105
+msgid "Internal error"
+msgstr "Daxili xəta"
+
+#: src/end-session-dialog.c:173
+msgid "Log Out"
+msgstr "Seansdan çıx"
+
+#: src/end-session-dialog.c:176
+#, c-format
+msgid "%s will be logged out automatically in %d second."
+msgid_plural "%s will be logged out automatically in %d seconds."
+msgstr[0] "%s istifadəçisi %d saniyədən sonra avtomatik seansdan çıxarılacaq."
+msgstr[1] "%s istifadəçisi %d saniyədən sonra avtomatik seansdan çıxarılacaq."
+
+#: src/end-session-dialog.c:182 src/ui/power-menu.ui:72
+msgid "Power Off"
+msgstr "Söndür"
+
+#: src/end-session-dialog.c:183
+#, c-format
+msgid "The system will power off automatically in %d second."
+msgid_plural "The system will power off automatically in %d seconds."
+msgstr[0] "Sistem %d saniyədən sonra avtomatik söndürüləcək."
+msgstr[1] "Sistem %d saniyədən sonra avtomatik söndürüləcək."
+
+#: src/end-session-dialog.c:189
+msgid "Restart"
+msgstr "Yenidən başlat"
+
+#: src/end-session-dialog.c:190
+#, c-format
+msgid "The system will restart automatically in %d second."
+msgid_plural "The system will restart automatically in %d seconds."
+msgstr[0] "Sistem %d saniyədən sonra avtomatik yenidən başladılacaq."
+msgstr[1] "Sistem %d saniyədən sonra avtomatik yenidən başladılacaq."
+
+#. Translators: quiet and silent are fbd profiles names:
+#. see https://source.puri.sm/Librem5/feedbackd#profiles
+#. for details
+#: src/feedback-info.c:97
+msgid "Quiet"
+msgstr "Sakit"
+
+#. Translators: quiet and silent are fbd profiles names:
+#. see https://source.puri.sm/Librem5/feedbackd#profiles
+#. for details
+#: src/feedback-info.c:103
+msgid "Silent"
+msgstr "Səssiz"
+
+#. Translators: Enable LED, haptic and audio feedback
+#: src/feedback-info.c:106
+msgctxt "feedback:enabled"
+msgid "On"
+msgstr "Açıq"
+
+#: src/location-manager.c:266
+#, c-format
+msgid "Allow '%s' to access your location information?"
+msgstr "'%s' tətbiqinin məkan məlumatınıza girişinə icazə verilsin?"
+
+#: src/location-manager.c:271
+msgid "Geolocation"
+msgstr "Coğrafi məkan"
+
+#: src/location-manager.c:272
+msgid "Yes"
+msgstr "Bəli"
+
+#: src/location-manager.c:272
+msgid "No"
+msgstr "Xeyr"
+
+#. give visual feedback on error
+#: src/lockscreen.c:423 src/ui/lockscreen.ui:279
+msgid "Enter Passcode"
+msgstr "Giriş kodunu daxil edin"
+
+#: src/lockscreen.c:1079
+msgid "Checking…"
+msgstr "Yoxlanılır…"
+
+#: src/screenshot-manager.c:307
+msgid "View"
+msgstr "Bax"
+
+#: src/screenshot-manager.c:307
+msgid "Open containing folder"
+msgstr "Yerləşdiyi qovluğu aç"
+
+#. Translators: '%s' is the filename of a screenshot
+#: src/screenshot-manager.c:315
+#, c-format
+msgid "Screenshot saved to '%s'"
+msgstr "Ekran görüntüsü '%s' faylına saxlanıldı"
+
+#: src/screenshot-manager.c:334
+msgid "Failed to save screenshot"
+msgstr "Ekran görüntüsünü saxlamaq mümkün olmadı"
+
+#: src/screenshot-manager.c:338 src/ui/power-menu.ui:199 plugins/screenshot-quick-setting/qs.ui:14 plugins/screenshot-quick-setting/screenshot-quick-setting.c:230 plugins/screenshot-quick-setting/screenshot-quick-setting.desktop.in.in:4
+msgid "Screenshot"
+msgstr "Ekran görüntüsü"
+
+#. Translators: name of the folder beneath ~/Pictures used to store screenshots
+#: src/screenshot-manager.c:650
+msgid "Screenshots"
+msgstr "Ekran görüntüləri"
+
+#. Translators: Name of a screenshot file. The first '%s' is a timestamp
+#. * like "2017-05-21 12-24-03" the 2nd '%s' is a possible suffix in case
+#. * the file already exists like '-3'
+#: src/screenshot-manager.c:670
+#, c-format
+msgid "Screenshot from %s%s.png"
+msgstr "Ekran görüntüsü %s%s.png"
+
+#. Translators: Used when the title of a song is unknown
+#: src/media-player.c:688 src/ui/media-player.ui:208
+msgid "Unknown Title"
+msgstr "Naməlum ad"
+
+#. Translators: Used when the artist of a song is unknown
+#: src/media-player.c:696 src/ui/media-player.ui:196
+msgid "Unknown Artist"
+msgstr "Naməlum ifaçı"
+
+#: src/monitor-manager.c:129
+msgid "Built-in display"
+msgstr "Daxili ekran"
+
+#: src/monitor-manager.c:147
+#, c-format
+msgctxt "This is a monitor vendor name, followed by a size in inches, like 'Dell 15\"'"
+msgid "%s %s"
+msgstr "%s %s"
+
+#: src/monitor-manager.c:154
+#, c-format
+msgctxt "This is a monitor vendor name followed by product/model name where size in inches could not be calculated, e.g. Dell U2414H"
+msgid "%s %s"
+msgstr "%s %s"
+
+#. Translators: An unknown monitor type
+#: src/monitor-manager.c:163
+msgid "Unknown"
+msgstr "Naməlum"
+
+#: src/network-auth-prompt.c:202
+#, c-format
+msgid "Authentication type of Wi-Fi network “%s” not supported"
+msgstr "“%s” Wi-Fi şəbəkəsinin kimlik doğrulaması növü dəstəklənmir"
+
+#: src/network-auth-prompt.c:207
+#, c-format
+msgid "Enter password for the Wi-Fi network “%s”"
+msgstr "“%s” Wi-Fi şəbəkəsinin şifrəsini daxil edin"
+
+#: src/notifications/mount-notification.c:121
+msgid "Open"
+msgstr "Aç"
+
+#. We don't just set the app_info but name and icon separately to
+#. * not overwrite values set by the caller
+#: src/notifications/notification.c:422 src/notifications/notification.c:695 src/notifications/notify-manager.c:1009
+msgid "Notification"
+msgstr "Bildiriş"
+
+#. Translators: Point in time, use a short word or abbreviation
+#. Please stick to a maximum of 12 chars
+#: src/notifications/timestamp-label.c:88
+msgid "now"
+msgstr "indi"
+
+#. Translators: abbreviated time difference "Less than 30 seconds"
+#. Please stick to a maximum of 12 chars
+#: src/notifications/timestamp-label.c:93
+#, c-format
+msgid "<30s"
+msgstr "<30s"
+
+#. Translators: abbreviated time difference "Less than one minute"
+#. Please stick to a maximum of 12 chars
+#: src/notifications/timestamp-label.c:98
+#, c-format
+msgid "<1m"
+msgstr "<1dəq"
+
+#. Translators: abbreviated time difference "About one minute"
+#. Please stick to a maximum of 12 chars
+#: src/notifications/timestamp-label.c:103
+#, c-format
+msgid "~1m"
+msgstr "~1dəq"
+
+#. Translators: abbreviated, exact time difference "1 minute ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:111
+#, c-format
+msgid "%dm"
+msgid_plural "%dm"
+msgstr[0] "%ddəq"
+msgstr[1] "%ddəq"
+
+#. Translators: abbreviated time difference "About 3 hours ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:119
+#, c-format
+msgid "~%dh"
+msgid_plural "~%dh"
+msgstr[0] "~%dsaat"
+msgstr[1] "~%dsaat"
+
+#. Translators: abbreviated time difference "About 1 day ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:124
+#, c-format
+msgid "~1d"
+msgstr "~1g"
+
+#. Translators: abbreviated, exact time difference "3 days ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:129
+#, c-format
+msgid "%dd"
+msgid_plural "%dd"
+msgstr[0] "%dg"
+msgstr[1] "%dg"
+
+#. Translators: abbreviated time difference "About 1 month ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:134
+#, c-format
+msgid "~1mo"
+msgstr "~1ay"
+
+#. Translators: abbreviated, exact time difference "3 months ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:139
+#, c-format
+msgid "%dmo"
+msgid_plural "%dmos"
+msgstr[0] "%day"
+msgstr[1] "%day"
+
+#. Translators: abbreviated time difference "About 5 years ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:149
+#, c-format
+msgid "~%dy"
+msgid_plural "~%dy"
+msgstr[0] "~%dil"
+msgstr[1] "~%dil"
+
+#. Translators: abbreviated time difference "Over 5 years ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:153
+#, c-format
+msgid "Over %dy"
+msgid_plural "Over %dy"
+msgstr[0] "%dildən çox"
+msgstr[1] "%dildən çox"
+
+#. Translators: abbreviated time difference "almost 5 years ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:158
+#, c-format
+msgid "Almost %dy"
+msgid_plural "Almost %dy"
+msgstr[0] "Təxminən %dil"
+msgstr[1] "Təxminən %dil"
+
+#: src/overview.c:228
+msgid "Application is slow or failed to start"
+msgstr "Tətbiq yavaşdır və ya onu başlatmaq mümkün olmadı"
+
+#: src/polkit-auth-agent.c:275
+msgid "Authentication dialog was dismissed by the user"
+msgstr "İstifadəçi kimlik doğrulaması dialoqunu bağladı"
+
+#: src/polkit-auth-prompt.c:382 src/ui/gtk-mount-prompt.ui:17 src/ui/network-auth-prompt.ui:69 src/ui/polkit-auth-prompt.ui:44 src/ui/system-prompt.ui:28
+msgid "Password:"
+msgstr "Şifrə:"
+
+#: src/polkit-auth-prompt.c:429
+msgid "Sorry, that didn’t work. Please try again."
+msgstr "Təəssüf ki, alınmadı. Yenidən cəhd edin."
+
+#: src/rotateinfo.c:102
+msgid "Portrait"
+msgstr "Portret"
+
+#: src/rotateinfo.c:105
+msgid "Landscape"
+msgstr "Albom"
+
+#: src/rotateinfo.c:125 src/rotateinfo.c:230
+msgctxt "automatic-screen-rotation-disabled"
+msgid "Off"
+msgstr "Bağlı"
+
+#: src/rotateinfo.c:126
+msgctxt "automatic-screen-rotation-enabled"
+msgid "On"
+msgstr "Açıq"
+
+#: src/run-command-dialog.c:129
+msgid "Press ESC to close"
+msgstr "Bağlamaq üçün ESC basın"
+
+#: src/run-command-manager.c:89
+#, c-format
+msgid "Running '%s' failed"
+msgstr "'%s' əmrini icra etmək mümkün olmadı"
+
+#: src/system-prompt.c:376
+msgid "Passwords do not match."
+msgstr "Şifrələr uyğun gəlmir."
+
+#: src/system-prompt.c:383
+msgid "Password cannot be blank"
+msgstr "Şifrə boş ola bilməz"
+
+#: src/torch-info.c:84
+msgid "Torch"
+msgstr "Fənər"
+
+#: src/ui/app-auth-prompt.ui:43
+msgid "Remember decision"
+msgstr "Qərarı yadda saxla"
+
+#: src/ui/app-auth-prompt.ui:55 src/ui/end-session-dialog.ui:53 plugins/emergency-info/prefs/emergency-info-prefs.ui:25
+msgid "Cancel"
+msgstr "İmtina et"
+
+#: src/ui/app-grid-button.ui:31
+msgid "Remove from _Favorites"
+msgstr "Sevimlilərdən _sil"
+
+#: src/ui/app-grid-button.ui:36
+msgid "Add to _Favorites"
+msgstr "Sevimlilərə _əlavə et"
+
+#: src/ui/app-grid-button.ui:41
+msgid "View _Details"
+msgstr "_Təfərrüatlara bax"
+
+#: src/ui/app-grid-button.ui:46
+msgid "Uninstall"
+msgstr "Quraşdırmanı ləğv et"
+
+#: src/ui/app-grid-button.ui:51
+msgid "Hide Application"
+msgstr "Tətbiqi gizlət"
+
+#: src/ui/app-grid-button.ui:59
+msgid "_Remove from Folder"
+msgstr "Qovluqdan _sil"
+
+#: src/ui/app-grid-button.ui:64
+msgid "Manage Hidden Apps"
+msgstr "Gizli tətbiqləri idarə et"
+
+#: src/ui/app-grid.ui:26
+msgid "Search apps…"
+msgstr "Tətbiqləri axtar…"
+
+#: src/ui/audio-settings.ui:103
+msgid "Output Devices"
+msgstr "Çıxış cihazları"
+
+#: src/ui/audio-settings.ui:127
+msgid "Input Devices"
+msgstr "Giriş cihazları"
+
+#: src/ui/audio-settings.ui:155
+msgid "Sound Settings"
+msgstr "Səs tənzimləmələri"
+
+#: src/ui/brightness-settings.ui:87
+msgid "Automatic Brightness"
+msgstr "Avtomatik parlaqlıq"
+
+#: src/ui/brightness-settings.ui:120
+msgid "Brightness Settings"
+msgstr "Parlaqlıq tənzimləmələri"
+
+#: src/ui/bt-status-page.ui:39
+msgid "Enable Bluetooth"
+msgstr "Bluetooth-u aktivləşdir"
+
+#: src/ui/bt-status-page.ui:54
+msgid "Bluetooth Settings"
+msgstr "Bluetooth tənzimləmələri"
+
+#: src/ui/emergency-menu.ui:26
+msgid "Close the emergency call dialog"
+msgstr "Təcili zəng dialoqunu bağla"
+
+#: src/ui/emergency-menu.ui:52
+msgid "Emergency _Contacts"
+msgstr "Fövqəladə hal _kontaktları"
+
+#: src/ui/emergency-menu.ui:59
+msgid "Go to the emergency contacts page"
+msgstr "Fövqəladə hal kontaktları səhifəsinə keç"
+
+#: src/ui/emergency-menu.ui:82
+msgid "Go back to the emergency dialpad page"
+msgstr "Təcili zəng rəqəm paneli səhifəsinə qayıt"
+
+#: src/ui/emergency-menu.ui:105
+msgid "Owner unknown"
+msgstr "Sahibi naməlumdur"
+
+#: src/ui/emergency-menu.ui:123 plugins/emergency-info/emergency-info.ui:211 plugins/emergency-info/prefs/emergency-info-prefs.ui:170
+msgid "Emergency Contacts"
+msgstr "Fövqəladə hal kontaktları"
+
+#: src/ui/emergency-menu.ui:142
+msgid "No emergency contacts available."
+msgstr "Fövqəladə hal kontaktı yoxdur."
+
+#: src/ui/end-session-dialog.ui:27
+msgid "Some applications are busy or have unsaved work"
+msgstr "Bəzi tətbiqlər məşğuldur və ya saxlanılmamış işləri var"
+
+#: src/ui/feedback-status-page.ui:6
+msgid "Feedback"
+msgstr "Əks əlaqə"
+
+#: src/ui/feedback-status-page.ui:19
+msgid "Do not disturb"
+msgstr "Narahat etmə"
+
+#: src/ui/feedback-status-page.ui:54
+msgid "Feedback Settings"
+msgstr "Əks əlaqə tənzimləmələri"
+
+#: src/ui/gtk-mount-prompt.ui:74
+msgid "User:"
+msgstr "İstifadəçi:"
+
+#: src/ui/gtk-mount-prompt.ui:96
+msgid "Domain:"
+msgstr "Domen:"
+
+#: src/ui/gtk-mount-prompt.ui:128
+msgid "Co_nnect"
+msgstr "_Qoşul"
+
+#: src/ui/lockscreen.ui:43 src/ui/lockscreen.ui:242
+msgid "Back"
+msgstr "Geri"
+
+#: src/ui/lockscreen.ui:95
+msgid "Slide up to unlock"
+msgstr "Kilidi açmaq üçün yuxarı sürüşdürün"
+
+#: src/ui/lockscreen.ui:331
+msgid "Unlock"
+msgstr "Kilidi aç"
+
+#: src/ui/network-auth-prompt.ui:6 src/ui/polkit-auth-prompt.ui:5
+msgid "Authentication required"
+msgstr "Kimlik doğrulaması tələb olunur"
+
+#: src/ui/network-auth-prompt.ui:37 plugins/caffeine-quick-setting/prefs/prefs.ui:101 plugins/emergency-info/prefs/emergency-info-prefs.ui:212
+msgid "_Cancel"
+msgstr "İ_mtina et"
+
+#: src/ui/network-auth-prompt.ui:50
+msgid "C_onnect"
+msgstr "_Qoşul"
+
+#: src/ui/polkit-auth-prompt.ui:96
+msgid "Authenticate"
+msgstr "Kimliyi doğrula"
+
+#: src/ui/power-menu.ui:112
+msgid "Suspend"
+msgstr "Gözləmə rejimi"
+
+#: src/ui/power-menu.ui:158
+msgid "Lock"
+msgstr "Kilidlə"
+
+#: src/ui/power-menu.ui:240
+msgid "Emergency"
+msgstr "Fövqəladə hal"
+
+#: src/ui/run-command-dialog.ui:5
+msgid "Run Command"
+msgstr "Əmri icra et"
+
+#: src/ui/settings.ui:128
+msgid "No notifications"
+msgstr "Bildiriş yoxdur"
+
+#: src/ui/settings.ui:157
+msgid "Notifications"
+msgstr "Bildirişlər"
+
+#: src/ui/settings.ui:166
+msgid "Clear all"
+msgstr "Hamısını təmizlə"
+
+#: src/ui/system-prompt.ui:52
+msgid "Confirm:"
+msgstr "Təsdiqləyin:"
+
+#: src/ui/top-panel.ui:34
+msgid "_Power Off…"
+msgstr "_Söndür…"
+
+#: src/ui/top-panel.ui:61
+msgid "_Restart…"
+msgstr "_Yenidən başlat…"
+
+#: src/ui/top-panel.ui:88
+msgid "_Suspend…"
+msgstr "_Gözləmə rejimi…"
+
+#: src/ui/top-panel.ui:115
+msgid "_Log Out…"
+msgstr "Seansdan _çıx…"
+
+#: src/ui/wifi-status-page.ui:6 src/wifi-info.c:90
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/ui/wifi-status-page.ui:89 plugins/wifi-hotspot-quick-setting/status-page.ui:85
+msgid "Wi-Fi Settings"
+msgstr "Wi-Fi tənzimləmələri"
+
+#: src/vpn-info.c:89
+msgid "VPN"
+msgstr "VPN"
+
+#. Translators: This is a time format for a date in
+#. long format
+#: src/wall-clock.c:248
+msgid "%A, %B %-e"
+msgstr "%A, %-e %B"
+
+#: src/widget-box.c:54
+msgid "Plugin not found"
+msgstr "Plagin tapılmadı"
+
+#: src/widget-box.c:57
+#, c-format
+msgid "The plugin '%s' could not be loaded."
+msgstr "'%s' plaginini yükləmək mümkün olmadı."
+
+#: src/wifi-status-page.c:53
+msgid "No Wi-Fi Device Found"
+msgstr "Wi-Fi cihazı tapılmadı"
+
+#: src/wifi-status-page.c:57
+msgid "Wi-Fi Disabled"
+msgstr "Wi-Fi deaktivdir"
+
+#: src/wifi-status-page.c:58
+msgid "Enable Wi-Fi"
+msgstr "Wi-Fi-ı aktivləşdir"
+
+#: src/wifi-status-page.c:61
+msgid "Wi-Fi Hotspot Active"
+msgstr "Wi-Fi giriş nöqtəsi aktivdir"
+
+#: src/wifi-status-page.c:62
+msgid "Turn Off"
+msgstr "Söndür"
+
+#: src/wifi-status-page.c:65
+msgid "No Wi-Fi Hotspots"
+msgstr "Wi-Fi giriş nöqtəsi yoxdur"
+
+#. Translators: Refers to the cellular wireless network
+#: src/wwan-info.c:210
+msgid "Cellular"
+msgstr "Mobil"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+msgid "Open tray application list"
+msgstr "Sistem lövhəsi tətbiqlərinin siyahısını aç"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+msgid "Show tray applications"
+msgstr "Sistem lövhəsi tətbiqlərini göstər"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+msgid "Unknown application"
+msgstr "Naməlum tətbiq"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
+#, c-format
+msgid "%u app"
+msgid_plural "%u apps"
+msgstr[0] "%u tətbiq"
+msgstr[1] "%u tətbiq"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+msgid "App Tray Quick Setting Preferences"
+msgstr "App Tray cəld tənzimləməsinin seçimləri"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+msgid "Show in Quick Settings"
+msgstr "Cəld tənzimləmələrdə göstər"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+msgid "_Tray Apps"
+msgstr "Sistem _lövhəsi tətbiqləri"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+msgid "Apps that register a system tray icon"
+msgstr "Sistem lövhəsində nişan qeydə alan tətbiqlər"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "_Arxa fon tətbiqləri"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+msgid "Apps running without a visible window"
+msgstr "Görünən pəncərəsi olmadan işləyən tətbiqlər"
+
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "0 apps"
+msgstr "0 tətbiq"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "Arxa fon tətbiqləri"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "Arxa fon tətbiqi yoxdur"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+msgid "Background Apps Settings"
+msgstr "Arxa fon tətbiqlərinin tənzimləmələri"
+
+#. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
+msgid "Phosh on caffeine"
+msgstr "Phosh kofeinlidir"
+
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.c:305
+msgctxt "caffeine-disabled"
+msgid "Off"
+msgstr "Bağlı"
+
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.c:310
+msgctxt "caffeine-enabled"
+msgid "On"
+msgstr "Açıq"
+
+#: plugins/caffeine-quick-setting/qs.ui:15
+msgid "Caffeine timers"
+msgstr "Kofein taymerləri"
+
+#: plugins/caffeine-quick-setting/qs.ui:38
+msgid "No caffeine intervals"
+msgstr "Kofein intervalı yoxdur"
+
+#: plugins/caffeine-quick-setting/qs.ui:55
+msgid "Caffeine Settings"
+msgstr "Kofein tənzimləmələri"
+
+#: plugins/caffeine-quick-setting/prefs/caffeine-quick-setting-prefs.c:388 plugins/caffeine-quick-setting/prefs/prefs.ui:197
+msgid "No timeout (∞)"
+msgstr "Müddətsiz (∞)"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:7
+msgid "Caffeine Quick Setting Preferences"
+msgstr "Kofein cəld tənzimləməsinin seçimləri"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:11
+msgid "Caffeine Duration"
+msgstr "Kofein müddəti"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:15
+msgid "Manage Caffeine Duration"
+msgstr "Kofein müddətini idarə et"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:16
+msgid "Add or remove custom caffeine intervals"
+msgstr "Fərdi kofein intervalları əlavə et və ya sil"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:22
+msgid "Add interval"
+msgstr "İnterval əlavə et"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:68
+msgid "Caffeine Mode"
+msgstr "Kofein rejimi"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:74
+msgid "Inhibit Suspend"
+msgstr "Gözləmə rejiminə mane ol"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:75
+msgid "Don't suspend when caffeine is active"
+msgstr "Kofein aktiv ikən gözləmə rejiminə keçmə"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:81
+msgid "Inhibit Idle"
+msgstr "Boş dayanmaya mane ol"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:82
+msgid "Don't let system become idle when caffeine is active"
+msgstr "Kofein aktiv ikən sistemin boş dayanma vəziyyətinə keçməsinə icazə vermə"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:92
+msgid "Add New Interval"
+msgstr "Yeni interval əlavə et"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:109 plugins/emergency-info/prefs/emergency-info-prefs.ui:220
+msgid "_Add"
+msgstr "_Əlavə et"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:141
+msgid "Quickstart Intervals"
+msgstr "Hazır intervallar"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:153
+msgid "5 m"
+msgstr "5 dəq"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:164
+msgid "15 m"
+msgstr "15 dəq"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:175
+msgid "30 m"
+msgstr "30 dəq"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:186
+msgid "1 h"
+msgstr "1 saat"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:214
+msgid "Choose Interval"
+msgstr "İnterval seçin"
+
+#. The a11y accessible name of a camera indicator icon
+#: plugins/camera-status-icon/si.ui:10
+msgid "Camera Indicator"
+msgstr "Kamera göstəricisi"
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.c:34
+msgid "Default style"
+msgstr "Standart üslub"
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.c:35
+msgid "Dark mode"
+msgstr "Tünd rejim"
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.c:36
+msgid "Light mode"
+msgstr "Açıq rejim"
+
+#: plugins/emergency-info/emergency-info.ui:43 plugins/emergency-info/prefs/emergency-info-prefs.ui:62
+msgid "Personal Information"
+msgstr "Şəxsi məlumat"
+
+#: plugins/emergency-info/emergency-info.ui:51
+msgid "Date of Birth"
+msgstr "Doğum tarixi"
+
+#: plugins/emergency-info/emergency-info.ui:71
+msgid "Preferred Language"
+msgstr "Üstünlük verilən dil"
+
+#: plugins/emergency-info/emergency-info.ui:91 plugins/emergency-info/prefs/emergency-info-prefs.ui:85
+msgid "Home Address"
+msgstr "Ev ünvanı"
+
+#: plugins/emergency-info/emergency-info.ui:99 plugins/emergency-info/prefs/emergency-info-prefs.ui:100
+msgid "Medical Information"
+msgstr "Tibbi məlumat"
+
+#: plugins/emergency-info/emergency-info.ui:107
+msgid "Age"
+msgstr "Yaş"
+
+#: plugins/emergency-info/emergency-info.ui:127
+msgid "Blood Type"
+msgstr "Qan qrupu"
+
+#: plugins/emergency-info/emergency-info.ui:147
+msgid "Height"
+msgstr "Boy"
+
+#: plugins/emergency-info/emergency-info.ui:167
+msgid "Weight"
+msgstr "Çəki"
+
+#: plugins/emergency-info/emergency-info.ui:187 plugins/emergency-info/prefs/emergency-info-prefs.ui:129
+msgid "Allergies"
+msgstr "Allergiyalar"
+
+#: plugins/emergency-info/emergency-info.ui:195
+msgid "Medications & Conditions"
+msgstr "Dərmanlar və xəstəliklər"
+
+#: plugins/emergency-info/emergency-info.ui:203 plugins/emergency-info/prefs/emergency-info-prefs.ui:155
+msgid "Other Information"
+msgstr "Digər məlumat"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:6 plugins/emergency-info/prefs/emergency-info-prefs.ui:16
+msgid "Emergency Info Preferences"
+msgstr "Fövqəladə hal məlumatının seçimləri"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:36
+msgid "Done"
+msgstr "Hazırdır"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:67
+msgid "_Owner Name"
+msgstr "_Sahibinin adı"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:73
+msgid "_Date of Birth"
+msgstr "_Doğum tarixi"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:79
+msgid "_Preferred Language"
+msgstr "_Üstünlük verilən dil"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:105
+msgid "_Age"
+msgstr "_Yaş"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:111
+msgid "_Blood Type"
+msgstr "_Qan qrupu"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:117
+msgid "_Height"
+msgstr "_Boy"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:123
+msgid "_Weight"
+msgstr "_Çəki"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:142
+msgid "Medications and Conditions"
+msgstr "Dərmanlar və xəstəliklər"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:179
+msgid "Add Contact"
+msgstr "Kontakt əlavə et"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:203
+msgid "Add New Contact"
+msgstr "Yeni kontakt əlavə et"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:240
+msgid "_Contact Name"
+msgstr "_Kontaktın adı"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:246
+msgid "Relationship"
+msgstr "Yaxınlığı"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:252
+msgid "_Contact Number"
+msgstr "_Kontaktın nömrəsi"
+
+#: plugins/launcher-box/launcher-box.ui:18
+msgid "No launchers configured"
+msgstr "Tənzimlənmiş başladıcı yoxdur"
+
+#: plugins/launcher-box/launcher-box.ui:33
+msgid "Launchers"
+msgstr "Başladıcılar"
+
+#. Translators: Location precision level - country-wide
+#: plugins/location-quick-setting/accuracy-row.c:44
+msgid "Country"
+msgstr "Ölkə"
+
+#. Translators: Location precision level - city-wide
+#: plugins/location-quick-setting/accuracy-row.c:47
+msgid "City"
+msgstr "Şəhər"
+
+#. Translators: Location precision level - neighborhood
+#: plugins/location-quick-setting/accuracy-row.c:50
+msgid "Neighborhood"
+msgstr "Məhəllə"
+
+#. Translators: Location precision level - street
+#: plugins/location-quick-setting/accuracy-row.c:53
+msgid "Street"
+msgstr "Küçə"
+
+#. Translators: Location precision level - exact position
+#: plugins/location-quick-setting/accuracy-row.c:56
+msgid "Exact"
+msgstr "Dəqiq"
+
+#: plugins/location-quick-setting/location-quick-setting.c:91
+msgid "Location On"
+msgstr "Məkan açıqdır"
+
+#: plugins/location-quick-setting/location-quick-setting.c:91
+msgid "Location Off"
+msgstr "Məkan bağlıdır"
+
+#: plugins/location-quick-setting/qs.ui:15
+msgid "Location Accuracy"
+msgstr "Məkanın dəqiqliyi"
+
+#: plugins/location-quick-setting/qs.ui:62
+msgid "Location Disabled"
+msgstr "Məkan deaktivdir"
+
+#: plugins/location-quick-setting/qs.ui:72
+msgid "Enable Location"
+msgstr "Məkanı aktivləşdir"
+
+#: plugins/location-quick-setting/qs.ui:87
+msgid "Location Settings"
+msgstr "Məkan tənzimləmələri"
+
+#: plugins/media-players/media-players.ui:20
+msgid "No running media players"
+msgstr "İşləyən media pleyer yoxdur"
+
+#: plugins/mobile-data-quick-setting/mobile-data-quick-setting.c:79
+msgid "Mobile Data On"
+msgstr "Mobil internet açıqdır"
+
+#: plugins/mobile-data-quick-setting/mobile-data-quick-setting.c:79
+msgid "Mobile Data Off"
+msgstr "Mobil internet bağlıdır"
+
+#: plugins/night-light-quick-setting/night-light-quick-setting.c:63
+msgid "Night Light On"
+msgstr "Gecə işığı açıqdır"
+
+#: plugins/night-light-quick-setting/night-light-quick-setting.c:63
+msgid "Night Light Off"
+msgstr "Gecə işığı bağlıdır"
+
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:73
+msgid "Pomodoro start"
+msgstr "Pomodoronun başlanğıcı"
+
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:75
+#, c-format
+msgid "Focus on your task for %d minute"
+msgid_plural "Focus on your task for %d minutes"
+msgstr[0] "%d dəqiqə işinizə fokuslanın"
+msgstr[1] "%d dəqiqə işinizə fokuslanın"
+
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:81
+msgid "Take a break"
+msgstr "Fasilə verin"
+
+#. Translators: Pomodoro is a technique, no need to translate it
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:84
+#, c-format
+msgid "You have %d minute until next Pomodoro"
+msgid_plural "You have %d minutes until next Pomodoro"
+msgstr[0] "Növbəti Pomodoroya %d dəqiqə var"
+msgstr[1] "Növbəti Pomodoroya %d dəqiqə var"
+
+#. Translators: Pomodoro is a technique, no need to translate it
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:100
+msgid "Pomodoro Timer"
+msgstr "Pomodoro taymeri"
+
+#. Translators: Pomodoro is a technique, no need to translate it
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:123
+#, c-format
+msgid "Pomodoro Off"
+msgstr "Pomodoro bağlıdır"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:6
+msgid "Pomodoro Quick Setting Preferences"
+msgstr "Pomodoro cəld tənzimləməsinin seçimləri"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:11
+msgid "Pomodoro Technique"
+msgstr "Pomodoro texnikası"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:14
+msgid "_Active Duration"
+msgstr "_Aktiv müddət"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:15
+msgid "Duration of the focus session"
+msgstr "Fokus seansının müddəti"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:29
+msgid "_Break Duration"
+msgstr "_Fasilənin müddəti"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:30
+msgid "Duration of the break between sessions"
+msgstr "Seanslar arasındakı fasilənin müddəti"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:44
+msgid "_Start on unlock"
+msgstr "Kilid açıldıqda _başlat"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:45
+msgid "Whether to start the timer on screen unlock"
+msgstr "Ekranın kilidi açıldıqda taymerin başladılıb-başladılmaması"
+
+#: plugins/ticket-box/ticket-box.ui:18
+msgid "No documents to display"
+msgstr "Göstəriləcək sənəd yoxdur"
+
+#: plugins/ticket-box/ticket-box.ui:82
+msgid "Tickets"
+msgstr "Biletlər"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.c:94
+msgid "_Open"
+msgstr "_Aç"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.c:95
+msgid "Choose Folder"
+msgstr "Qovluq seçin"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:6
+msgid "Ticket Box Preferences"
+msgstr "Bilet qutusunun seçimləri"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:10
+msgid "Paths"
+msgstr "Yollar"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:14
+msgid "Folder Settings"
+msgstr "Qovluq tənzimləmələri"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:15
+msgid "Where Phosh looks for your tickets"
+msgstr "Phosh-un biletlərinizi axtardığı yer"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:18
+msgid "Ticket Folder"
+msgstr "Bilet qovluğu"
+
+#: plugins/upcoming-events/event-list.c:142
+msgid "Today"
+msgstr "Bu gün"
+
+#: plugins/upcoming-events/event-list.c:144
+msgid "Tomorrow"
+msgstr "Sabah"
+
+#. Translators: The current date and weekday for display in a calendar entry
+#: plugins/upcoming-events/event-list.c:151
+#, c-format
+msgid "%x %a"
+msgstr "%x %a"
+
+#: plugins/upcoming-events/event-list.ui:26
+msgid "No events"
+msgstr "Hadisə yoxdur"
+
+#. Translators: This is the time format used in 24-hour mode.
+#: plugins/upcoming-events/upcoming-event.c:56
+msgid "%R"
+msgstr "%R"
+
+#. Translators: This is the time format used in 12-hour mode.
+#: plugins/upcoming-events/upcoming-event.c:59
+msgid "%l:%M %p"
+msgstr "%l:%M %p"
+
+#. Translators: An all day event
+#: plugins/upcoming-events/upcoming-event.c:122 plugins/upcoming-events/upcoming-event.c:159
+msgid "All day"
+msgstr "Bütün gün"
+
+#. Translators: When the event ends: Ends\r16:00
+#: plugins/upcoming-events/upcoming-event.c:148
+msgid "Ends"
+msgstr "Bitir"
+
+#: plugins/upcoming-events/upcoming-event.c:400
+msgid "Untitled event"
+msgstr "Adsız hadisə"
+
+#: plugins/upcoming-events/upcoming-events.c:408
+#, c-format
+msgid "No events for the next %d day"
+msgid_plural "No events for the next %d days"
+msgstr[0] "Növbəti %d gündə hadisə yoxdur"
+msgstr[1] "Növbəti %d gündə hadisə yoxdur"
+
+#: plugins/upcoming-events/upcoming-events.ui:28
+msgid "No upcoming events"
+msgstr "Qarşıdan gələn hadisə yoxdur"
+
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:6
+msgid "Upcoming Events Preferences"
+msgstr "Qarşıdan gələn hadisələrin seçimləri"
+
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:10 plugins/upcoming-events/prefs/upcoming-events-prefs.ui:17
+msgid "Days"
+msgstr "Gün"
+
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:13
+msgid "Date Range"
+msgstr "Tarix aralığı"
+
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:14
+msgid "Number of days to show events for"
+msgstr "Hadisələrin göstəriləcəyi günlərin sayı"
+
+#: plugins/scaling-quick-setting/qs.ui:14
+msgid "Monitor scales"
+msgstr "Monitor miqyasları"
+
+#: plugins/scaling-quick-setting/qs.ui:36
+msgid "Display Settings"
+msgstr "Ekran tənzimləmələri"
+
+#. Translators: This is scale factor of a monitor in percent
+#: plugins/scaling-quick-setting/scale-row.c:48 plugins/scaling-quick-setting/scaling-quick-setting.c:91
+#, c-format
+msgid "%d%%"
+msgstr "%d%%"
+
+#: plugins/screenshot-quick-setting/qs.ui:18
+msgid "Screenshot Settings"
+msgstr "Ekran görüntüsü tənzimləmələri"
+
+#: plugins/screenshot-quick-setting/qs.ui:33
+msgid "Full screen"
+msgstr "Tam ekran"
+
+#: plugins/screenshot-quick-setting/qs.ui:42
+msgid "Area selection"
+msgstr "Sahə seçimi"
+
+#: plugins/screenshot-quick-setting/qs.ui:55
+msgid "Immediate"
+msgstr "Dərhal"
+
+#: plugins/screenshot-quick-setting/qs.ui:63
+msgid "1 second"
+msgstr "1 saniyə"
+
+#: plugins/screenshot-quick-setting/qs.ui:71
+msgid "3 seconds"
+msgstr "3 saniyə"
+
+#: plugins/screenshot-quick-setting/qs.ui:79
+msgid "10 seconds"
+msgstr "10 saniyə"
+
+#: plugins/screenshot-quick-setting/qs.ui:105 plugins/screenshot-quick-setting/screenshot-quick-setting.desktop.in.in:6
+msgid "Take a screenshot"
+msgstr "Ekran görüntüsü çək"
+
+#. Translators: Label for taking a full-screen screenshot immediately.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:205
+msgid "Screenshot now"
+msgstr "İndi ekranı çək"
+
+#. Translators: Label for taking a screenshot of a selected area immediately.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:207
+msgid "Screenshot area now"
+msgstr "İndi sahəni çək"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:210
+msgid "Screenshot in 1s"
+msgstr "Ekranı 1s sonra çək"
+
+#. Translators: Label for taking a screenshot of a selected area after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:212
+msgid "Screenshot area in 1s"
+msgstr "Sahəni 1s sonra çək"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:215
+msgid "Screenshot in 3s"
+msgstr "Ekranı 3s sonra çək"
+
+#. Translators: Label for taking a screenshot of a selected area after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:217
+msgid "Screenshot area in 3s"
+msgstr "Sahəni 3s sonra çək"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:220
+msgid "Screenshot in 10s"
+msgstr "Ekranı 10s sonra çək"
+
+#. Translators: Label for taking a screenshot of a selected area after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:222
+msgid "Screenshot area in 10s"
+msgstr "Sahəni 10s sonra çək"
+
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:230
+msgid "Screenshot area"
+msgstr "Sahənin ekran görüntüsünü çək"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:45
+msgid "SSH Unavailable"
+msgstr "SSH əlçatan deyil"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:49
+msgid "SSH On"
+msgstr "SSH açıqdır"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:49
+msgid "SSH Off"
+msgstr "SSH bağlıdır"
+
+#: plugins/syncthing-quick-setting/qs.ui:12 plugins/syncthing-quick-setting/qs.ui:16
+msgid "Syncthing"
+msgstr "Syncthing"
+
+#: plugins/syncthing-quick-setting/qs.ui:31
+msgid "No folders"
+msgstr "Qovluq yoxdur"
+
+#: plugins/syncthing-quick-setting/qs.ui:46
+msgid "Syncthing is disabled"
+msgstr "Syncthing deaktivdir"
+
+#: plugins/syncthing-quick-setting/qs.ui:57
+msgid "Enable"
+msgstr "Aktivləşdir"
+
+#: plugins/syncthing-quick-setting/qs.ui:69
+msgid "Open Syncthing GUI"
+msgstr "Syncthing qrafik interfeysini aç"
+
+#: plugins/syncthing-quick-setting/syncthing-quick-setting.c:162 plugins/syncthing-quick-setting/syncthing-quick-setting.c:196
+msgid "Unable to connect to Syncbus"
+msgstr "Syncbus-a qoşulmaq olmur"
+
+#: plugins/wifi-hotspot-quick-setting/status-page.ui:6
+msgid "Wi-Fi Hotspot"
+msgstr "Wi-Fi giriş nöqtəsi"
+
+#: plugins/wifi-hotspot-quick-setting/status-page.ui:71
+msgid "Turn On"
+msgstr "Yandır"
+
+#: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.c:80
+msgid "Hotspot On"
+msgstr "Giriş nöqtəsi açıqdır"
+
+#: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.c:82
+msgid "Hotspot Off"
+msgstr "Giriş nöqtəsi bağlıdır"
