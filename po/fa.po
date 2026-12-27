@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phosh master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-12-21 19:14+0000\n"
-"PO-Revision-Date: 2026-12-23 01:44+0330\n"
+"POT-Creation-Date: 2026-12-24 12:29+0000\n"
+"PO-Revision-Date: 2026-12-27 16:41+0330\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.6\n"
 "X-DL-Lang: fa\n"
 "X-DL-Module: phosh\n"
 "X-DL-Branch: main\n"
@@ -197,31 +197,31 @@ msgstr "تنظیمات سریع نقطهٔ داغ وای‌فای"
 msgid "Toggle Wi-Fi hotspot on/off"
 msgstr "تغییر وضعیت نور نقطهٔ داغ وای‌فای"
 
-#: src/app-grid-button.c:145
+#: src/app-grid-button.c:162
 msgid "Add to Folder"
 msgstr "افزودن به شاخه"
 
-#: src/app-grid-button.c:169
+#: src/app-grid-button.c:186
 msgid "Create new folder"
 msgstr "ایجاد شاخهٔ جدید"
 
-#: src/app-grid-button.c:414
+#: src/app-grid-button.c:563
 msgid "Can't uninstall application"
 msgstr "نمی‌توان برنامه را حذف کرد"
 
-#: src/app-grid-button.c:491
+#: src/app-grid-button.c:640
 msgid "Undo"
 msgstr "برگردان"
 
-#: src/app-grid-button.c:492
+#: src/app-grid-button.c:641
 msgid "Application is now permanently hidden and disabled"
 msgstr "برنامه برای همیشه از کار افتاده و پنهان شد"
 
-#: src/app-grid-button.c:509
+#: src/app-grid-button.c:658
 msgid "Failed to hide application"
 msgstr "شکست در نهفتن برنامه"
 
-#: src/app-grid-button.c:822 src/app-grid-button.c:876
+#: src/app-grid-button.c:979 src/app-grid-button.c:1034
 msgid "Application"
 msgstr "برنامه"
 
@@ -508,8 +508,8 @@ msgstr "~۱د"
 #, c-format
 msgid "%dm"
 msgid_plural "%dm"
-msgstr[0] "%Idد"
-msgstr[1] "%Idد"
+msgstr[0] "‏%Idد"
+msgstr[1] "‏%Idد"
 
 #. Translators: abbreviated time difference "About 3 hours ago"
 #. Please stick to a maximum of 4 chars for the time unit
@@ -533,8 +533,8 @@ msgstr "~۱ر"
 #, c-format
 msgid "%dd"
 msgid_plural "%dd"
-msgstr[0] "%Idر"
-msgstr[1] "%Idر"
+msgstr[0] "‏%Idر"
+msgstr[1] "‏%Idر"
 
 #. Translators: abbreviated time difference "About 1 month ago"
 #. Please stick to a maximum of 4 chars for the time unit
@@ -549,8 +549,8 @@ msgstr "~۱م"
 #, c-format
 msgid "%dmo"
 msgid_plural "%dmos"
-msgstr[0] "%Idم"
-msgstr[1] "%Idم"
+msgstr[0] "‏%Idم"
+msgstr[1] "‏%Idم"
 
 #. Translators: abbreviated time difference "About 5 years ago"
 #. Please stick to a maximum of 4 chars for the time unit
@@ -909,11 +909,18 @@ msgstr "نمایش برنامه‌های سینی"
 msgid "Unknown application"
 msgstr "برنامهٔ ناشناخته"
 
-#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:340
+#. translators: Currently no running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:342
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "No Apps"
+msgstr "بدون کاره"
+
+#. translators: The number of running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:345
 #, c-format
-msgid "%u app"
-msgid_plural "%u apps"
-msgstr[0] "%Iu کاره"
+msgid "%u App"
+msgid_plural "%u Apps"
+msgstr[0] "‏%Iu کاره"
 msgstr[1] "‏%Iu کاره"
 
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:6
@@ -939,10 +946,6 @@ msgstr "کاره‌های _پس‌زمینه"
 #: plugins/app-tray-quick-setting/prefs/prefs.ui:22
 msgid "Apps running without a visible window"
 msgstr "کاره‌های در حال اجرا بدون پنجرهٔ نمایان"
-
-#: plugins/app-tray-quick-setting/qs.ui:13
-msgid "0 apps"
-msgstr "۰ کاره"
 
 #: plugins/app-tray-quick-setting/qs.ui:17
 msgid "Background Apps"
@@ -1455,7 +1458,7 @@ msgstr "تنظیمات نمایشگر"
 #: plugins/scaling-quick-setting/scaling-quick-setting.c:91
 #, c-format
 msgid "%d%%"
-msgstr "%Id٪"
+msgstr "‏%Id٪"
 
 #: plugins/screenshot-quick-setting/qs.ui:18
 msgid "Screenshot Settings"
@@ -1587,6 +1590,15 @@ msgstr "نقطهٔ داغ روشن"
 #: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.c:82
 msgid "Hotspot Off"
 msgstr "نقطهٔ داغ خاموش"
+
+#, c-format
+#~ msgid "%u app"
+#~ msgid_plural "%u apps"
+#~ msgstr[0] "‏%Iu کاره"
+#~ msgstr[1] "‏%Iu کاره"
+
+#~ msgid "0 apps"
+#~ msgstr "۰ کاره"
 
 #~ msgid "A quick setting for Syncthing."
 #~ msgstr "تنظیمات سریع سینک‌تینگ."
