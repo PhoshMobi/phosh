@@ -1,327 +1,1610 @@
-# This is a Latvian translation file for Phosh.
+# Latvian translation for phosh.
+# This file is distributed under the same license as the phosh package.
 #
 # Krists Zeidlers <KZopen@protonmail.com>, 2021.
 # Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>, 2021.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: https://source.puri.sm/Librem5/phosh/issues\n"
-"POT-Creation-Date: 2021-02-13 15:33+0000\n"
-"PO-Revision-Date: 2021-02-18 10:29+0200\n"
-"Last-Translator: Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>\n"
-"Language-Team: Latvian <LL@li.org>\n"
-"Language: lv_LV\n"
+"Project-Id-Version: phosh main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
+"POT-Creation-Date: 2026-12-24 12:29+0000\n"
+"PO-Revision-Date: 2026-12-28 23:00+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
+"Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 :"
-" 2);\n"
-"X-Generator: Lokalize 19.12.3\n"
+"Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : "
+"n%10==1 && n%100!=11 ? 1 : 2);\n"
 
-#Ja kāds zin kā pareizi Phosh, Phone Shell utt. tulkot, tad lūdzu arī to izdariet. Es negribu dumjības šeit sarakstīt.
+#: data/mobi.phosh.Shell.desktop.in.in:3 data/wayland-sessions/phosh.desktop:3
+msgid "Phone Shell"
+msgstr "Tālruņa čaula"
+
+#: data/mobi.phosh.Shell.desktop.in.in:4
+msgid "Window management and application launching for mobile"
+msgstr "Logu pārvaldība un lietotņu palaišana mobilajām ierīcēm"
+
 #. Translators: this is the session name, no need to translate it
-#: data/phosh.session.desktop.in.in:4
+#: data/phosh.session.desktop.in.in:3 data/wayland-sessions/phosh.desktop:2
 msgid "Phosh"
 msgstr "Phosh"
 
-#: data/mobi.phosh.Shell.desktop.in.in:4
-msgid "Phone Shell"
-msgstr "Phone Shell"
+#: data/wayland-sessions/phosh.desktop:4
+msgid "This session logs you into Phosh"
+msgstr "Šī sesija pieraksta jūs Phosh"
 
-#: data/mobi.phosh.Shell.desktop.in.in:5
-msgid "Window management and application launching for mobile"
-msgstr "Logu pārvaldība un lietotņu palaišana mobilajām iekārtām"
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+msgid "AppTray"
+msgstr "Lietotņu paplāte"
 
-#: src/app-grid-button.c:536
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+msgid "Show running background and tray applications"
+msgstr "Rādīt fonā un paplātē darbojošās lietotnes"
+
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
+msgid "Caffeine Quick Setting"
+msgstr "Kofeīna ātrais iestatījums"
+
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:6
+msgid "Prevent the session from going idle"
+msgstr "Neļaut sesijai kļūt dīkai"
+
+#: plugins/calendar/calendar.desktop.in.in:4
+msgid "Calendar"
+msgstr "Kalendārs"
+
+#: plugins/calendar/calendar.desktop.in.in:6
+msgid "A simple calendar widget"
+msgstr "Vienkāršs kalendāra logrīks"
+
+#: plugins/camera-status-icon/camera-status-icon.desktop.in.in:4
+msgid "Camera Status Icon"
+msgstr "Kameras statusa ikona"
+
+#: plugins/camera-status-icon/camera-status-icon.desktop.in.in:6
+msgid "A status icon that is shown while a camera is in use."
+msgstr "Statusa ikona, kas tiek rādīta, kamēr tiek izmantota kamera."
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.desktop.in.in:4
+msgid "Dark Mode / Color Scheme Quick Setting"
+msgstr "Tumšā režīma / krāsu shēmas ātrais iestatījums"
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.desktop.in.in:6
+msgid "Toggle dark mode"
+msgstr "Pārslēgt tumšo režīmu"
+
+#: plugins/emergency-info/emergency-info.desktop.in.in:4
+msgid "Emergency Info"
+msgstr "Ārkārtas informācija"
+
+#: plugins/emergency-info/emergency-info.desktop.in.in:6
+msgid "Show emergency information and contacts"
+msgstr "Rādīt ārkārtas informāciju un kontaktus"
+
+#: plugins/launcher-box/launcher-box.desktop.in.in:3
+#: plugins/launcher-box/launcher-box.ui:17
+msgid "Launcher Box"
+msgstr "Palaidēju lodziņš"
+
+#: plugins/launcher-box/launcher-box.desktop.in.in:5
+msgid "Add launchers to the lock screen. <b>This plugin is experimental.</b>"
+msgstr ""
+"Pievienot palaidējus slēgšanas ekrānam. <b>Šis spraudnis ir eksperimentāls.</"
+"b>"
+
+#: plugins/load-meter-status-icon/load-meter-status-icon.desktop.in.in:4
+msgid "Load Meter Status Icon"
+msgstr "Noslodzes mērītāja statusa ikona"
+
+#: plugins/load-meter-status-icon/load-meter-status-icon.desktop.in.in:6
+msgid "A CPU load meter status icon."
+msgstr "CPU noslodzes mērītāja statusa ikona."
+
+#: plugins/location-quick-setting/location-quick-setting.desktop.in.in:4
+msgid "Location Quick Setting"
+msgstr "Atrašanās vietas ātrais iestatījums"
+
+#: plugins/location-quick-setting/location-quick-setting.desktop.in.in:6
+msgid "Toggle location services on/off"
+msgstr "Ieslēgt vai izslēgt atrašanās vietas pakalpojumus"
+
+#: plugins/media-players/media-players.desktop.in.in:3
+#: plugins/media-players/media-players.ui:19
+#: plugins/media-players/media-players.ui:35
+msgid "Media Players"
+msgstr "Multivides atskaņotāji"
+
+#: plugins/media-players/media-players.desktop.in.in:5
+msgid "Track currently running media players"
+msgstr "Sekot līdzi pašlaik darbojošos multivides atskaņotājiem"
+
+#: plugins/mobile-data-quick-setting/mobile-data-quick-setting.desktop.in.in:4
+msgid "Mobile Data Quick Setting"
+msgstr "Mobilo datu ātrais iestatījums"
+
+#: plugins/mobile-data-quick-setting/mobile-data-quick-setting.desktop.in.in:6
+msgid "Toggle mobile data on/off"
+msgstr "Ieslēgt vai izslēgt mobilos datus"
+
+#: plugins/night-light-quick-setting/night-light-quick-setting.desktop.in.in:4
+msgid "Night Light Quick Setting"
+msgstr "Nakts gaismas ātrais iestatījums"
+
+#: plugins/night-light-quick-setting/night-light-quick-setting.desktop.in.in:6
+msgid "Toggle night light on/off"
+msgstr "Ieslēgt vai izslēgt nakts gaismu"
+
+#. Translators: "Pomodoro" is a technique, no need to translate it
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.desktop.in.in:5
+msgid "Pomodoro Quick Setting"
+msgstr "Pomodoro ātrais iestatījums"
+
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.desktop.in.in:7
+msgid "Simple Pomodoro Timer"
+msgstr "Vienkāršs Pomodoro taimeris"
+
+#: plugins/scaling-quick-setting/scaling-quick-setting.desktop.in.in:4
+msgid "Scaling Quick Setting"
+msgstr "Mērogošanas ātrais iestatījums"
+
+#: plugins/scaling-quick-setting/scaling-quick-setting.desktop.in.in:6
+msgid "Adjust display scaling"
+msgstr "Pielāgot displeja mērogu"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.desktop.in.in:4
+msgid "SSH Quick Setting"
+msgstr "SSH ātrais iestatījums"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.desktop.in.in:6
+msgid "Start and stop the SSH server"
+msgstr "Palaist un apturēt SSH serveri"
+
+#: plugins/syncthing-quick-setting/syncthing-quick-setting.desktop.in.in:4
+msgid "Syncthing Quick Setting"
+msgstr "Syncthing ātrais iestatījums"
+
+#: plugins/syncthing-quick-setting/syncthing-quick-setting.desktop.in.in:6
+msgid "Toggle and monitor Syncthing"
+msgstr "Pārslēgt un pārraudzīt Syncthing"
+
+#: plugins/ticket-box/ticket-box.desktop.in.in:3
+#: plugins/ticket-box/ticket-box.ui:17
+msgid "Ticket Box"
+msgstr "Biļešu lodziņš"
+
+#: plugins/ticket-box/ticket-box.desktop.in.in:5
+msgid "Show PDFs on the lock screen. <b>This plugin is experimental.</b>"
+msgstr ""
+"Rādīt PDF datnes slēgšanas ekrānā. <b>Šis spraudnis ir eksperimentāls.</b>"
+
+#: plugins/upcoming-events/upcoming-events.desktop.in.in:3
+msgid "Upcoming Events"
+msgstr "Gaidāmie notikumi"
+
+#: plugins/upcoming-events/upcoming-events.desktop.in.in:5
+msgid "Show upcoming calendar events"
+msgstr "Rādīt gaidāmos kalendāra notikumus"
+
+#: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.desktop.in.in:4
+msgid "Wi-Fi Hotspot Quick Setting"
+msgstr "Wi-Fi tīklāja ātrais iestatījums"
+
+#: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.desktop.in.in:6
+msgid "Toggle Wi-Fi hotspot on/off"
+msgstr "Ieslēgt vai izslēgt Wi-Fi tīklāju"
+
+#: src/app-grid-button.c:162
+msgid "Add to Folder"
+msgstr "Pievienot mapei"
+
+#: src/app-grid-button.c:186
+msgid "Create new folder"
+msgstr "Izveidot jaunu mapi"
+
+#: src/app-grid-button.c:563
+msgid "Can't uninstall application"
+msgstr "Nevar atinstalēt lietotni"
+
+#: src/app-grid-button.c:640
+msgid "Undo"
+msgstr "Atsaukt"
+
+#: src/app-grid-button.c:641
+msgid "Application is now permanently hidden and disabled"
+msgstr "Lietotne tagad ir pastāvīgi paslēpta un atspējota"
+
+#: src/app-grid-button.c:658
+msgid "Failed to hide application"
+msgstr "Neizdevās paslēpt lietotni"
+
+#: src/app-grid-button.c:979 src/app-grid-button.c:1034
 msgid "Application"
 msgstr "Lietotne"
 
-#: src/bt-info.c:92 src/feedbackinfo.c:51
+#: src/app-grid.c:160
+#, c-format
+msgid "%s folder is empty"
+msgstr "Mape %s ir tukša"
+
+#: src/app-grid.c:266
+msgid "Show All Apps"
+msgstr "Rādīt visas lietotnes"
+
+#: src/app-grid.c:269
+msgid "Show Only Mobile Friendly Apps"
+msgstr "Rādīt tikai mobilajām ierīcēm piemērotas lietotnes"
+
+#: src/audio-manager.c:152
+msgid "Phone Shell Volume Control"
+msgstr "Tālruņa čaulas skaļuma vadība"
+
+#. Translators: a battery level in percent
+#: src/bt-device-row.c:81
+#, c-format
+msgid "Battery %.0f%%"
+msgstr "Baterija %.0f%%"
+
+#: src/bt-info.c:95 src/ui/bt-status-page.ui:6
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/bt-info.c:123
+msgctxt "bluetooth:enabled"
 msgid "On"
 msgstr "Ieslēgts"
 
-#: src/bt-info.c:94
-msgid "Bluetooth"
-msgstr "Bluetooth"
+#: src/bt-status-page.c:123
+msgid "No connectable Bluetooth Devices found"
+msgstr "Nav atrasta neviena Bluetooth ierīce, ar ko savienoties"
+
+#: src/bt-status-page.c:127
+msgid "Bluetooth disabled"
+msgstr "Bluetooth ir izslēgts"
+
+#: src/call-notification.c:63
+msgid "Unknown caller"
+msgstr "Nezināms zvanītājs"
+
+#: src/connectivity-manager.c:114
+#, c-format
+msgid "Wi-Fi network '%s' uses a captive portal"
+msgstr "Wi-Fi tīkls „%s” izmanto caurlaides lapu"
+
+#: src/connectivity-manager.c:116
+msgid "The network uses a captive portal"
+msgstr "Tīkls izmanto caurlaides lapu"
+
+#: src/connectivity-manager.c:123
+msgid "Sign into network"
+msgstr "Pierakstīties tīklā"
 
 #: src/docked-info.c:81
 msgid "Docked"
 msgstr "Dokots"
 
-#: src/docked-info.c:81 src/docked-info.c:195
+#: src/docked-info.c:81 src/docked-info.c:199
 msgid "Undocked"
 msgstr "Atdokots"
+
+#: src/emergency-menu.c:97 src/ui/app-auth-prompt.ui:64
+#: src/ui/cell-broadcast-prompt.ui:18 src/ui/end-session-dialog.ui:62
+msgid "Ok"
+msgstr "Labi"
+
+#: src/emergency-menu.c:100
+msgid "Unable to place emergency call"
+msgstr "Nevar veikt ārkārtas zvanu"
+
+#: src/emergency-menu.c:105
+msgid "Internal error"
+msgstr "Iekšējā kļūda"
+
+#: src/end-session-dialog.c:173
+msgid "Log Out"
+msgstr "Izrakstīties"
+
+#: src/end-session-dialog.c:176
+#, c-format
+msgid "%s will be logged out automatically in %d second."
+msgid_plural "%s will be logged out automatically in %d seconds."
+msgstr[0] "Lietotājs %s tiks automātiski izrakstīts pēc %d sekundēm."
+msgstr[1] "Lietotājs %s tiks automātiski izrakstīts pēc %d sekundes."
+msgstr[2] "Lietotājs %s tiks automātiski izrakstīts pēc %d sekundēm."
+
+#: src/end-session-dialog.c:182 src/ui/power-menu.ui:72
+msgid "Power Off"
+msgstr "Izslēgt"
+
+#: src/end-session-dialog.c:183
+#, c-format
+msgid "The system will power off automatically in %d second."
+msgid_plural "The system will power off automatically in %d seconds."
+msgstr[0] "Sistēma tiks automātiski izslēgta pēc %d sekundēm."
+msgstr[1] "Sistēma tiks automātiski izslēgta pēc %d sekundes."
+msgstr[2] "Sistēma tiks automātiski izslēgta pēc %d sekundēm."
+
+#: src/end-session-dialog.c:189
+msgid "Restart"
+msgstr "Pārstartēt"
+
+#: src/end-session-dialog.c:190
+#, c-format
+msgid "The system will restart automatically in %d second."
+msgid_plural "The system will restart automatically in %d seconds."
+msgstr[0] "Sistēma tiks automātiski pārstartēta pēc %d sekundēm."
+msgstr[1] "Sistēma tiks automātiski pārstartēta pēc %d sekundes."
+msgstr[2] "Sistēma tiks automātiski pārstartēta pēc %d sekundēm."
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:44
+#: src/feedback-info.c:97
 msgid "Quiet"
 msgstr "Kluss"
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:49
+#: src/feedback-info.c:103
 msgid "Silent"
-msgstr "Klusums"
+msgstr "Bez skaņas"
 
-#: src/lockscreen.c:85 src/ui/lockscreen.ui:234
+#. Translators: Enable LED, haptic and audio feedback
+#: src/feedback-info.c:106
+msgctxt "feedback:enabled"
+msgid "On"
+msgstr "Ieslēgta"
+
+#: src/location-manager.c:266
+#, c-format
+msgid "Allow '%s' to access your location information?"
+msgstr "Vai ļaut „%s” piekļūt jūsu atrašanās vietas informācijai?"
+
+#: src/location-manager.c:271
+msgid "Geolocation"
+msgstr "Ģeolokācija"
+
+#: src/location-manager.c:272
+msgid "Yes"
+msgstr "Jā"
+
+#: src/location-manager.c:272
+msgid "No"
+msgstr "Nē"
+
+#. give visual feedback on error
+#: src/lockscreen.c:423 src/ui/lockscreen.ui:279
 msgid "Enter Passcode"
 msgstr "Ievadiet piekļuves kodu"
 
-#: src/lockscreen.c:264
+#: src/lockscreen.c:1079
 msgid "Checking…"
 msgstr "Pārbauda…"
 
-#. Translators: This is a time format for a date in
-#. long format
-#: src/lockscreen.c:342
-msgid "%A, %B %-e"
-msgstr "%A, %-e. %B"
+#: src/screenshot-manager.c:307
+msgid "View"
+msgstr "Skatīt"
+
+#: src/screenshot-manager.c:307
+msgid "Open containing folder"
+msgstr "Atvērt saturošo mapi"
+
+#. Translators: '%s' is the filename of a screenshot
+#: src/screenshot-manager.c:315
+#, c-format
+msgid "Screenshot saved to '%s'"
+msgstr "Ekrānattēls saglabāts „%s”"
+
+#: src/screenshot-manager.c:334
+msgid "Failed to save screenshot"
+msgstr "Neizdevās saglabāt ekrānattēlu"
+
+#: src/screenshot-manager.c:338 src/ui/power-menu.ui:199
+#: plugins/screenshot-quick-setting/qs.ui:14
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:230
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.desktop.in.in:4
+msgid "Screenshot"
+msgstr "Ekrānattēls"
+
+#. Translators: name of the folder beneath ~/Pictures used to store
+#. screenshots
+#: src/screenshot-manager.c:650
+msgid "Screenshots"
+msgstr "Ekrānattēli"
+
+#. Translators: Name of a screenshot file. The first '%s' is a timestamp
+#. * like "2017-05-21 12-24-03" the 2nd '%s' is a possible suffix in case
+#. * the file already exists like '-3'
+#: src/screenshot-manager.c:670
+#, c-format
+msgid "Screenshot from %s%s.png"
+msgstr "Ekrānattēls no %s%s.png"
 
 #. Translators: Used when the title of a song is unknown
-#: src/media-player.c:277 src/ui/media-player.ui:107
+#: src/media-player.c:688 src/ui/media-player.ui:208
 msgid "Unknown Title"
 msgstr "Nezināms nosaukums"
 
 #. Translators: Used when the artist of a song is unknown
-#: src/media-player.c:286 src/ui/media-player.ui:127
+#: src/media-player.c:696 src/ui/media-player.ui:196
 msgid "Unknown Artist"
 msgstr "Nezināms izpildītājs"
 
-#: src/monitor-manager.c:108
+#: src/monitor-manager.c:129
 msgid "Built-in display"
-msgstr "Iebūvētais ekrāns"
+msgstr "Iebūvēts displejs"
 
-#: src/monitor-manager.c:126
+#: src/monitor-manager.c:147
 #, c-format
 msgctxt ""
 "This is a monitor vendor name, followed by a size in inches, like 'Dell 15\"'"
 msgid "%s %s"
 msgstr "%s %s"
 
-#: src/monitor-manager.c:133
+#: src/monitor-manager.c:154
 #, c-format
 msgctxt ""
 "This is a monitor vendor name followed by product/model name where size in "
 "inches could not be calculated, e.g. Dell U2414H"
-msgid "%s %sn"
-msgstr "%s %sn"
+msgid "%s %s"
+msgstr "%s %s"
 
 #. Translators: An unknown monitor type
-#: src/monitor-manager.c:142
+#: src/monitor-manager.c:163
 msgid "Unknown"
 msgstr "Nezināms"
 
-#: src/network-auth-prompt.c:187
+#: src/network-auth-prompt.c:202
 #, c-format
-msgid "Authentication type of wifi network “%s” not supported"
-msgstr "Nav atbalstīts wifi tīkla “%s” autentifikācijas tips"
+msgid "Authentication type of Wi-Fi network “%s” not supported"
+msgstr "Wi-Fi tīkla „%s” autentifikācijas veids nav atbalstīts"
 
-#: src/network-auth-prompt.c:192
+#: src/network-auth-prompt.c:207
 #, c-format
-msgid "Enter password for the wifi network “%s”"
-msgstr "Ievadiet wifi tīkla “%s” paroli"
+msgid "Enter password for the Wi-Fi network “%s”"
+msgstr "Ievadiet Wi-Fi tīkla „%s” paroli"
 
-#: src/notifications/mount-notification.c:137
+#: src/notifications/mount-notification.c:121
 msgid "Open"
 msgstr "Atvērt"
 
-#: src/notifications/notification.c:381 src/notifications/notification.c:637
+#. We don't just set the app_info but name and icon separately to
+#. * not overwrite values set by the caller
+#: src/notifications/notification.c:422 src/notifications/notification.c:695
+#: src/notifications/notify-manager.c:1009
 msgid "Notification"
 msgstr "Paziņojums"
 
-#. Translators: Timestamp seconds suffix
-#: src/notifications/timestamp-label.c:84
-msgctxt "timestamp-suffix-seconds"
-msgid "s"
-msgstr "s"
-
-#. Translators: Timestamp minute suffix
-#: src/notifications/timestamp-label.c:86
-msgctxt "timestamp-suffix-minute"
-msgid "m"
-msgstr "m"
-
-#. Translators: Timestamp minutes suffix
+#. Translators: Point in time, use a short word or abbreviation
+#. Please stick to a maximum of 12 chars
 #: src/notifications/timestamp-label.c:88
-msgctxt "timestamp-suffix-minutes"
-msgid "m"
-msgstr "m"
-
-#. Translators: Timestamp hour suffix
-#: src/notifications/timestamp-label.c:90
-msgctxt "timestamp-suffix-hour"
-msgid "h"
-msgstr "h"
-
-#. Translators: Timestamp hours suffix
-#: src/notifications/timestamp-label.c:92
-msgctxt "timestamp-suffix-hours"
-msgid "h"
-msgstr "h"
-
-#. Translators: Timestamp day suffix
-#: src/notifications/timestamp-label.c:94
-msgctxt "timestamp-suffix-day"
-msgid "d"
-msgstr "d"
-
-#. Translators: Timestamp days suffix
-#: src/notifications/timestamp-label.c:96
-msgctxt "timestamp-suffix-days"
-msgid "d"
-msgstr "d"
-
-#. Translators: Timestamp month suffix
-#: src/notifications/timestamp-label.c:98
-msgctxt "timestamp-suffix-month"
-msgid "mo"
-msgstr "mēn"
-
-#. Translators: Timestamp months suffix
-#: src/notifications/timestamp-label.c:100
-msgctxt "timestamp-suffix-months"
-msgid "mos"
-msgstr "mēn"
-
-#. Translators: Timestamp year suffix
-#: src/notifications/timestamp-label.c:102
-msgctxt "timestamp-suffix-year"
-msgid "y"
-msgstr "g"
-
-#. Translators: Timestamp years suffix
-#: src/notifications/timestamp-label.c:104
-msgctxt "timestamp-suffix-years"
-msgid "y"
-msgstr "g"
-
-#: src/notifications/timestamp-label.c:121
 msgid "now"
 msgstr "tagad"
 
-#. Translators: time difference "Over 5 years"
-#: src/notifications/timestamp-label.c:189
+#. Translators: abbreviated time difference "Less than 30 seconds"
+#. Please stick to a maximum of 12 chars
+#: src/notifications/timestamp-label.c:93
+#, c-format
+msgid "<30s"
+msgstr "<30s"
+
+#. Translators: abbreviated time difference "Less than one minute"
+#. Please stick to a maximum of 12 chars
+#: src/notifications/timestamp-label.c:98
+#, c-format
+msgid "<1m"
+msgstr "<1m"
+
+#. Translators: abbreviated time difference "About one minute"
+#. Please stick to a maximum of 12 chars
+#: src/notifications/timestamp-label.c:103
+#, c-format
+msgid "~1m"
+msgstr "~1m"
+
+#. Translators: abbreviated, exact time difference "1 minute ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:111
+#, c-format
+msgid "%dm"
+msgid_plural "%dm"
+msgstr[0] "%dm"
+msgstr[1] "%dm"
+msgstr[2] "%dm"
+
+#. Translators: abbreviated time difference "About 3 hours ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:119
+#, c-format
+msgid "~%dh"
+msgid_plural "~%dh"
+msgstr[0] "~%dh"
+msgstr[1] "~%dh"
+msgstr[2] "~%dh"
+
+#. Translators: abbreviated time difference "About 1 day ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:124
+#, c-format
+msgid "~1d"
+msgstr "~1d"
+
+#. Translators: abbreviated, exact time difference "3 days ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:129
+#, c-format
+msgid "%dd"
+msgid_plural "%dd"
+msgstr[0] "%dd"
+msgstr[1] "%dd"
+msgstr[2] "%dd"
+
+#. Translators: abbreviated time difference "About 1 month ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:134
+#, c-format
+msgid "~1mo"
+msgstr "~1mēn"
+
+#. Translators: abbreviated, exact time difference "3 months ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:139
+#, c-format
+msgid "%dmo"
+msgid_plural "%dmos"
+msgstr[0] "%dmēn"
+msgstr[1] "%dmēn"
+msgstr[2] "%dmēn"
+
+#. Translators: abbreviated time difference "About 5 years ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:149
+#, c-format
+msgid "~%dy"
+msgid_plural "~%dy"
+msgstr[0] "~%dg"
+msgstr[1] "~%dg"
+msgstr[2] "~%dg"
+
+#. Translators: abbreviated time difference "Over 5 years ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:153
 #, c-format
 msgid "Over %dy"
-msgstr "Vairāk par %dg"
+msgid_plural "Over %dy"
+msgstr[0] "Virs %dg"
+msgstr[1] "Virs %dg"
+msgstr[2] "Virs %dg"
 
-#. Translators: time difference "almost 5 years"
-#: src/notifications/timestamp-label.c:193
+#. Translators: abbreviated time difference "almost 5 years ago"
+#. Please stick to a maximum of 4 chars for the time unit
+#: src/notifications/timestamp-label.c:158
 #, c-format
 msgid "Almost %dy"
-msgstr "Gandrīz %dg"
+msgid_plural "Almost %dy"
+msgstr[0] "Gandrīz %dg"
+msgstr[1] "Gandrīz %dg"
+msgstr[2] "Gandrīz %dg"
 
-#. Translators: a time difference like '<5m', if in doubt leave untranslated
-#: src/notifications/timestamp-label.c:200
-#, c-format
-msgid "%s%d%s"
-msgstr "%s%d%s"
+#: src/overview.c:228
+msgid "Application is slow or failed to start"
+msgstr "Lietotne darbojas lēni vai neizdevās to palaist"
 
-#: src/polkit-auth-agent.c:225
+#: src/polkit-auth-agent.c:275
 msgid "Authentication dialog was dismissed by the user"
 msgstr "Lietotājs noraidīja autentifikācijas dialoglodziņu"
 
-#: src/polkit-auth-prompt.c:278 src/ui/network-auth-prompt.ui:127
-#: src/ui/polkit-auth-prompt.ui:41 src/ui/system-prompt.ui:39
+#: src/polkit-auth-prompt.c:382 src/ui/gtk-mount-prompt.ui:17
+#: src/ui/network-auth-prompt.ui:69 src/ui/polkit-auth-prompt.ui:44
+#: src/ui/system-prompt.ui:28
 msgid "Password:"
 msgstr "Parole:"
 
-#: src/polkit-auth-prompt.c:325
+#: src/polkit-auth-prompt.c:429
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "Diemžēl tas nenostrādāja. Lūdzu, mēģiniet vēlreiz."
 
-#: src/polkit-auth-prompt.c:470
-msgid "Authenticate"
-msgstr "Autentificēt"
-
-#: src/rotateinfo.c:65
+#: src/rotateinfo.c:102
 msgid "Portrait"
 msgstr "Portrets"
 
-#: src/rotateinfo.c:68
+#: src/rotateinfo.c:105
 msgid "Landscape"
 msgstr "Ainava"
 
-#: src/system-prompt.c:375
+#: src/rotateinfo.c:125 src/rotateinfo.c:230
+msgctxt "automatic-screen-rotation-disabled"
+msgid "Off"
+msgstr "Izslēgta"
+
+#: src/rotateinfo.c:126
+msgctxt "automatic-screen-rotation-enabled"
+msgid "On"
+msgstr "Ieslēgta"
+
+#: src/run-command-dialog.c:129
+msgid "Press ESC to close"
+msgstr "Spiediet ESC, lai aizvērtu"
+
+#: src/run-command-manager.c:89
+#, c-format
+msgid "Running '%s' failed"
+msgstr "„%s” palaišana neizdevās"
+
+#: src/system-prompt.c:376
 msgid "Passwords do not match."
 msgstr "Paroles nesakrīt."
 
-#: src/system-prompt.c:382
+#: src/system-prompt.c:383
 msgid "Password cannot be blank"
 msgstr "Parole nevar būt tukša"
 
-#: src/torch-info.c:80
+#: src/torch-info.c:84
 msgid "Torch"
 msgstr "Lukturis"
 
-#: src/ui/app-grid-button.ui:49
-msgid "App"
-msgstr "Lietotne"
+#: src/ui/app-auth-prompt.ui:43
+msgid "Remember decision"
+msgstr "Atcerēties izvēli"
 
-#: src/ui/app-grid-button.ui:76
+#: src/ui/app-auth-prompt.ui:55 src/ui/end-session-dialog.ui:53
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:25
+msgid "Cancel"
+msgstr "Atcelt"
+
+#: src/ui/app-grid-button.ui:31
 msgid "Remove from _Favorites"
-msgstr "Izņemt no _izlases"
+msgstr "Noņemt no _izlases"
 
-#: src/ui/app-grid-button.ui:81
+#: src/ui/app-grid-button.ui:36
 msgid "Add to _Favorites"
 msgstr "Pievienot _izlasei"
 
-#: src/ui/app-grid.ui:21
+#: src/ui/app-grid-button.ui:41
+msgid "View _Details"
+msgstr "_Skatīt sīkāku informāciju"
+
+#: src/ui/app-grid-button.ui:46
+msgid "Uninstall"
+msgstr "Atinstalēt"
+
+#: src/ui/app-grid-button.ui:51
+msgid "Hide Application"
+msgstr "Paslēpt lietotni"
+
+#: src/ui/app-grid-button.ui:59
+msgid "_Remove from Folder"
+msgstr "Noņemt no _mapes"
+
+#: src/ui/app-grid-button.ui:64
+msgid "Manage Hidden Apps"
+msgstr "Pārvaldīt paslēptās lietotnes"
+
+#: src/ui/app-grid.ui:26
 msgid "Search apps…"
 msgstr "Meklēt lietotnes…"
 
-#: src/ui/lockscreen.ui:37
-msgid "Slide up to unlock"
-msgstr "Velciet uz augšu, lai atbloķētu"
+#: src/ui/audio-settings.ui:103
+msgid "Output Devices"
+msgstr "Izvades ierīces"
 
-#: src/ui/lockscreen.ui:280
-msgid "Emergency"
-msgstr "Ārkārtas situācija"
+#: src/ui/audio-settings.ui:127
+msgid "Input Devices"
+msgstr "Ievades ierīces"
 
-#: src/ui/lockscreen.ui:296
-msgid "Unlock"
-msgstr "Atbloķēt"
+#: src/ui/audio-settings.ui:155
+msgid "Sound Settings"
+msgstr "Skaņas iestatījumi"
 
-#: src/ui/network-auth-prompt.ui:89
-msgid "_Cancel"
-msgstr "At_celt"
+#: src/ui/brightness-settings.ui:87
+msgid "Automatic Brightness"
+msgstr "Automātisks spilgtums"
 
-#: src/ui/network-auth-prompt.ui:105
-msgid "C_onnect"
-msgstr "Savien_oties"
+#: src/ui/brightness-settings.ui:120
+msgid "Brightness Settings"
+msgstr "Spilgtuma iestatījumi"
 
-#: src/ui/polkit-auth-prompt.ui:105
+#: src/ui/bt-status-page.ui:39
+msgid "Enable Bluetooth"
+msgstr "Ieslēgt Bluetooth"
+
+#: src/ui/bt-status-page.ui:54
+msgid "Bluetooth Settings"
+msgstr "Bluetooth iestatījumi"
+
+#: src/ui/emergency-menu.ui:26
+msgid "Close the emergency call dialog"
+msgstr "Aizvērt ārkārtas zvana dialoglodziņu"
+
+#: src/ui/emergency-menu.ui:52
+msgid "Emergency _Contacts"
+msgstr "Ārkārtas _kontakti"
+
+#: src/ui/emergency-menu.ui:59
+msgid "Go to the emergency contacts page"
+msgstr "Iet uz ārkārtas kontaktu lappusi"
+
+#: src/ui/emergency-menu.ui:82
+msgid "Go back to the emergency dialpad page"
+msgstr "Iet atpakaļ uz ārkārtas numura sastādīšanas lappusi"
+
+#: src/ui/emergency-menu.ui:105
+msgid "Owner unknown"
+msgstr "Īpašnieks nav zināms"
+
+#: src/ui/emergency-menu.ui:123 plugins/emergency-info/emergency-info.ui:211
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:170
+msgid "Emergency Contacts"
+msgstr "Ārkārtas kontakti"
+
+#: src/ui/emergency-menu.ui:142
+msgid "No emergency contacts available."
+msgstr "Nav pieejams neviens ārkārtas kontakts."
+
+#: src/ui/end-session-dialog.ui:27
+msgid "Some applications are busy or have unsaved work"
+msgstr "Dažas lietotnes ir aizņemtas vai ir nesaglabāts darbs"
+
+#: src/ui/feedback-status-page.ui:6
+msgid "Feedback"
+msgstr "Atgriezeniskā saite"
+
+#: src/ui/feedback-status-page.ui:19
+msgid "Do not disturb"
+msgstr "Netraucēt"
+
+#: src/ui/feedback-status-page.ui:54
+msgid "Feedback Settings"
+msgstr "Atgriezeniskās saites iestatījumi"
+
+#: src/ui/gtk-mount-prompt.ui:74
 msgid "User:"
 msgstr "Lietotājs:"
 
-#: src/ui/system-prompt.ui:69
+#: src/ui/gtk-mount-prompt.ui:96
+msgid "Domain:"
+msgstr "Domēns:"
+
+#: src/ui/gtk-mount-prompt.ui:128
+msgid "Co_nnect"
+msgstr "_Savienoties"
+
+#: src/ui/lockscreen.ui:43 src/ui/lockscreen.ui:242
+msgid "Back"
+msgstr "Atpakaļ"
+
+#: src/ui/lockscreen.ui:95
+msgid "Slide up to unlock"
+msgstr "Velciet augšup, lai atslēgtu"
+
+#: src/ui/lockscreen.ui:331
+msgid "Unlock"
+msgstr "Atslēgt"
+
+#: src/ui/network-auth-prompt.ui:6 src/ui/polkit-auth-prompt.ui:5
+msgid "Authentication required"
+msgstr "Nepieciešama autentifikācija"
+
+#: src/ui/network-auth-prompt.ui:37
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:101
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:212
+msgid "_Cancel"
+msgstr "At_celt"
+
+#: src/ui/network-auth-prompt.ui:50
+msgid "C_onnect"
+msgstr "_Savienoties"
+
+#: src/ui/polkit-auth-prompt.ui:96
+msgid "Authenticate"
+msgstr "Autentificēt"
+
+#: src/ui/power-menu.ui:112
+msgid "Suspend"
+msgstr "Iesnaudināt"
+
+#: src/ui/power-menu.ui:158
+msgid "Lock"
+msgstr "Slēgt"
+
+#: src/ui/power-menu.ui:240
+msgid "Emergency"
+msgstr "Ārkārtas situācija"
+
+#: src/ui/run-command-dialog.ui:5
+msgid "Run Command"
+msgstr "Izpildīt komandu"
+
+#: src/ui/settings.ui:128
+msgid "No notifications"
+msgstr "Nav paziņojumu"
+
+#: src/ui/settings.ui:157
+msgid "Notifications"
+msgstr "Paziņojumi"
+
+#: src/ui/settings.ui:166
+msgid "Clear all"
+msgstr "Notīrīt visus"
+
+#: src/ui/system-prompt.ui:52
 msgid "Confirm:"
 msgstr "Apstiprināt:"
 
-#: src/ui/top-panel.ui:15
-msgid "Lock Screen"
-msgstr "Bloķēt ekrānu"
+#: src/ui/top-panel.ui:34
+msgid "_Power Off…"
+msgstr "I_zslēgt…"
 
-#: src/ui/top-panel.ui:22
-msgid "Logout"
-msgstr "Izrakstīties"
+#: src/ui/top-panel.ui:61
+msgid "_Restart…"
+msgstr "Pā_rstartēt…"
 
-#: src/ui/top-panel.ui:29
-msgid "Restart"
-msgstr "Pārstartēt"
+#: src/ui/top-panel.ui:88
+msgid "_Suspend…"
+msgstr "Ie_snaudināt…"
 
-#: src/ui/top-panel.ui:36
-msgid "Power Off"
-msgstr "Izslēgt"
+#: src/ui/top-panel.ui:115
+msgid "_Log Out…"
+msgstr "Izrakst_īties…"
 
-#: src/wifiinfo.c:90
+#: src/ui/wifi-status-page.ui:6 src/wifi-info.c:90
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+#: src/ui/wifi-status-page.ui:89
+#: plugins/wifi-hotspot-quick-setting/status-page.ui:85
+msgid "Wi-Fi Settings"
+msgstr "Wi-Fi iestatījumi"
+
+#: src/vpn-info.c:89
+msgid "VPN"
+msgstr "VPN"
+
+#. Translators: This is a time format for a date in
+#. long format
+#: src/wall-clock.c:248
+msgid "%A, %B %-e"
+msgstr "%A, %-e. %B"
+
+#: src/widget-box.c:54
+msgid "Plugin not found"
+msgstr "Spraudnis nav atrasts"
+
+#: src/widget-box.c:57
+#, c-format
+msgid "The plugin '%s' could not be loaded."
+msgstr "Neizdevās ielādēt spraudni „%s”."
+
+#: src/wifi-status-page.c:53
+msgid "No Wi-Fi Device Found"
+msgstr "Nav atrasta neviena Wi-Fi ierīce"
+
+#: src/wifi-status-page.c:57
+msgid "Wi-Fi Disabled"
+msgstr "Wi-Fi ir izslēgts"
+
+#: src/wifi-status-page.c:58
+msgid "Enable Wi-Fi"
+msgstr "Ieslēgt Wi-Fi"
+
+#: src/wifi-status-page.c:61
+msgid "Wi-Fi Hotspot Active"
+msgstr "Wi-Fi tīklājs ir aktīvs"
+
+#: src/wifi-status-page.c:62
+msgid "Turn Off"
+msgstr "Izslēgt"
+
+#: src/wifi-status-page.c:65
+msgid "No Wi-Fi Hotspots"
+msgstr "Nav Wi-Fi tīklu"
+
 #. Translators: Refers to the cellular wireless network
-#: src/wwaninfo.c:170
+#: src/wwan-info.c:210
 msgid "Cellular"
 msgstr "Mobilais tīkls"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+msgid "Open tray application list"
+msgstr "Atvērt paplātes lietotņu sarakstu"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+msgid "Show tray applications"
+msgstr "Rādīt paplātes lietotnes"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+msgid "Unknown application"
+msgstr "Nezināma lietotne"
+
+#. translators: Currently no running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:342
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "No Apps"
+msgstr "Nav lietotņu"
+
+#. translators: The number of running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:345
+#, c-format
+msgid "%u App"
+msgid_plural "%u Apps"
+msgstr[0] "%u lietotņu"
+msgstr[1] "%u lietotne"
+msgstr[2] "%u lietotnes"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+msgid "App Tray Quick Setting Preferences"
+msgstr "Lietotņu paplātes ātrā iestatījuma iestatījumi"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+msgid "Show in Quick Settings"
+msgstr "Rādīt ātrajos iestatījumos"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+msgid "_Tray Apps"
+msgstr "_Paplātes lietotnes"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+msgid "Apps that register a system tray icon"
+msgstr "Lietotnes, kas reģistrē sistēmas paplātes ikonu"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "_Fona lietotnes"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+msgid "Apps running without a visible window"
+msgstr "Lietotnes, kas darbojas bez redzama loga"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "Fona lietotnes"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "Nav fona lietotņu"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+msgid "Background Apps Settings"
+msgstr "Fona lietotņu iestatījumi"
+
+#. Translators: Phosh prevents the session from going idle because the
+#. caffeine quick setting is toggled
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
+msgid "Phosh on caffeine"
+msgstr "Phosh lieto kofeīnu"
+
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.c:305
+msgctxt "caffeine-disabled"
+msgid "Off"
+msgstr "Izslēgts"
+
+#: plugins/caffeine-quick-setting/caffeine-quick-setting.c:310
+msgctxt "caffeine-enabled"
+msgid "On"
+msgstr "Ieslēgts"
+
+#: plugins/caffeine-quick-setting/qs.ui:15
+msgid "Caffeine timers"
+msgstr "Kofeīna taimeri"
+
+#: plugins/caffeine-quick-setting/qs.ui:38
+msgid "No caffeine intervals"
+msgstr "Nav kofeīna intervālu"
+
+#: plugins/caffeine-quick-setting/qs.ui:55
+msgid "Caffeine Settings"
+msgstr "Kofeīna iestatījumi"
+
+#: plugins/caffeine-quick-setting/prefs/caffeine-quick-setting-prefs.c:388
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:197
+msgid "No timeout (∞)"
+msgstr "Bez noildzes (∞)"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:7
+msgid "Caffeine Quick Setting Preferences"
+msgstr "Kofeīna ātrā iestatījuma iestatījumi"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:11
+msgid "Caffeine Duration"
+msgstr "Kofeīna ilgums"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:15
+msgid "Manage Caffeine Duration"
+msgstr "Pārvaldīt kofeīna ilgumu"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:16
+msgid "Add or remove custom caffeine intervals"
+msgstr "Pievienot vai noņemt pielāgotus kofeīna intervālus"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:22
+msgid "Add interval"
+msgstr "Pievienot intervālu"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:68
+msgid "Caffeine Mode"
+msgstr "Kofeīna režīms"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:74
+msgid "Inhibit Suspend"
+msgstr "Neļaut iesnaudināt"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:75
+msgid "Don't suspend when caffeine is active"
+msgstr "Neiesnaudināt, kamēr kofeīns ir aktīvs"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:81
+msgid "Inhibit Idle"
+msgstr "Neļaut dīkstāvi"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:82
+msgid "Don't let system become idle when caffeine is active"
+msgstr "Neļaut sistēmai kļūt dīkai, kamēr kofeīns ir aktīvs"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:92
+msgid "Add New Interval"
+msgstr "Pievienot jaunu intervālu"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:109
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:220
+msgid "_Add"
+msgstr "_Pievienot"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:141
+msgid "Quickstart Intervals"
+msgstr "Ātrās palaišanas intervāli"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:153
+msgid "5 m"
+msgstr "5 min"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:164
+msgid "15 m"
+msgstr "15 min"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:175
+msgid "30 m"
+msgstr "30 min"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:186
+msgid "1 h"
+msgstr "1 h"
+
+#: plugins/caffeine-quick-setting/prefs/prefs.ui:214
+msgid "Choose Interval"
+msgstr "Izvēlieties intervālu"
+
+#. The a11y accessible name of a camera indicator icon
+#: plugins/camera-status-icon/si.ui:10
+msgid "Camera Indicator"
+msgstr "Kameras indikators"
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.c:34
+msgid "Default style"
+msgstr "Noklusējuma stils"
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.c:35
+msgid "Dark mode"
+msgstr "Tumšais režīms"
+
+#: plugins/dark-mode-quick-setting/dark-mode-quick-setting.c:36
+msgid "Light mode"
+msgstr "Gaišais režīms"
+
+#: plugins/emergency-info/emergency-info.ui:43
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:62
+msgid "Personal Information"
+msgstr "Personiskā informācija"
+
+#: plugins/emergency-info/emergency-info.ui:51
+msgid "Date of Birth"
+msgstr "Dzimšanas datums"
+
+#: plugins/emergency-info/emergency-info.ui:71
+msgid "Preferred Language"
+msgstr "Vēlamā valoda"
+
+#: plugins/emergency-info/emergency-info.ui:91
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:85
+msgid "Home Address"
+msgstr "Mājas adrese"
+
+#: plugins/emergency-info/emergency-info.ui:99
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:100
+msgid "Medical Information"
+msgstr "Medicīniskā informācija"
+
+#: plugins/emergency-info/emergency-info.ui:107
+msgid "Age"
+msgstr "Vecums"
+
+#: plugins/emergency-info/emergency-info.ui:127
+msgid "Blood Type"
+msgstr "Asinsgrupa"
+
+#: plugins/emergency-info/emergency-info.ui:147
+msgid "Height"
+msgstr "Augums"
+
+#: plugins/emergency-info/emergency-info.ui:167
+msgid "Weight"
+msgstr "Svars"
+
+#: plugins/emergency-info/emergency-info.ui:187
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:129
+msgid "Allergies"
+msgstr "Alerģijas"
+
+#: plugins/emergency-info/emergency-info.ui:195
+msgid "Medications & Conditions"
+msgstr "Zāles un slimības"
+
+#: plugins/emergency-info/emergency-info.ui:203
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:155
+msgid "Other Information"
+msgstr "Cita informācija"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:6
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:16
+msgid "Emergency Info Preferences"
+msgstr "Ārkārtas informācijas iestatījumi"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:36
+msgid "Done"
+msgstr "Gatavs"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:67
+msgid "_Owner Name"
+msgstr "Īpašnieka vā_rds"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:73
+msgid "_Date of Birth"
+msgstr "_Dzimšanas datums"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:79
+msgid "_Preferred Language"
+msgstr "Vēlamā va_loda"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:105
+msgid "_Age"
+msgstr "V_ecums"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:111
+msgid "_Blood Type"
+msgstr "_Asinsgrupa"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:117
+msgid "_Height"
+msgstr "A_ugums"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:123
+msgid "_Weight"
+msgstr "_Svars"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:142
+msgid "Medications and Conditions"
+msgstr "Zāles un slimības"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:179
+msgid "Add Contact"
+msgstr "Pievienot kontaktu"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:203
+msgid "Add New Contact"
+msgstr "Pievienot jaunu kontaktu"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:240
+msgid "_Contact Name"
+msgstr "_Kontakta vārds"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:246
+msgid "Relationship"
+msgstr "Attiecības"
+
+#: plugins/emergency-info/prefs/emergency-info-prefs.ui:252
+msgid "_Contact Number"
+msgstr "Kontakta _numurs"
+
+#: plugins/launcher-box/launcher-box.ui:18
+msgid "No launchers configured"
+msgstr "Nav konfigurēts neviens palaidējs"
+
+#: plugins/launcher-box/launcher-box.ui:33
+msgid "Launchers"
+msgstr "Palaidēji"
+
+#. Translators: Location precision level - country-wide
+#: plugins/location-quick-setting/accuracy-row.c:44
+msgid "Country"
+msgstr "Valsts"
+
+#. Translators: Location precision level - city-wide
+#: plugins/location-quick-setting/accuracy-row.c:47
+msgid "City"
+msgstr "Pilsēta"
+
+#. Translators: Location precision level - neighborhood
+#: plugins/location-quick-setting/accuracy-row.c:50
+msgid "Neighborhood"
+msgstr "Apkaime"
+
+#. Translators: Location precision level - street
+#: plugins/location-quick-setting/accuracy-row.c:53
+msgid "Street"
+msgstr "Iela"
+
+#. Translators: Location precision level - exact position
+#: plugins/location-quick-setting/accuracy-row.c:56
+msgid "Exact"
+msgstr "Precīzi"
+
+#: plugins/location-quick-setting/location-quick-setting.c:91
+msgid "Location On"
+msgstr "Vieta ieslēgta"
+
+#: plugins/location-quick-setting/location-quick-setting.c:91
+msgid "Location Off"
+msgstr "Vieta izslēgta"
+
+#: plugins/location-quick-setting/qs.ui:15
+msgid "Location Accuracy"
+msgstr "Atrašanās vietas precizitāte"
+
+#: plugins/location-quick-setting/qs.ui:62
+msgid "Location Disabled"
+msgstr "Atrašanās vieta ir izslēgta"
+
+#: plugins/location-quick-setting/qs.ui:72
+msgid "Enable Location"
+msgstr "Ieslēgt atrašanās vietu"
+
+#: plugins/location-quick-setting/qs.ui:87
+msgid "Location Settings"
+msgstr "Atrašanās vietas iestatījumi"
+
+#: plugins/media-players/media-players.ui:20
+msgid "No running media players"
+msgstr "Nedarbojas neviens multivides atskaņotājs"
+
+#: plugins/mobile-data-quick-setting/mobile-data-quick-setting.c:79
+msgid "Mobile Data On"
+msgstr "Mobilie dati ieslēgti"
+
+#: plugins/mobile-data-quick-setting/mobile-data-quick-setting.c:79
+msgid "Mobile Data Off"
+msgstr "Mobilie dati izslēgti"
+
+#: plugins/night-light-quick-setting/night-light-quick-setting.c:63
+msgid "Night Light On"
+msgstr "Nakts gaisma ieslēgta"
+
+#: plugins/night-light-quick-setting/night-light-quick-setting.c:63
+msgid "Night Light Off"
+msgstr "Nakts gaisma izslēgta"
+
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:73
+msgid "Pomodoro start"
+msgstr "Pomodoro sākums"
+
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:75
+#, c-format
+msgid "Focus on your task for %d minute"
+msgid_plural "Focus on your task for %d minutes"
+msgstr[0] "Koncentrējieties uz savu uzdevumu %d minūšu"
+msgstr[1] "Koncentrējieties uz savu uzdevumu %d minūti"
+msgstr[2] "Koncentrējieties uz savu uzdevumu %d minūtes"
+
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:81
+msgid "Take a break"
+msgstr "Paņemiet pauzi"
+
+#. Translators: Pomodoro is a technique, no need to translate it
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:84
+#, c-format
+msgid "You have %d minute until next Pomodoro"
+msgid_plural "You have %d minutes until next Pomodoro"
+msgstr[0] "Līdz nākamajam Pomodoro atlicis %d minūšu"
+msgstr[1] "Līdz nākamajam Pomodoro atlikusi %d minūte"
+msgstr[2] "Līdz nākamajam Pomodoro atlikušas %d minūtes"
+
+#. Translators: Pomodoro is a technique, no need to translate it
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:100
+msgid "Pomodoro Timer"
+msgstr "Pomodoro taimeris"
+
+#. Translators: Pomodoro is a technique, no need to translate it
+#: plugins/pomodoro-quick-setting/pomodoro-quick-setting.c:123
+#, c-format
+msgid "Pomodoro Off"
+msgstr "Pomodoro izslēgts"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:6
+msgid "Pomodoro Quick Setting Preferences"
+msgstr "Pomodoro ātrā iestatījuma iestatījumi"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:11
+msgid "Pomodoro Technique"
+msgstr "Pomodoro tehnika"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:14
+msgid "_Active Duration"
+msgstr "_Aktīvais ilgums"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:15
+msgid "Duration of the focus session"
+msgstr "Koncentrēšanās sesijas ilgums"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:29
+msgid "_Break Duration"
+msgstr "_Pauzes ilgums"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:30
+msgid "Duration of the break between sessions"
+msgstr "Pauzes ilgums starp sesijām"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:44
+msgid "_Start on unlock"
+msgstr "_Sākt pēc atslēgšanas"
+
+#: plugins/pomodoro-quick-setting/prefs/prefs.ui:45
+msgid "Whether to start the timer on screen unlock"
+msgstr "Vai palaist taimeri, atslēdzot ekrānu"
+
+#: plugins/ticket-box/ticket-box.ui:18
+msgid "No documents to display"
+msgstr "Nav attēlojamu dokumentu"
+
+#: plugins/ticket-box/ticket-box.ui:82
+msgid "Tickets"
+msgstr "Biļetes"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.c:94
+msgid "_Open"
+msgstr "_Atvērt"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.c:95
+msgid "Choose Folder"
+msgstr "Izvēlieties mapi"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:6
+msgid "Ticket Box Preferences"
+msgstr "Biļešu lodziņa iestatījumi"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:10
+msgid "Paths"
+msgstr "Ceļi"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:14
+msgid "Folder Settings"
+msgstr "Mapes iestatījumi"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:15
+msgid "Where Phosh looks for your tickets"
+msgstr "Kur Phosh meklē jūsu biļetes"
+
+#: plugins/ticket-box/prefs/ticket-box-prefs.ui:18
+msgid "Ticket Folder"
+msgstr "Biļešu mape"
+
+#: plugins/upcoming-events/event-list.c:142
+msgid "Today"
+msgstr "Šodien"
+
+#: plugins/upcoming-events/event-list.c:144
+msgid "Tomorrow"
+msgstr "Rīt"
+
+#. Translators: The current date and weekday for display in a calendar entry
+#: plugins/upcoming-events/event-list.c:151
+#, c-format
+msgid "%x %a"
+msgstr "%x %a"
+
+#: plugins/upcoming-events/event-list.ui:26
+msgid "No events"
+msgstr "Nav notikumu"
+
+#. Translators: This is the time format used in 24-hour mode.
+#: plugins/upcoming-events/upcoming-event.c:56
+msgid "%R"
+msgstr "%H.%M"
+
+#. Translators: This is the time format used in 12-hour mode.
+#: plugins/upcoming-events/upcoming-event.c:59
+msgid "%l:%M %p"
+msgstr "%l.%M %p"
+
+#. Translators: An all day event
+#: plugins/upcoming-events/upcoming-event.c:122
+#: plugins/upcoming-events/upcoming-event.c:159
+msgid "All day"
+msgstr "Visu dienu"
+
+#. Translators: When the event ends: Ends\r16:00
+#: plugins/upcoming-events/upcoming-event.c:148
+msgid "Ends"
+msgstr "Beidzas"
+
+#: plugins/upcoming-events/upcoming-event.c:400
+msgid "Untitled event"
+msgstr "Notikums bez nosaukuma"
+
+#: plugins/upcoming-events/upcoming-events.c:408
+#, c-format
+msgid "No events for the next %d day"
+msgid_plural "No events for the next %d days"
+msgstr[0] "Nākamajās %d dienās nav notikumu"
+msgstr[1] "Nākamajā %d dienā nav notikumu"
+msgstr[2] "Nākamajās %d dienās nav notikumu"
+
+#: plugins/upcoming-events/upcoming-events.ui:28
+msgid "No upcoming events"
+msgstr "Nav gaidāmu notikumu"
+
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:6
+msgid "Upcoming Events Preferences"
+msgstr "Gaidāmo notikumu iestatījumi"
+
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:10
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:17
+msgid "Days"
+msgstr "Dienas"
+
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:13
+msgid "Date Range"
+msgstr "Datumu diapazons"
+
+#: plugins/upcoming-events/prefs/upcoming-events-prefs.ui:14
+msgid "Number of days to show events for"
+msgstr "Dienu skaits, par kurām rādīt notikumus"
+
+#: plugins/scaling-quick-setting/qs.ui:14
+msgid "Monitor scales"
+msgstr "Monitora mērogi"
+
+#: plugins/scaling-quick-setting/qs.ui:36
+msgid "Display Settings"
+msgstr "Displeja iestatījumi"
+
+#. Translators: This is scale factor of a monitor in percent
+#: plugins/scaling-quick-setting/scale-row.c:48
+#: plugins/scaling-quick-setting/scaling-quick-setting.c:91
+#, c-format
+msgid "%d%%"
+msgstr "%d%%"
+
+#: plugins/screenshot-quick-setting/qs.ui:18
+msgid "Screenshot Settings"
+msgstr "Ekrānattēlu iestatījumi"
+
+#: plugins/screenshot-quick-setting/qs.ui:33
+msgid "Full screen"
+msgstr "Viss ekrāns"
+
+#: plugins/screenshot-quick-setting/qs.ui:42
+msgid "Area selection"
+msgstr "Apgabala atlase"
+
+#: plugins/screenshot-quick-setting/qs.ui:55
+msgid "Immediate"
+msgstr "Tūlīt"
+
+#: plugins/screenshot-quick-setting/qs.ui:63
+msgid "1 second"
+msgstr "1 sekunde"
+
+#: plugins/screenshot-quick-setting/qs.ui:71
+msgid "3 seconds"
+msgstr "3 sekundes"
+
+#: plugins/screenshot-quick-setting/qs.ui:79
+msgid "10 seconds"
+msgstr "10 sekundes"
+
+#: plugins/screenshot-quick-setting/qs.ui:105
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.desktop.in.in:6
+msgid "Take a screenshot"
+msgstr "Uzņemt ekrānattēlu"
+
+#. Translators: Label for taking a full-screen screenshot immediately.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:205
+msgid "Screenshot now"
+msgstr "Uzņemt ekrānattēlu tūlīt"
+
+#. Translators: Label for taking a screenshot of a selected area immediately.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:207
+msgid "Screenshot area now"
+msgstr "Uzņemt apgabalu tūlīt"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:210
+msgid "Screenshot in 1s"
+msgstr "Uzņemt ekrānattēlu pēc 1 s"
+
+#. Translators: Label for taking a screenshot of a selected area after a
+#. delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:212
+msgid "Screenshot area in 1s"
+msgstr "Uzņemt apgabalu pēc 1 s"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:215
+msgid "Screenshot in 3s"
+msgstr "Uzņemt ekrānattēlu pēc 3 s"
+
+#. Translators: Label for taking a screenshot of a selected area after a
+#. delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:217
+msgid "Screenshot area in 3s"
+msgstr "Uzņemt apgabalu pēc 3 s"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:220
+msgid "Screenshot in 10s"
+msgstr "Uzņemt ekrānattēlu pēc 10 s"
+
+#. Translators: Label for taking a screenshot of a selected area after a
+#. delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:222
+msgid "Screenshot area in 10s"
+msgstr "Uzņemt apgabalu pēc 10 s"
+
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:230
+msgid "Screenshot area"
+msgstr "Ekrānattēla apgabals"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:45
+msgid "SSH Unavailable"
+msgstr "SSH nav pieejams"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:49
+msgid "SSH On"
+msgstr "SSH ieslēgts"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:49
+msgid "SSH Off"
+msgstr "SSH izslēgts"
+
+#: plugins/syncthing-quick-setting/qs.ui:12
+#: plugins/syncthing-quick-setting/qs.ui:16
+msgid "Syncthing"
+msgstr "Syncthing"
+
+#: plugins/syncthing-quick-setting/qs.ui:31
+msgid "No folders"
+msgstr "Nav mapju"
+
+#: plugins/syncthing-quick-setting/qs.ui:46
+msgid "Syncthing is disabled"
+msgstr "Syncthing ir atspējots"
+
+#: plugins/syncthing-quick-setting/qs.ui:57
+msgid "Enable"
+msgstr "Iespējot"
+
+#: plugins/syncthing-quick-setting/qs.ui:69
+msgid "Open Syncthing GUI"
+msgstr "Atvērt Syncthing grafisko saskarni"
+
+#: plugins/syncthing-quick-setting/syncthing-quick-setting.c:162
+#: plugins/syncthing-quick-setting/syncthing-quick-setting.c:196
+msgid "Unable to connect to Syncbus"
+msgstr "Neizdevās savienoties ar Syncbus"
+
+#: plugins/wifi-hotspot-quick-setting/status-page.ui:6
+msgid "Wi-Fi Hotspot"
+msgstr "Wi-Fi tīklājs"
+
+#: plugins/wifi-hotspot-quick-setting/status-page.ui:71
+msgid "Turn On"
+msgstr "Ieslēgt"
+
+#: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.c:80
+msgid "Hotspot On"
+msgstr "Tīklājs ieslēgts"
+
+#: plugins/wifi-hotspot-quick-setting/wifi-hotspot-quick-setting.c:82
+msgid "Hotspot Off"
+msgstr "Tīklājs izslēgts"
