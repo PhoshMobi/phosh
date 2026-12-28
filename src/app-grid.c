@@ -25,7 +25,7 @@
 
 #define ACTIVE_SEARCH_CLASS "search-active"
 
-#define SEARCH_DEBOUNCE 350
+#define SEARCH_DEBOUNCE 150
 #define DEFAULT_GTK_DEBOUNCE 150
 
 enum {

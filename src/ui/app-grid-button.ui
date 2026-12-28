@@ -21,9 +21,6 @@
     <property name="widget">PhoshAppGridButton</property>
     <signal name="pressed" handler="on_right_pressed" swapped="true"/>
   </object>
-  <object class="GtkPopover" id="popover">
-    <property name="relative-to">PhoshAppGridButton</property>
-  </object>
   <menu id="menu">
     <section id="actions"/>
     <section>

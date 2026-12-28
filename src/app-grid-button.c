@@ -200,6 +200,9 @@ context_menu (GtkWidget *widget,
   g_menu_remove_all (priv->folders);
   if (!priv->is_favorite && priv->folder_info == NULL)
     populate_folders_menu (self);
+
+  if (!priv->popover)
+    priv->popover = gtk_popover_new_from_model (widget, G_MENU_MODEL (priv->menu));
   gtk_popover_popup (GTK_POPOVER (priv->popover));
 }
 
@@ -433,7 +436,6 @@ phosh_app_grid_button_class_init (PhoshAppGridButtonClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/mobi/phosh/ui/app-grid-button.ui");
 
   gtk_widget_class_bind_template_child_private (widget_class, PhoshAppGridButton, icon);
-  gtk_widget_class_bind_template_child_private (widget_class, PhoshAppGridButton, popover);
 
   gtk_widget_class_bind_template_child_private (widget_class, PhoshAppGridButton, long_gesture);
   gtk_widget_class_bind_template_child_private (widget_class, PhoshAppGridButton, right_gesture);
@@ -825,10 +827,6 @@ phosh_app_grid_button_init (PhoshAppGridButton *self)
   g_type_ensure (PHOSH_TYPE_FADING_LABEL);
 
   gtk_widget_init_template (GTK_WIDGET (self));
-
-  gtk_popover_bind_model (GTK_POPOVER (priv->popover),
-                          G_MENU_MODEL (priv->menu),
-                          NULL);
 
   g_signal_connect_object (gtk_icon_theme_get_default (),
                            "changed",
