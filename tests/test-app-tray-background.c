@@ -149,7 +149,6 @@ test_background (void)
   wait_for_n_items (items, 2);
   app = g_list_model_get_item (items, 0);
   g_assert_cmpstr (phosh_app_tray_background_app_get_app_id (app), ==, "org.example.A");
-  g_assert_cmpstr (phosh_app_tray_background_app_get_instance (app), ==, "1");
   g_assert_cmpstr (phosh_app_tray_background_app_get_message (app), ==, "Syncing");
   g_clear_object (&app);
   app = g_list_model_get_item (items, 1);
@@ -175,6 +174,20 @@ test_background (void)
   wait_for_message (items, 0, "Done");
   g_assert_cmpuint (changes, >, 0);
   g_assert_cmpuint (g_list_model_get_n_items (items), ==, 2);
+
+  /* Multiple instances of an app are a single entry */
+  changes = 0;
+  g_variant_unref (apps);
+  apps = g_variant_ref_sink (g_variant_new_parsed (
+    "[{'app_id': <'org.example.A'>, 'instance': <'5'>},"
+    " {'app_id': <'org.example.B'>, 'instance': <'2'>},"
+    " {'app_id': <'org.example.A'>, 'instance': <'1'>, 'message': <'Done'>},"
+    " {'app_id': <'org.example.A'>, 'instance': <'6'>}]"));
+  emit_properties_changed (service, apps, FALSE);
+  spin (200);
+  g_assert_cmpuint (g_list_model_get_n_items (items), ==, 2);
+  wait_for_message (items, 0, "Done");
+  g_assert_cmpuint (changes, ==, 0);
 
   /* The portal only invalidates the property */
   g_variant_unref (apps);

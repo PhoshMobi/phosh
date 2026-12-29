@@ -21,7 +21,6 @@ struct _PhoshAppTrayBackgroundApp {
   GObject parent;
 
   char   *app_id;
-  char   *instance;
   char   *message;
 };
 
@@ -34,7 +33,6 @@ phosh_app_tray_background_app_finalize (GObject *object)
   PhoshAppTrayBackgroundApp *self = PHOSH_APP_TRAY_BACKGROUND_APP (object);
 
   g_clear_pointer (&self->app_id, g_free);
-  g_clear_pointer (&self->instance, g_free);
   g_clear_pointer (&self->message, g_free);
 
   G_OBJECT_CLASS (phosh_app_tray_background_app_parent_class)->finalize (object);
@@ -57,12 +55,11 @@ phosh_app_tray_background_app_init (PhoshAppTrayBackgroundApp *self)
 
 
 static PhoshAppTrayBackgroundApp *
-phosh_app_tray_background_app_new (const char *app_id, const char *instance, const char *message)
+phosh_app_tray_background_app_new (const char *app_id, const char *message)
 {
   PhoshAppTrayBackgroundApp *self = g_object_new (PHOSH_TYPE_APP_TRAY_BACKGROUND_APP, NULL);
 
   self->app_id = g_strdup (app_id);
-  self->instance = g_strdup (instance);
   self->message = g_strdup (message);
 
   return self;
@@ -75,15 +72,6 @@ phosh_app_tray_background_app_get_app_id (PhoshAppTrayBackgroundApp *app)
   g_return_val_if_fail (PHOSH_IS_APP_TRAY_BACKGROUND_APP (app), NULL);
 
   return app->app_id;
-}
-
-
-const char *
-phosh_app_tray_background_app_get_instance (PhoshAppTrayBackgroundApp *app)
-{
-  g_return_val_if_fail (PHOSH_IS_APP_TRAY_BACKGROUND_APP (app), NULL);
-
-  return app->instance;
 }
 
 
@@ -134,6 +122,20 @@ struct _PhoshAppTrayBackground {
 G_DEFINE_TYPE (PhoshAppTrayBackground, phosh_app_tray_background, G_TYPE_OBJECT)
 
 
+static PhoshAppTrayBackgroundApp *
+find_app (GPtrArray *apps, const char *app_id)
+{
+  for (guint i = 0; i < apps->len; i++) {
+    PhoshAppTrayBackgroundApp *app = g_ptr_array_index (apps, i);
+
+    if (g_str_equal (app->app_id, app_id))
+      return app;
+  }
+
+  return NULL;
+}
+
+
 /* Returns: (transfer full): The apps as #PhoshAppTrayBackgroundApp */
 static GPtrArray *
 parse_apps (GVariant *variant)
@@ -150,6 +152,7 @@ parse_apps (GVariant *variant)
     const char *app_id = NULL;
     const char *instance = NULL;
     const char *message = "";
+    PhoshAppTrayBackgroundApp *app;
 
     g_variant_lookup (entry, "app_id", "&s", &app_id);
     g_variant_lookup (entry, "instance", "&s", &instance);
@@ -160,7 +163,12 @@ parse_apps (GVariant *variant)
         gm_str_is_null_or_empty (instance))
       continue;
 
-    g_ptr_array_add (apps, phosh_app_tray_background_app_new (app_id, instance, message));
+    /* Dedup apps as we ever only activate by app-id anyway */
+    app = find_app (apps, app_id);
+    if (app == NULL)
+      g_ptr_array_add (apps, phosh_app_tray_background_app_new (app_id, message));
+    else if (gm_str_is_null_or_empty (app->message))
+      g_set_str (&app->message, message);
   }
 
   return apps;
@@ -178,7 +186,6 @@ apps_equal (GListModel *old, GPtrArray *new)
     PhoshAppTrayBackgroundApp *b = g_ptr_array_index (new, i);
 
     if (g_strcmp0 (a->app_id, b->app_id) != 0 ||
-        g_strcmp0 (a->instance, b->instance) != 0 ||
         g_strcmp0 (a->message, b->message) != 0)
       return FALSE;
   }

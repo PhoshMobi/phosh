@@ -25,7 +25,6 @@ PhoshAppTrayBackground *phosh_app_tray_background_new (void);
 GListModel             *phosh_app_tray_background_get_apps (PhoshAppTrayBackground *self);
 
 const char             *phosh_app_tray_background_app_get_app_id (PhoshAppTrayBackgroundApp *app);
-const char             *phosh_app_tray_background_app_get_instance (PhoshAppTrayBackgroundApp *app);
 /* Status set by the app via the Background portal, empty if there is none */
 const char             *phosh_app_tray_background_app_get_message (PhoshAppTrayBackgroundApp *app);
 GDesktopAppInfo        *phosh_app_tray_background_app_dup_app_info (PhoshAppTrayBackgroundApp *app);
