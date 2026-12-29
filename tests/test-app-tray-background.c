@@ -149,7 +149,6 @@ test_background (void)
   wait_for_n_items (items, 2);
   app = g_list_model_get_item (items, 0);
   g_assert_cmpstr (phosh_app_tray_background_app_get_app_id (app), ==, "org.example.A");
-  g_assert_cmpstr (phosh_app_tray_background_app_get_instance (app), ==, "1");
   g_assert_cmpstr (phosh_app_tray_background_app_get_message (app), ==, "Syncing");
   g_clear_object (&app);
   app = g_list_model_get_item (items, 1);

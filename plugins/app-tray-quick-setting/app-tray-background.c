@@ -21,7 +21,6 @@ struct _PhoshAppTrayBackgroundApp {
   GObject parent;
 
   char   *app_id;
-  char   *instance;
   char   *message;
 };
 
@@ -34,7 +33,6 @@ phosh_app_tray_background_app_finalize (GObject *object)
   PhoshAppTrayBackgroundApp *self = PHOSH_APP_TRAY_BACKGROUND_APP (object);
 
   g_clear_pointer (&self->app_id, g_free);
-  g_clear_pointer (&self->instance, g_free);
   g_clear_pointer (&self->message, g_free);
 
   G_OBJECT_CLASS (phosh_app_tray_background_app_parent_class)->finalize (object);
@@ -57,12 +55,11 @@ phosh_app_tray_background_app_init (PhoshAppTrayBackgroundApp *self)
 
 
 static PhoshAppTrayBackgroundApp *
-phosh_app_tray_background_app_new (const char *app_id, const char *instance, const char *message)
+phosh_app_tray_background_app_new (const char *app_id, const char *message)
 {
   PhoshAppTrayBackgroundApp *self = g_object_new (PHOSH_TYPE_APP_TRAY_BACKGROUND_APP, NULL);
 
   self->app_id = g_strdup (app_id);
-  self->instance = g_strdup (instance);
   self->message = g_strdup (message);
 
   return self;
@@ -75,15 +72,6 @@ phosh_app_tray_background_app_get_app_id (PhoshAppTrayBackgroundApp *app)
   g_return_val_if_fail (PHOSH_IS_APP_TRAY_BACKGROUND_APP (app), NULL);
 
   return app->app_id;
-}
-
-
-const char *
-phosh_app_tray_background_app_get_instance (PhoshAppTrayBackgroundApp *app)
-{
-  g_return_val_if_fail (PHOSH_IS_APP_TRAY_BACKGROUND_APP (app), NULL);
-
-  return app->instance;
 }
 
 
@@ -178,7 +166,6 @@ apps_equal (GListModel *old, GPtrArray *new)
     PhoshAppTrayBackgroundApp *b = g_ptr_array_index (new, i);
 
     if (g_strcmp0 (a->app_id, b->app_id) != 0 ||
-        g_strcmp0 (a->instance, b->instance) != 0 ||
         g_strcmp0 (a->message, b->message) != 0)
       return FALSE;
   }
