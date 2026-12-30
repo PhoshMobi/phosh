@@ -77,7 +77,7 @@ static void
 on_area_selected (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   PhoshScreenshotManager *manager = PHOSH_SCREENSHOT_MANAGER (source_object);
-  PhoshScreenshotQuickSetting *self = PHOSH_SCREENSHOT_QUICK_SETTING (user_data);
+  PhoshScreenshotQuickSetting *self;
   g_autofree GdkRectangle *area = NULL;
   g_autoptr (GError) err = NULL;
 
@@ -91,6 +91,7 @@ on_area_selected (GObject *source_object, GAsyncResult *res, gpointer user_data)
   else
     phosh_screenshot_manager_take_screenshot (manager, area, NULL, TRUE, FALSE);
 
+  self = PHOSH_SCREENSHOT_QUICK_SETTING (user_data);
   self->area_select_pending = FALSE;
   update_capture_button (self);
 }

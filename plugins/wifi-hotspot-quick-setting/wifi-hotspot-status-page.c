@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 Phosh.mobi e.V.
+ * Copyright (C) 2025-2026 Phosh.mobi e.V.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -8,14 +8,12 @@
 
 #include "plugin-shell.h"
 #include "status-page-placeholder.h"
+#include "util.h"
 #include "wifi-hotspot-status-page.h"
 
 #include <qrcodegen.h>
 
 #define QR_CODE_SIZE 128
-
-G_DEFINE_AUTOPTR_CLEANUP_FUNC (cairo_t, cairo_destroy)
-G_DEFINE_AUTOPTR_CLEANUP_FUNC (cairo_surface_t, cairo_surface_destroy)
 
 /**
  * PhoshWifiHotspotStatusPage:
@@ -259,6 +257,9 @@ on_secrets_ready (GObject *object, GAsyncResult *result, gpointer data)
 
   variant = nm_remote_connection_get_secrets_finish (NM_REMOTE_CONNECTION (conn), result, &error);
   if (variant == NULL) {
+    if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+      return;
+
     g_warning ("Unable to fetch secrets: %s", error->message);
     gtk_image_set_from_icon_name (self->image, "face-sad-symbolic", -1);
     gtk_entry_set_text (self->entry, "");

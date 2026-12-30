@@ -185,7 +185,7 @@ remove_from_known_players (PhoshMprisManager *self, const char *name)
 static void
 on_attach_player_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshMprisManager *self = PHOSH_MPRIS_MANAGER (user_data);
+  PhoshMprisManager *self;
   g_autoptr (PhoshDBusMediaPlayer2Player) player = NULL;
   g_autoptr (GError) err = NULL;
 
@@ -194,11 +194,13 @@ on_attach_player_ready (GObject *source_object, GAsyncResult *res, gpointer user
     if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
       return;
 
+    self = PHOSH_MPRIS_MANAGER (user_data);
     phosh_async_error_warn (err, "Failed to get player");
     phosh_mpris_manager_set_player (self, NULL);
     return;
   }
 
+  self = PHOSH_MPRIS_MANAGER (user_data);
   g_return_if_fail (PHOSH_IS_MPRIS_MANAGER (self));
 
   add_to_known_players (self, player);
@@ -209,7 +211,7 @@ on_attach_player_ready (GObject *source_object, GAsyncResult *res, gpointer user
 static void
 on_attach_mpris_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshMprisManager *self = PHOSH_MPRIS_MANAGER (user_data);
+  PhoshMprisManager *self;
   PhoshDBusMediaPlayer2 *mpris;
   g_autoptr (GError) err = NULL;
   gboolean can_raise;
@@ -221,6 +223,7 @@ on_attach_mpris_ready (GObject *source_object, GAsyncResult *res, gpointer user_
     return;
   }
 
+  self = PHOSH_MPRIS_MANAGER (user_data);
   g_return_if_fail (PHOSH_IS_MPRIS_MANAGER (self));
   self->mpris = g_steal_pointer (&mpris);
 
@@ -277,7 +280,7 @@ is_valid_player (const char *bus_name)
 static void
 find_player_done (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshMprisManager *self = PHOSH_MPRIS_MANAGER (user_data);
+  PhoshMprisManager *self;
   g_autoptr (GVariant) result = NULL;
   g_autoptr (GVariant) names = NULL;
   g_autoptr (GError) err = NULL;
@@ -290,11 +293,13 @@ find_player_done (GObject *source_object, GAsyncResult *res, gpointer user_data)
     if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
       return;
 
+    self = PHOSH_MPRIS_MANAGER (user_data);
     phosh_async_error_warn (err, "Failed to list bus names to find mpris player");
 
     phosh_mpris_manager_set_player (self, NULL);
     return;
   }
+  self = PHOSH_MPRIS_MANAGER (user_data);
   g_return_if_fail (PHOSH_IS_MPRIS_MANAGER (self));
   g_return_if_fail (G_IS_DBUS_CONNECTION (self->session_bus));
 
@@ -367,7 +372,7 @@ on_dbus_name_owner_changed (PhoshMprisManager *self,
 static void
 on_bus_get_finished (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshMprisManager *self = PHOSH_MPRIS_MANAGER (user_data);
+  PhoshMprisManager *self;
   g_autoptr (GError) err = NULL;
   GDBusConnection *session_bus;
   PhoshDBusNameWatcher *watcher;
@@ -378,6 +383,7 @@ on_bus_get_finished (GObject *source_object, GAsyncResult *res, gpointer user_da
     return;
   }
 
+  self = PHOSH_MPRIS_MANAGER (user_data);
   g_return_if_fail (PHOSH_IS_MPRIS_MANAGER (self));
   self->session_bus = session_bus;
   /* Listen for name owner changes to detect new mpris players */

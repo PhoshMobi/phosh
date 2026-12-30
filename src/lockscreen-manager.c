@@ -81,7 +81,7 @@ G_DEFINE_TYPE (PhoshLockscreenManager, phosh_lockscreen_manager, G_TYPE_OBJECT)
 static void
 on_background_cache_fetch_ready (GObject *source_object, GAsyncResult *res, gpointer data)
 {
-  PhoshLockscreenManager *self = PHOSH_LOCKSCREEN_MANAGER (data);
+  PhoshLockscreenManager *self;
   PhoshBackgroundCache *cache = PHOSH_BACKGROUND_CACHE (source_object);
   g_autoptr (PhoshBackgroundImage) image = NULL;
   g_autoptr (GError) err = NULL;
@@ -92,6 +92,7 @@ on_background_cache_fetch_ready (GObject *source_object, GAsyncResult *res, gpoi
     return;
   }
 
+  self = PHOSH_LOCKSCREEN_MANAGER (data);
   g_assert (PHOSH_IS_LOCKSCREEN_MANAGER (self));
   g_assert (PHOSH_IS_BACKGROUND_CACHE (cache));
 

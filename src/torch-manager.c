@@ -15,6 +15,7 @@
 
 #include "torch-manager.h"
 #include "udev-manager.h"
+#include "util.h"
 #include "dbus/login1-session-dbus.h"
 
 #include <math.h>
@@ -93,17 +94,17 @@ static void
 on_brightness_set (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   PhoshDBusLoginSession *proxy = PHOSH_DBUS_LOGIN_SESSION (source_object);
-  PhoshTorchManager *self = PHOSH_TORCH_MANAGER (user_data);
+  PhoshTorchManager *self;
   g_autoptr (GError) err = NULL;
 
-  g_return_if_fail (PHOSH_IS_TORCH_MANAGER (self));
   g_return_if_fail (PHOSH_DBUS_IS_LOGIN_SESSION (proxy));
 
   if (!phosh_dbus_login_session_call_set_brightness_finish (proxy, res, &err)) {
-    g_warning ("Failed to set torch brightness: %s", err->message);
+    phosh_async_error_warn (err, "Failed to set torch brightness");
     return;
   }
 
+  self = PHOSH_TORCH_MANAGER (user_data);
   apply_brightness (self);
 }
 
@@ -122,7 +123,7 @@ set_brightness (PhoshTorchManager *self, int brightness)
                                                 TORCH_SUBSYSTEM,
                                                 g_udev_device_get_name (self->udev_device),
                                                 (guint) brightness,
-                                                NULL,
+                                                self->cancel,
                                                 on_brightness_set,
                                                 self);
 }
@@ -317,6 +318,7 @@ phosh_torch_manager_class_init (PhoshTorchManagerClass *klass)
 static void
 phosh_torch_manager_init (PhoshTorchManager *self)
 {
+  self->cancel = g_cancellable_new ();
   self->icon_name = TORCH_DISABLED_ICON;
   self->max_brightness = 1;
 }

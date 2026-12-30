@@ -39,25 +39,27 @@ enum {
 };
 
 typedef struct _PhoshWWanOfono {
-  PhoshWWanManager                   parent;
+  PhoshWWanManager          parent;
 
   PhoshDBusOfonoNetworkRegistration *proxy_netreg;
-  PhoshDBusOfonoSimManager          *proxy_sim;
-  PhoshDBusOfonoManager             *proxy_manager;
+  PhoshDBusOfonoSimManager *proxy_sim;
+  PhoshDBusOfonoManager    *proxy_manager;
 
   /* Signals we connect to */
-  gulong                             manager_object_added_signal_id;
-  gulong                             manager_object_removed_signal_id;
-  gulong                             proxy_netreg_props_signal_id;
-  gulong                             proxy_sim_props_signal_id;
+  gulong        manager_object_added_signal_id;
+  gulong        manager_object_removed_signal_id;
+  gulong        proxy_netreg_props_signal_id;
+  gulong        proxy_sim_props_signal_id;
 
-  char                              *object_path;
-  guint                              signal_quality;
-  const char                        *access_tec;
-  gboolean                           locked;
-  gboolean                           sim;
-  gboolean                           present;
-  char                              *operator;
+  char         *object_path;
+  guint         signal_quality;
+  const char   *access_tec;
+  gboolean      locked;
+  gboolean      sim;
+  gboolean      present;
+  char         *operator;
+
+  GCancellable *cancel;
 } PhoshWWanOfono;
 
 
@@ -487,22 +489,21 @@ on_modem_removed (PhoshWWanOfono        *self,
 static void
 on_get_modems_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshWWanOfono *self = PHOSH_WWAN_OFONO (user_data);
+  PhoshWWanOfono *self;
+  PhoshDBusOfonoManager *proxy = PHOSH_DBUS_OFONO_MANAGER (source_object);
   g_autoptr (GError) err = NULL;
   g_autoptr (GVariant) modems = NULL;
   GVariantIter i;
   const char *modem_object_path = NULL;
   gboolean success;
 
-  success = phosh_dbus_ofono_manager_call_get_modems_finish (self->proxy_manager,
-                                                             &modems,
-                                                             res,
-                                                             &err);
+  success = phosh_dbus_ofono_manager_call_get_modems_finish (proxy, &modems, res, &err);
   if (!success) {
-    g_warning ("GetModems call failed: %s", err->message);
+    phosh_async_error_warn (err, "GetModems call failed");
     return;
   }
 
+  self = PHOSH_WWAN_OFONO (user_data);
   g_variant_iter_init (&i, modems);
   if (g_variant_iter_next (&i, "(&oa{sv})", &modem_object_path, NULL)) {
     /* Look at the first modem */
@@ -517,18 +518,19 @@ on_get_modems_ready (GObject *source_object, GAsyncResult *res, gpointer user_da
 static void
 on_ofono_manager_created (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshWWanOfono *self = PHOSH_WWAN_OFONO (user_data);
+  PhoshWWanOfono *self;
+  PhoshDBusOfonoManager *proxy_manager;
   g_autoptr (GError) err = NULL;
 
   g_debug ("manager created for %p", source_object);
-  self->proxy_manager = phosh_dbus_ofono_manager_proxy_new_for_bus_finish (
-    res,
-    &err);
-
-  if (!self->proxy_manager) {
-    g_warning ("Failed to connect to ofono: %s", err->message);
+  proxy_manager = phosh_dbus_ofono_manager_proxy_new_for_bus_finish (res, &err);
+  if (!proxy_manager) {
+    phosh_async_error_warn (err, "Failed to connect to ofono");
     return;
   }
+
+  self = PHOSH_WWAN_OFONO (user_data);
+  self->proxy_manager = proxy_manager;
 
   self->manager_object_added_signal_id = g_signal_connect_swapped (self->proxy_manager,
                                                                    "modem-added",
@@ -542,7 +544,7 @@ on_ofono_manager_created (GObject *source_object, GAsyncResult *res, gpointer us
 
   phosh_dbus_ofono_manager_call_get_modems (
     self->proxy_manager,
-    NULL,
+    self->cancel,
     on_get_modems_ready,
     self);
 }
@@ -559,7 +561,7 @@ phosh_wwan_ofono_constructed (GObject *object)
                                               G_DBUS_PROXY_FLAGS_NONE,
                                               BUS_NAME,
                                               OBJECT_PATH,
-                                              NULL,
+                                              self->cancel,
                                               on_ofono_manager_created,
                                               self);
 }
@@ -570,6 +572,9 @@ phosh_wwan_ofono_dispose (GObject *object)
 {
   PhoshWWanOfono *self = PHOSH_WWAN_OFONO (object);
   GObjectClass *parent_class = G_OBJECT_CLASS (phosh_wwan_ofono_parent_class);
+
+  g_cancellable_cancel (self->cancel);
+  g_clear_object (&self->cancel);
 
   phosh_wwan_ofono_destroy_modem (self);
   if (self->proxy_manager) {
@@ -723,6 +728,7 @@ phosh_wwan_ofono_interface_init (PhoshWWanInterface *iface)
 static void
 phosh_wwan_ofono_init (PhoshWWanOfono *self)
 {
+  self->cancel = g_cancellable_new ();
 }
 
 

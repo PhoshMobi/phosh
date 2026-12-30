@@ -49,10 +49,9 @@ G_DEFINE_TYPE (PhoshSyncthingQuickSetting, phosh_syncthing_quick_setting, PHOSH_
 static void
 on_start_ready (GObject *source, GAsyncResult *result, gpointer data)
 {
-  PhoshSyncthingQuickSetting *self = data;
   g_autoptr (GError) err = NULL;
 
-  if (!syncbus_impl_manager_call_start_finish (self->manager, result, &err)) {
+  if (!syncbus_impl_manager_call_start_finish (SYNCBUS_IMPL_MANAGER (source), result, &err)) {
     if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
       g_critical ("Unable to start Syncthing: %s", err->message);
   }
@@ -62,10 +61,9 @@ on_start_ready (GObject *source, GAsyncResult *result, gpointer data)
 static void
 on_stop_ready (GObject *source, GAsyncResult *result, gpointer data)
 {
-  PhoshSyncthingQuickSetting *self = data;
   g_autoptr (GError) err = NULL;
 
-  if (!syncbus_impl_manager_call_stop_finish (self->manager, result, &err)) {
+  if (!syncbus_impl_manager_call_stop_finish (SYNCBUS_IMPL_MANAGER (source), result, &err)) {
     if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
       g_critical ("Unable to stop Syncthing: %s", err->message);
   }
@@ -150,21 +148,25 @@ on_object_removed (PhoshSyncthingQuickSetting *self, GDBusObject *object)
 static void
 on_object_manager_ready (GObject *source, GAsyncResult *result, gpointer data)
 {
-  PhoshSyncthingQuickSetting *self = data;
+  PhoshSyncthingQuickSetting *self;
+  GDBusObjectManager *object_manager;
   g_autoptr (GError) err = NULL;
   g_autolist (GDBusObject) objects = NULL;
 
-  self->object_manager = g_dbus_object_manager_client_new_for_bus_finish (result, &err);
-  if (!self->object_manager) {
-    if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  object_manager = g_dbus_object_manager_client_new_for_bus_finish (result, &err);
+  if (!object_manager) {
+    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
       return;
 
+    self = PHOSH_SYNCTHING_QUICK_SETTING (data);
     phosh_status_page_placeholder_set_title (self->placeholder, _("Unable to connect to Syncbus"));
     gtk_widget_set_visible (GTK_WIDGET (self->placeholder_btn), FALSE);
     g_critical ("Unable to connect to Syncbus DBus server: %s", err->message);
     return;
   }
 
+  self = PHOSH_SYNCTHING_QUICK_SETTING (data);
+  self->object_manager = object_manager;
   objects = g_dbus_object_manager_get_objects (self->object_manager);
   for (GList *head = objects; head != NULL; head = head->next) {
     GDBusObject *object = head->data;
@@ -185,20 +187,24 @@ on_object_manager_ready (GObject *source, GAsyncResult *result, gpointer data)
 static void
 on_manager_ready (GObject *source, GAsyncResult *result, gpointer data)
 {
-  PhoshSyncthingQuickSetting *self = data;
+  PhoshSyncthingQuickSetting *self;
+  SyncbusImplManager *manager;
   g_autoptr (GError) err = NULL;
 
-  self->manager = syncbus_impl_manager_proxy_new_for_bus_finish (result, &err);
-  if (!self->manager) {
-    if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  manager = syncbus_impl_manager_proxy_new_for_bus_finish (result, &err);
+  if (!manager) {
+    if (g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED))
       return;
 
+    self = PHOSH_SYNCTHING_QUICK_SETTING (data);
     phosh_status_page_placeholder_set_title (self->placeholder, _("Unable to connect to Syncbus"));
     gtk_widget_set_visible (GTK_WIDGET (self->placeholder_btn), FALSE);
     g_critical ("Unable to connect to Syncbus DBus server: %s", err->message);
     return;
   }
 
+  self = PHOSH_SYNCTHING_QUICK_SETTING (data);
+  self->manager = manager;
   syncbus_impl_object_manager_client_new_for_bus (G_BUS_TYPE_SESSION,
                                                   G_DBUS_OBJECT_MANAGER_CLIENT_FLAGS_NONE,
                                                   SYNCBUS_BUS_NAME, SYNCBUS_FOLDERS_PATH,

@@ -365,16 +365,18 @@ on_agent_in_use_changed (PhoshLocationManager *self)
 static void
 on_manager_proxy_ready (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshLocationManager *self = PHOSH_LOCATION_MANAGER (user_data);
+  PhoshLocationManager *self;
+  PhoshDBusGeoClue2Manager *manager_proxy;
   g_autoptr (GError) err = NULL;
 
-  g_return_if_fail (PHOSH_IS_LOCATION_MANAGER (self));
-
-  self->manager_proxy = phosh_dbus_geo_clue2_manager_proxy_new_for_bus_finish (res, &err);
-  if (self->manager_proxy == NULL) {
-    g_warning ("Failed to create proxy to %s: %s", GEOCLUE_MANAGER_PATH, err->message);
+  manager_proxy = phosh_dbus_geo_clue2_manager_proxy_new_for_bus_finish (res, &err);
+  if (manager_proxy == NULL) {
+    phosh_async_error_warn (err, "Failed to create proxy to %s", GEOCLUE_MANAGER_PATH);
     return;
   }
+
+  self = PHOSH_LOCATION_MANAGER (user_data);
+  self->manager_proxy = manager_proxy;
 
   phosh_dbus_geo_clue2_manager_call_add_agent (self->manager_proxy,
                                                /* Agent whitelisted in geoclue conf */

@@ -136,7 +136,7 @@ on_emergency_menu_activated (GSimpleAction *action, GVariant *param, gpointer da
 static void
 on_update_finish (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
-  PhoshEmergencyCallsManager *self = PHOSH_EMERGENCY_CALLS_MANAGER (user_data);
+  PhoshEmergencyCallsManager *self;
   PhoshDBusEmergencyCalls *proxy = PHOSH_DBUS_EMERGENCY_CALLS (source_object);
   g_autoptr (GError) err = NULL;
   g_autoptr (GVariant) contacts = NULL;
@@ -152,8 +152,11 @@ on_update_finish (GObject *source_object, GAsyncResult *res, gpointer user_data)
       /* Return right away on cancel as the manager is already gone */
       return;
     }
+    self = PHOSH_EMERGENCY_CALLS_MANAGER (user_data);
     goto out;
   }
+
+  self = PHOSH_EMERGENCY_CALLS_MANAGER (user_data);
   g_return_if_fail (PHOSH_IS_EMERGENCY_CALLS_MANAGER (self));
 
   g_list_store_remove_all (self->emergency_contacts);
@@ -198,17 +201,19 @@ on_call_emergency_contact_finish (GObject      *object,
   g_autoptr (GError) err = NULL;
 
   g_return_if_fail (PHOSH_DBUS_IS_EMERGENCY_CALLS (object));
-  g_return_if_fail (PHOSH_IS_EMERGENCY_CALLS_MANAGER (data));
   proxy = PHOSH_DBUS_EMERGENCY_CALLS (object);
-  self = PHOSH_EMERGENCY_CALLS_MANAGER (data);
 
   success = phosh_dbus_emergency_calls_call_call_emergency_contact_finish (proxy, res, &err);
   if (!success) {
-    g_signal_emit (self, signals[DIAL_ERROR], 0, err);
+    /* Return right away on cancel as the manager is already gone */
+    if (phosh_async_error_warn (err, "Failed to call emergency contact"))
+      return;
 
-    phosh_async_error_warn (err, "Failed to call emergency contact");
+    self = PHOSH_EMERGENCY_CALLS_MANAGER (data);
+    g_signal_emit (self, signals[DIAL_ERROR], 0, err);
     return;
   } else {
+    self = PHOSH_EMERGENCY_CALLS_MANAGER (data);
     phosh_shell_set_locked (phosh_shell_get_default (), TRUE);
     close_menu (self);
   }
@@ -289,7 +294,7 @@ static void
 on_proxy_new_finish (GObject *source_object, GAsyncResult *res, gpointer user_data)
 
 {
-  PhoshEmergencyCallsManager *self = PHOSH_EMERGENCY_CALLS_MANAGER (user_data);
+  PhoshEmergencyCallsManager *self;
   PhoshDBusEmergencyCalls *proxy;
   g_autoptr (GError) err = NULL;
 
@@ -299,6 +304,7 @@ on_proxy_new_finish (GObject *source_object, GAsyncResult *res, gpointer user_da
     return;
   }
 
+  self = PHOSH_EMERGENCY_CALLS_MANAGER (user_data);
   g_return_if_fail (PHOSH_IS_EMERGENCY_CALLS_MANAGER (self));
   self->dbus_proxy = proxy;
 
@@ -447,7 +453,7 @@ phosh_emergency_calls_manager_call (PhoshEmergencyCallsManager *self,
   g_debug ("Calling emergency contact ID: '%s'", id);
   phosh_dbus_emergency_calls_call_call_emergency_contact (self->dbus_proxy,
                                                           id,
-                                                          NULL,
+                                                          self->cancel,
                                                           on_call_emergency_contact_finish,
                                                           self);
 }

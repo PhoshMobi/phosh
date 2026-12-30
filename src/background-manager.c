@@ -97,17 +97,20 @@ static void
 on_slideshow_loaded (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   g_autoptr (GnomeBGSlideShow) slideshow = GNOME_BG_SLIDE_SHOW (source_object);
-  PhoshBackgroundManager *self = PHOSH_BACKGROUND_MANAGER (user_data);
+  PhoshBackgroundManager *self;
   g_autoptr (GError) err = NULL;
 
   g_return_if_fail (GNOME_BG_IS_SLIDE_SHOW (slideshow));
-  g_return_if_fail (PHOSH_IS_BACKGROUND_MANAGER (self));
 
   if (!g_task_propagate_boolean (G_TASK (res), &err)) {
-    phosh_async_error_warn (err, "Failed to load %s", g_file_peek_path (self->file));
+    if (!g_error_matches (err, G_IO_ERROR, G_IO_ERROR_CANCELLED)) {
+      self = PHOSH_BACKGROUND_MANAGER (user_data);
+      g_warning ("Failed to load %s", g_file_peek_path (self->file));
+    }
     return;
   }
 
+  self = PHOSH_BACKGROUND_MANAGER (user_data);
   self->slideshow = g_steal_pointer (&slideshow);
   update_all_backgrounds (self);
 }

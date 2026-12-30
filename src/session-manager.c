@@ -281,7 +281,7 @@ static void
 on_client_registered (GObject *source_object, GAsyncResult *res, gpointer user_data)
 {
   PhoshDBusSessionManager *proxy = PHOSH_DBUS_SESSION_MANAGER (source_object);
-  PhoshSessionManager *self = PHOSH_SESSION_MANAGER (user_data);
+  PhoshSessionManager *self;
   g_autofree char *client_id = NULL;
   g_autoptr (GError) err = NULL;
 
@@ -289,6 +289,7 @@ on_client_registered (GObject *source_object, GAsyncResult *res, gpointer user_d
     phosh_async_error_warn (err, "Failed to register client");
     return;
   }
+  self = PHOSH_SESSION_MANAGER (user_data);
   g_debug ("Registered client at '%s'", client_id);
 
   phosh_dbus_session_manager_client_private_proxy_new_for_bus (

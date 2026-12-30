@@ -240,6 +240,7 @@ phosh_ticket_box_init (PhoshTicketBox *self)
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
+  self->cancel = g_cancellable_new ();
   self->model = g_list_store_new (PHOSH_TYPE_TICKET);
 
   css_provider = gtk_css_provider_new ();

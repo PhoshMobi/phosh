@@ -277,7 +277,7 @@ on_background_cache_fetch_ready (GObject *source_object, GAsyncResult *res, gpoi
 {
   g_autoptr (GError) err = NULL;
   g_autoptr (PhoshBackgroundImage) image = NULL;
-  PhoshBackground *self = PHOSH_BACKGROUND (data);
+  PhoshBackground *self;
   PhoshBackgroundCache *cache = PHOSH_BACKGROUND_CACHE (source_object);
 
   image = phosh_background_cache_fetch_finish (cache, res, &err);
@@ -286,6 +286,8 @@ on_background_cache_fetch_ready (GObject *source_object, GAsyncResult *res, gpoi
     return;
   }
 
+  /* The background is already gone when the fetch got cancelled on finalize */
+  self = PHOSH_BACKGROUND (data);
   g_assert (PHOSH_IS_BACKGROUND (self));
   g_assert (PHOSH_IS_BACKGROUND_CACHE (cache));
 
