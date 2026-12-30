@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phosh\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/phosh/issues\n"
-"POT-Creation-Date: 2026-09-20 15:52+0000\n"
-"PO-Revision-Date: 2026-10-01 21:58+0900\n"
+"POT-Creation-Date: 2026-12-24 12:29+0000\n"
+"PO-Revision-Date: 2026-12-30 18:37+0900\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -40,6 +40,15 @@ msgstr "Phosh"
 msgid "This session logs you into Phosh"
 msgstr "このセッションを使うことで Phosh にログインできます"
 
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:4
+msgid "AppTray"
+msgstr "システムトレイ"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.desktop.in.in:6
+msgid "Show running background and tray applications"
+msgstr ""
+"実行中のバックグラウンドアプリケーションやトレイアプリケーションを表示します"
+
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.desktop.in.in:4
 msgid "Caffeine Quick Setting"
 msgstr "スリープ防止のクイック設定"
@@ -55,6 +64,14 @@ msgstr "カレンダー"
 #: plugins/calendar/calendar.desktop.in.in:6
 msgid "A simple calendar widget"
 msgstr "シンプルなカレンダーウィジェット"
+
+#: plugins/camera-status-icon/camera-status-icon.desktop.in.in:4
+msgid "Camera Status Icon"
+msgstr "カメラのステータスアイコン"
+
+#: plugins/camera-status-icon/camera-status-icon.desktop.in.in:6
+msgid "A status icon that is shown while a camera is in use."
+msgstr "カメラ使用中に表示されるステータスアイコンです。"
 
 #: plugins/dark-mode-quick-setting/dark-mode-quick-setting.desktop.in.in:4
 msgid "Dark Mode / Color Scheme Quick Setting"
@@ -81,6 +98,14 @@ msgstr "ランチャーボックス"
 msgid "Add launchers to the lock screen. <b>This plugin is experimental.</b>"
 msgstr ""
 "ランチャーをロック画面に追加します。<b>このプラグインは試験機能です。</b>"
+
+#: plugins/load-meter-status-icon/load-meter-status-icon.desktop.in.in:4
+msgid "Load Meter Status Icon"
+msgstr "システムメーターのステータスアイコン"
+
+#: plugins/load-meter-status-icon/load-meter-status-icon.desktop.in.in:6
+msgid "A CPU load meter status icon."
+msgstr "CPU メーターのステータスアイコンです。"
 
 #: plugins/location-quick-setting/location-quick-setting.desktop.in.in:4
 msgid "Location Quick Setting"
@@ -130,16 +155,24 @@ msgid "Scaling Quick Setting"
 msgstr "拡大率のクイック設定"
 
 #: plugins/scaling-quick-setting/scaling-quick-setting.desktop.in.in:6
-msgid "A quick setting for adjusting the display scaling."
-msgstr "ディスプレイの拡大率を調整するクイック設定です。"
+msgid "Adjust display scaling"
+msgstr "ディスプレイの拡大率を調整します"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.desktop.in.in:4
+msgid "SSH Quick Setting"
+msgstr "SSH のクイック設定"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.desktop.in.in:6
+msgid "Start and stop the SSH server"
+msgstr "SSH サーバーを開始/終了します"
 
 #: plugins/syncthing-quick-setting/syncthing-quick-setting.desktop.in.in:4
 msgid "Syncthing Quick Setting"
 msgstr "Syncthing のクイック設定"
 
 #: plugins/syncthing-quick-setting/syncthing-quick-setting.desktop.in.in:6
-msgid "A quick setting for Syncthing."
-msgstr "Syncthing のクイック設定です。"
+msgid "Toggle and monitor Syncthing"
+msgstr "Syncthing を有効/無効にしたり監視したりします"
 
 # 直訳の「チケットボックス」は旅行の思い出を飾るケースのことですが、
 # ここでは現在有効な搭乗券やイベントチケット、証明書などをロック画面から瞬時に
@@ -169,48 +202,48 @@ msgstr "Wi-Fi ホットスポットのクイック設定"
 msgid "Toggle Wi-Fi hotspot on/off"
 msgstr "Wi-Fi ホットスポットのオン/オフを切り替えます"
 
-#: src/app-grid-button.c:144
+#: src/app-grid-button.c:162
 msgid "Add to Folder"
 msgstr "フォルダーに追加"
 
-#: src/app-grid-button.c:168
+#: src/app-grid-button.c:186
 msgid "Create new folder"
 msgstr "新しいフォルダーを作成"
 
-#: src/app-grid-button.c:399
+#: src/app-grid-button.c:563
 msgid "Can't uninstall application"
 msgstr "アプリケーションをアンインストールできません"
 
-#: src/app-grid-button.c:475
+#: src/app-grid-button.c:640
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/app-grid-button.c:476
+#: src/app-grid-button.c:641
 msgid "Application is now permanently hidden and disabled"
 msgstr "アプリケーションを完全に非表示にし無効化しました"
 
-#: src/app-grid-button.c:493
+#: src/app-grid-button.c:658
 msgid "Failed to hide application"
 msgstr "アプリケーションを非表示にできません"
 
-#: src/app-grid-button.c:806 src/app-grid-button.c:860
+#: src/app-grid-button.c:979 src/app-grid-button.c:1034
 msgid "Application"
 msgstr "アプリケーション"
 
-#: src/app-grid.c:159
+#: src/app-grid.c:160
 #, c-format
 msgid "%s folder is empty"
 msgstr "%s フォルダーは空です"
 
-#: src/app-grid.c:265
+#: src/app-grid.c:266
 msgid "Show All Apps"
 msgstr "すべてのアプリを表示"
 
-#: src/app-grid.c:268
+#: src/app-grid.c:269
 msgid "Show Only Mobile Friendly Apps"
 msgstr "モバイル対応アプリのみを表示"
 
-#: src/audio-manager.c:74
+#: src/audio-manager.c:152
 msgid "Phone Shell Volume Control"
 msgstr "Phone Shell 音量コントロール"
 
@@ -308,19 +341,19 @@ msgstr[0] "%d 秒後に自動的にシステムを再起動します。"
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:97
+#: src/feedback-info.c:97
 msgid "Quiet"
 msgstr "マナー"
 
 #. Translators: quiet and silent are fbd profiles names:
 #. see https://source.puri.sm/Librem5/feedbackd#profiles
 #. for details
-#: src/feedbackinfo.c:104
+#: src/feedback-info.c:103
 msgid "Silent"
 msgstr "サイレント"
 
 #. Translators: Enable LED, haptic and audio feedback
-#: src/feedbackinfo.c:108
+#: src/feedback-info.c:106
 msgctxt "feedback:enabled"
 msgid "On"
 msgstr "オン"
@@ -343,39 +376,42 @@ msgid "No"
 msgstr "いいえ"
 
 #. give visual feedback on error
-#: src/lockscreen.c:396 src/ui/lockscreen.ui:279
+#: src/lockscreen.c:423 src/ui/lockscreen.ui:279
 msgid "Enter Passcode"
 msgstr "パスコードを入力"
 
-#: src/lockscreen.c:1036
+#: src/lockscreen.c:1079
 msgid "Checking…"
 msgstr "確認中…"
 
-#: src/screenshot-manager.c:306
+#: src/screenshot-manager.c:307
 msgid "View"
 msgstr "表示"
 
-#: src/screenshot-manager.c:306
+#: src/screenshot-manager.c:307
 msgid "Open containing folder"
 msgstr "親フォルダーを開く"
 
 #. Translators: '%s' is the filename of a screenshot
-#: src/screenshot-manager.c:314
+#: src/screenshot-manager.c:315
 #, c-format
 msgid "Screenshot saved to '%s'"
 msgstr "スクリーンショットを「%s」に保存しました"
 
-#: src/screenshot-manager.c:333
+#: src/screenshot-manager.c:334
 msgid "Failed to save screenshot"
 msgstr "スクリーンショットの保存に失敗しました"
 
-#: src/screenshot-manager.c:337 src/ui/power-menu.ui:199
+#: src/screenshot-manager.c:338 src/ui/power-menu.ui:199
+#: plugins/screenshot-quick-setting/qs.ui:14
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:230
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.desktop.in.in:4
 msgid "Screenshot"
 msgstr "スクリーンショット"
 
 # GNOME Shell 同様、原文ママとします
 #. Translators: name of the folder beneath ~/Pictures used to store screenshots
-#: src/screenshot-manager.c:649
+#: src/screenshot-manager.c:650
 msgid "Screenshots"
 msgstr "Screenshots"
 
@@ -383,7 +419,7 @@ msgstr "Screenshots"
 #. Translators: Name of a screenshot file. The first '%s' is a timestamp
 #. * like "2017-05-21 12-24-03" the 2nd '%s' is a possible suffix in case
 #. * the file already exists like '-3'
-#: src/screenshot-manager.c:669
+#: src/screenshot-manager.c:670
 #, c-format
 msgid "Screenshot from %s%s.png"
 msgstr "Screenshot from %s%s.png"
@@ -638,15 +674,15 @@ msgstr "非表示のアプリを管理"
 msgid "Search apps…"
 msgstr "アプリを検索…"
 
-#: src/ui/audio-settings.ui:84
+#: src/ui/audio-settings.ui:103
 msgid "Output Devices"
 msgstr "出力デバイス"
 
-#: src/ui/audio-settings.ui:108
+#: src/ui/audio-settings.ui:127
 msgid "Input Devices"
 msgstr "入力デバイス"
 
-#: src/ui/audio-settings.ui:136
+#: src/ui/audio-settings.ui:155
 msgid "Sound Settings"
 msgstr "サウンド設定"
 
@@ -707,7 +743,7 @@ msgstr "フィードバック"
 msgid "Do not disturb"
 msgstr "通知を非表示"
 
-#: src/ui/feedback-status-page.ui:53
+#: src/ui/feedback-status-page.ui:54
 msgid "Feedback Settings"
 msgstr "フィードバック設定"
 
@@ -858,6 +894,67 @@ msgstr "Wi-Fi ホットスポットがありません"
 msgid "Cellular"
 msgstr "モバイル通信"
 
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:72
+msgid "Open tray application list"
+msgstr "トレイアプリケーションの一覧を開く"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:74
+msgid "Show tray applications"
+msgstr "トレイアプリケーションを表示"
+
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:144
+msgid "Unknown application"
+msgstr "不明なアプリケーション"
+
+#. translators: Currently no running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:342
+#: plugins/app-tray-quick-setting/qs.ui:13
+msgid "No Apps"
+msgstr "アプリなし"
+
+#. translators: The number of running background applications
+#: plugins/app-tray-quick-setting/app-tray-quick-setting.c:345
+#, c-format
+msgid "%u App"
+msgid_plural "%u Apps"
+msgstr[0] "%u 個のアプリ"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:6
+msgid "App Tray Quick Setting Preferences"
+msgstr "システムトレイのクイック設定"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:11
+msgid "Show in Quick Settings"
+msgstr "クイック設定で表示"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:14
+msgid "_Tray Apps"
+msgstr "トレイアプリ(_T)"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:15
+msgid "Apps that register a system tray icon"
+msgstr "システムトレイアイコンを登録したアプリ"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:21
+msgid "_Background Apps"
+msgstr "バックグラウンドアプリ(_B)"
+
+#: plugins/app-tray-quick-setting/prefs/prefs.ui:22
+msgid "Apps running without a visible window"
+msgstr "ウィンドウなしで実行されているアプリ"
+
+#: plugins/app-tray-quick-setting/qs.ui:17
+msgid "Background Apps"
+msgstr "バックグラウンドアプリ"
+
+#: plugins/app-tray-quick-setting/qs.ui:30
+msgid "No background applications"
+msgstr "バックグラウンドアプリなし"
+
+#: plugins/app-tray-quick-setting/qs.ui:47
+msgid "Background Apps Settings"
+msgstr "バックグラウンドアプリ設定"
+
 #. Translators: Phosh prevents the session from going idle because the caffeine quick setting is toggled
 #: plugins/caffeine-quick-setting/caffeine-quick-setting.c:79
 msgid "Phosh on caffeine"
@@ -962,6 +1059,11 @@ msgstr "1 時間"
 #: plugins/caffeine-quick-setting/prefs/prefs.ui:214
 msgid "Choose Interval"
 msgstr "有効時間を選択"
+
+#. The a11y accessible name of a camera indicator icon
+#: plugins/camera-status-icon/si.ui:10
+msgid "Camera Indicator"
+msgstr "カメラインジケーター"
 
 #: plugins/dark-mode-quick-setting/dark-mode-quick-setting.c:34
 msgid "Default style"
@@ -1350,6 +1452,95 @@ msgstr "ディスプレイ設定"
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
+
+#: plugins/screenshot-quick-setting/qs.ui:18
+msgid "Screenshot Settings"
+msgstr "スクリーンショット設定"
+
+#: plugins/screenshot-quick-setting/qs.ui:33
+msgid "Full screen"
+msgstr "全画面"
+
+#: plugins/screenshot-quick-setting/qs.ui:42
+msgid "Area selection"
+msgstr "範囲選択"
+
+#: plugins/screenshot-quick-setting/qs.ui:55
+msgid "Immediate"
+msgstr "待ち時間なし"
+
+#: plugins/screenshot-quick-setting/qs.ui:63
+msgid "1 second"
+msgstr "1 秒"
+
+#: plugins/screenshot-quick-setting/qs.ui:71
+msgid "3 seconds"
+msgstr "3 秒"
+
+#: plugins/screenshot-quick-setting/qs.ui:79
+msgid "10 seconds"
+msgstr "10 秒"
+
+#: plugins/screenshot-quick-setting/qs.ui:105
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.desktop.in.in:6
+msgid "Take a screenshot"
+msgstr "スクリーンショットを取得"
+
+#. Translators: Label for taking a full-screen screenshot immediately.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:205
+msgid "Screenshot now"
+msgstr "今すぐ取得"
+
+#. Translators: Label for taking a screenshot of a selected area immediately.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:207
+msgid "Screenshot area now"
+msgstr "今すぐ選択範囲を取得"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:210
+msgid "Screenshot in 1s"
+msgstr "1 秒後に取得"
+
+#. Translators: Label for taking a screenshot of a selected area after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:212
+msgid "Screenshot area in 1s"
+msgstr "1 秒後に選択範囲を取得"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:215
+msgid "Screenshot in 3s"
+msgstr "3 秒後に取得"
+
+#. Translators: Label for taking a screenshot of a selected area after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:217
+msgid "Screenshot area in 3s"
+msgstr "3 秒後に選択範囲を取得"
+
+#. Translators: Label for taking a full-screen screenshot after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:220
+msgid "Screenshot in 10s"
+msgstr "10 秒後に取得"
+
+#. Translators: Label for taking a screenshot of a selected area after a delay.
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:222
+msgid "Screenshot area in 10s"
+msgstr "10 秒後に選択範囲を取得"
+
+#: plugins/screenshot-quick-setting/screenshot-quick-setting.c:230
+msgid "Screenshot area"
+msgstr "選択範囲を取得"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:45
+msgid "SSH Unavailable"
+msgstr "SSH 利用不可"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:49
+msgid "SSH On"
+msgstr "SSH オン"
+
+#: plugins/ssh-quick-setting/ssh-quick-setting.c:49
+msgid "SSH Off"
+msgstr "SSH オフ"
 
 #: plugins/syncthing-quick-setting/qs.ui:12
 #: plugins/syncthing-quick-setting/qs.ui:16
